@@ -66,7 +66,7 @@ est régénéré par `scripts/build_reference_seeds.py` depuis les limites admin
 | `publish/opendata_lu.py`, `publish/tables.py` | Catalogue mesuré (volumes, couverture, sources, licences) → API, site, Data Package, DCAT-AP-LU. |
 | `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/data`, `/v1/exports`, `/v1/status`) et 4 outils MCP. |
 
-## 5. Tables Gold (24)
+## 5. Tables Gold (25)
 
 Environnement : `gold_weather_observations`, `gold_air_quality` (+ pollens), `gold_water_levels`,
 `gold_bathing_water`, `gold_weather_warnings`. Mobilité : `gold_traffic_events` (LU, FR, DE),
@@ -74,8 +74,16 @@ Environnement : `gold_weather_observations`, `gold_air_quality` (+ pollens), `go
 `gold_chargy_stations`, `gold_aviation`. Économie : `gold_fuel_prices`, `gold_inflation`,
 `gold_electricity_spot`, `gold_unemployment`. Logement : `gold_building_permits`, `gold_housing_prices`.
 Calendrier : `gold_holidays`. Territoire : `gold_equipment`. Vie civique : `gold_petitions`.
-Culture : `gold_culture_events`. Actualité : `gold_strikes_news`. Synthèse : `gold_luxembourg_daily_context`
+Culture : `gold_culture_events` (une ligne par fiche source), `gold_events` (une ligne par événement réel). Actualité : `gold_strikes_news`. Synthèse : `gold_luxembourg_daily_context`
 (jour × canton).
+
+**Événements unifiés (`gold_events`, clé `event_key`).** echo.lu est collecté en 9 fenêtres sur la date
+de fin (`{now_ms+Nd}` dans l'URL), car l'index renvoie au plus 1000 résultats par requête ; `max_rows = 999`
+signale une fenêtre pleine (ATTENTION). `gold_events` regroupe les fiches de `gold_culture_events` par
+titre normalisé + jour local + commune ; une salle se rattache aussi à la fiche echo.lu dont le titre
+commence pareil (« ARTISTE – Tournée » / « ARTISTE »). Chaque champ vient de la source la plus prioritaire
+qui le renseigne (Rockhal > echo.lu > VdL) ; `sources`, `source_urls`, `source_count` citent toutes les
+sources, et `is_confirmed` exige deux origines indépendantes (l'agenda VdL relaie echo.lu et ne compte pas).
 
 Détail des sources, licences et limites : [DATA_CATALOG.md](DATA_CATALOG.md) et
 [rapport de vérification des sources](sources/Sources%20ouvertes%20Luxembourg%20vérifiées.md).

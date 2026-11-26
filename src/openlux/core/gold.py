@@ -37,6 +37,7 @@ GOLD_KEYS: dict[str, str] = {
     "gold_equipment": "source_id, item_id",
     "gold_petitions": "petition_id",
     "gold_culture_events": "event_id",
+    "gold_events": "event_key",
     "gold_strikes_news": "article_id",
     "gold_luxembourg_daily_context": "context_date, canton",
 }

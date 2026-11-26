@@ -43,6 +43,8 @@ SELECT 'gold_petitions' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_petitions
 UNION ALL
 SELECT 'gold_culture_events' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_culture_events') }} GROUP BY event_id HAVING COUNT(*) > 1
 UNION ALL
+SELECT 'gold_events' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_events') }} GROUP BY event_key HAVING COUNT(*) > 1
+UNION ALL
 SELECT 'gold_strikes_news' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_strikes_news') }} GROUP BY article_id HAVING COUNT(*) > 1
 UNION ALL
 SELECT 'gold_luxembourg_daily_context' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_luxembourg_daily_context') }} GROUP BY context_date, canton HAVING COUNT(*) > 1

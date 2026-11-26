@@ -4,3 +4,7 @@ openlux:
     dev:
       type: duckdb
       path: "{{ env_var('OPENLUX_DUCKDB_PATH', '../data/openlux.duckdb') }}"
+      # POURQUOI : une date seule ('2026-12-01') est lue dans le fuseau de la session ; UTC partout
+      # donne le même résultat en local qu'en CI (sinon 23:00 la veille sur un poste en Europe/Paris)
+      settings:
+        TimeZone: UTC

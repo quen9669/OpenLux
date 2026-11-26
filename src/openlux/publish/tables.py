@@ -34,6 +34,7 @@ TABLE_INFO: dict[str, tuple[str, str, list[str]]] = {
     "gold_equipment": ("Territoire", "Équipements : recyclage, DAE, vélo", [_GEO]),
     "gold_petitions": ("Vie civique", "Pétitions à la Chambre des Députés", []),
     "gold_culture_events": ("Culture", "Agenda culturel", [_GEO]),
+    "gold_events": ("Culture", "Événements unifiés multi-sources", [_GEO]),
     "gold_strikes_news": ("Actualité", "Articles de presse sur les grèves", ["RSS 2.0"]),
     "gold_luxembourg_daily_context": ("Synthèse", "Contexte quotidien par canton", []),
 }

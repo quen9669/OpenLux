@@ -728,12 +728,14 @@ min_rows = 1000
 
 # ───────────────────────────── CULTURE & ACTUALITÉ ─────────────────────────────
 
+# POURQUOI : l'index echo.lu renvoie au plus 1000 résultats par requête ; 9 fenêtres sur la date de
+# fin (to_timestamp) gardent chaque requête sous le plafond. max_rows = 999 signale une fenêtre pleine.
 [[sources]]
 id = "culture_echo_lu"
 domain = "culture"
-description = "Agenda culturel national echo.lu (événements à venir)"
+description = "Agenda culturel national echo.lu (événements se terminant dans 0 à 3 jours)"
 semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
-known_limitations = "Index de recherche public limité à 1000 résultats par requête ; conditions de réutilisation non publiées."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
 parser = "echo_algolia"
 cadence_minutes = 360
 sla_minutes = 1440
@@ -742,11 +744,163 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms}%2Cto_timestamp%3C{now_ms+3d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
-min_rows = 100
-
+min_rows = 50
+max_rows = 999
+[[sources]]
+id = "culture_echo_lu_w2"
+domain = "culture"
+description = "Agenda culturel national echo.lu (événements se terminant dans 3 à 7 jours)"
+semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+parser = "echo_algolia"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "unspecified"
+data_origin = "community"
+commercial_use_safe = false
+factual_only = true
+[sources.primary]
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+3d}%2Cto_timestamp%3C{now_ms+7d}"
+[sources.quality]
+required_fields = ["event_id", "start_utc", "title"]
+min_rows = 50
+max_rows = 999
+[[sources]]
+id = "culture_echo_lu_w3"
+domain = "culture"
+description = "Agenda culturel national echo.lu (événements se terminant dans 7 à 14 jours)"
+semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+parser = "echo_algolia"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "unspecified"
+data_origin = "community"
+commercial_use_safe = false
+factual_only = true
+[sources.primary]
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+7d}%2Cto_timestamp%3C{now_ms+14d}"
+[sources.quality]
+required_fields = ["event_id", "start_utc", "title"]
+min_rows = 50
+max_rows = 999
+[[sources]]
+id = "culture_echo_lu_w4"
+domain = "culture"
+description = "Agenda culturel national echo.lu (événements se terminant dans 14 à 30 jours)"
+semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+parser = "echo_algolia"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "unspecified"
+data_origin = "community"
+commercial_use_safe = false
+factual_only = true
+[sources.primary]
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+14d}%2Cto_timestamp%3C{now_ms+30d}"
+[sources.quality]
+required_fields = ["event_id", "start_utc", "title"]
+min_rows = 50
+max_rows = 999
+[[sources]]
+id = "culture_echo_lu_w5"
+domain = "culture"
+description = "Agenda culturel national echo.lu (événements se terminant dans 30 à 60 jours)"
+semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+parser = "echo_algolia"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "unspecified"
+data_origin = "community"
+commercial_use_safe = false
+factual_only = true
+[sources.primary]
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+30d}%2Cto_timestamp%3C{now_ms+60d}"
+[sources.quality]
+required_fields = ["event_id", "start_utc", "title"]
+min_rows = 50
+max_rows = 999
+[[sources]]
+id = "culture_echo_lu_w6"
+domain = "culture"
+description = "Agenda culturel national echo.lu (événements se terminant dans 60 à 90 jours)"
+semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+parser = "echo_algolia"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "unspecified"
+data_origin = "community"
+commercial_use_safe = false
+factual_only = true
+[sources.primary]
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+60d}%2Cto_timestamp%3C{now_ms+90d}"
+[sources.quality]
+required_fields = ["event_id", "start_utc", "title"]
+min_rows = 50
+max_rows = 999
+[[sources]]
+id = "culture_echo_lu_w7"
+domain = "culture"
+description = "Agenda culturel national echo.lu (événements se terminant dans 90 à 120 jours)"
+semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+parser = "echo_algolia"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "unspecified"
+data_origin = "community"
+commercial_use_safe = false
+factual_only = true
+[sources.primary]
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+90d}%2Cto_timestamp%3C{now_ms+120d}"
+[sources.quality]
+required_fields = ["event_id", "start_utc", "title"]
+min_rows = 50
+max_rows = 999
+[[sources]]
+id = "culture_echo_lu_w8"
+domain = "culture"
+description = "Agenda culturel national echo.lu (événements se terminant dans 120 à 180 jours)"
+semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+parser = "echo_algolia"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "unspecified"
+data_origin = "community"
+commercial_use_safe = false
+factual_only = true
+[sources.primary]
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+120d}%2Cto_timestamp%3C{now_ms+180d}"
+[sources.quality]
+required_fields = ["event_id", "start_utc", "title"]
+min_rows = 50
+max_rows = 999
+[[sources]]
+id = "culture_echo_lu_w9"
+domain = "culture"
+description = "Agenda culturel national echo.lu (événements se terminant dans plus de 180 jours)"
+semantic_summary = "Titre, dates, lieu, gratuité, prix minimum et commune des événements à venir."
+known_limitations = "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+parser = "echo_algolia"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "unspecified"
+data_origin = "community"
+commercial_use_safe = false
+factual_only = true
+[sources.primary]
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+180d}"
+[sources.quality]
+required_fields = ["event_id", "start_utc", "title"]
+min_rows = 20
+max_rows = 999
 [[sources]]
 id = "events_vdl_agenda"
 domain = "culture"

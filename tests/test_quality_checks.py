@@ -82,3 +82,15 @@ def test_event_sources_skip_volume_check() -> None:
     res = CollectorResult("s", "SUCCESS", "primary", "h", 2, b"[]", None, "t", "t")
     run_checks(res, QualityConfig(min_rows=0), [6, 6, 6], {})
     assert res.status == "SUCCESS"  # alertes ou bouchons : volume variable par nature
+
+
+def test_full_page_flags_truncation() -> None:
+    from openlux.core.collector import CollectorResult
+
+    res = CollectorResult("s", "SUCCESS", "primary", "h", 1000, b"[]", None, "t", "t")
+    _, _, notes = run_checks(res, QualityConfig(max_rows=999), [], {})
+    assert res.status == "ATTENTION"
+    assert notes == ["Plafond atteint : 1000 lignes, collecte probablement tronquée"]
+    ok = CollectorResult("s", "SUCCESS", "primary", "h", 999, b"[]", None, "t", "t")
+    run_checks(ok, QualityConfig(max_rows=999), [], {})
+    assert ok.status == "SUCCESS"
