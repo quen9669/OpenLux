@@ -9,7 +9,8 @@ import duckdb
 
 MODEL = Path(__file__).parents[1] / "dbt_project/models/gold/gold_events.sql"
 COLS = "event_id, source_id, title, start_utc, end_utc, venue, category, is_free, price_min_eur, "
-COLS += "commune_slug, url, lat, lon, commune_lau, commune_name, canton, collected_at_utc"
+COLS += "commune_slug, url, lat, lon, commune_lau, commune_name, canton, collected_at_utc, "
+COLS += "status, format, audience"
 ROWS = [
     # même concert : Rockhal (jour seul, titre officiel) + echo.lu (heure, prix)
     (
@@ -125,9 +126,11 @@ ROWS = [
 def _run() -> list[dict]:
     con = duckdb.connect()
     con.execute("SET TimeZone = 'UTC'")
-    vals = [(*r, None, None, None, "2026-11-26 08:00") for r in ROWS]
+    # la séance echo du concert est annulée : l'annonce d'une seule source suffit à alerter
+    vals = [(*r, None, None, None, "2026-11-26 08:00", None, None, None) for r in ROWS]
+    vals[1] = (*vals[1][:-3], "cancelled", "concert", "adults")
     con.execute(f"CREATE TABLE gold_culture_events ({COLS.replace(',', ' VARCHAR,')} VARCHAR)")
-    con.executemany(f"INSERT INTO gold_culture_events VALUES ({', '.join('?' * 17)})", vals)
+    con.executemany(f"INSERT INTO gold_culture_events VALUES ({', '.join('?' * 20)})", vals)
     con.execute(
         "ALTER TABLE gold_culture_events ALTER start_utc TYPE TIMESTAMP;"
         "ALTER TABLE gold_culture_events ALTER end_utc TYPE TIMESTAMP;"
@@ -153,6 +156,7 @@ def test_one_row_per_real_event_with_sources_by_priority() -> None:
     assert bryan["price_min_eur"] == 81.65
     assert bryan["sources"] == "events_rockhal,culture_echo_lu"
     assert bryan["is_confirmed"] and bryan["primary_source"] == "events_rockhal"
+    assert bryan["is_cancelled"] and bryan["format"] == "concert"
     assert labo["session_count"] == 2
     assert labo["sources"] == "culture_echo_lu,events_vdl_agenda"
     assert not labo["is_confirmed"]  # VdL relaie echo.lu : pas une confirmation indépendante

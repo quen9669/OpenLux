@@ -7,6 +7,8 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- Source `events_opderschmelz` (Dudelange) : 28 spectacles absents d'echo.lu ; statut complet ou annulé.
+- echo.lu : statut (annulé, complet), format (concert, atelier…) et public (enfants, famille) ; `gold_events.is_cancelled`.
 - echo.lu collecté en 9 fenêtres de dates : 3 644 fiches au lieu de 1 000 (plafond de l'index de recherche) ; `quality.max_rows` signale une page pleine.
 - Table `gold_events` : une ligne par événement réel, avec les sources qui le citent par ordre de priorité, le nombre de séances et `is_confirmed` (deux origines indépendantes).
 - Validité dbt réelle par source (`core/checks.py`) : un test en échec ou en warn fait passer les sources concernées en ATTENTION, avec le nom du test dans `STATUS.md`, `/v1/status` et la page Supervision.

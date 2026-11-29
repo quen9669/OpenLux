@@ -58,7 +58,7 @@ est régénéré par `scripts/build_reference_seeds.py` depuis les limites admin
 | `core/parsers_city.py` | Vel'oh (JCDecaux v3, GBFS), parkings VdL, Chargy KML, OpenSky, chantiers VdL. |
 | `core/parsers_civic.py` | Fériés LU et OpenHolidays, MeteoAlarm, pétitions CHD, ADEM, LUSTAT SDMX, carburants. |
 | `core/parsers_files.py` | XLSX (stdlib), GML INSPIRE (inverse LAEA EPSG:3035 → WGS84), Overpass, mymaps. |
-| `core/parsers_culture.py` | echo.lu, agenda VdL, Rockhal, RSS grèves. |
+| `core/parsers_culture.py` | echo.lu (avec statut, format, public), agenda VdL, Rockhal, Opderschmelz (HTML), RSS grèves. |
 | `core/gold.py` | Export Parquet par clé (`GOLD_KEYS`), registre des tables. |
 | `core/gold_query.py` | Lecture paramétrée (`?`), filtre rayon (haversine SQL), streaming CSV et GeoJSON, métadonnées mesurées. |
 | `core/checks.py` | Contrôles après dbt : validité par source (`run_results.json` + `manifest.json` → tables `gold_*` → `source_id`), chute de volume (< 50 % de la médiane des 5 derniers runs, sources avec `min_rows` > 0 seulement), `required_fields` vides. |
@@ -82,8 +82,10 @@ de fin (`{now_ms+Nd}` dans l'URL), car l'index renvoie au plus 1000 résultats p
 signale une fenêtre pleine (ATTENTION). `gold_events` regroupe les fiches de `gold_culture_events` par
 titre normalisé + jour local + commune ; une salle se rattache aussi à la fiche echo.lu dont le titre
 commence pareil (« ARTISTE – Tournée » / « ARTISTE »). Chaque champ vient de la source la plus prioritaire
-qui le renseigne (Rockhal > echo.lu > VdL) ; `sources`, `source_urls`, `source_count` citent toutes les
+qui le renseigne (salles officielles Rockhal et Opderschmelz > echo.lu > VdL) ; `sources`, `source_urls`, `source_count` citent toutes les
 sources, et `is_confirmed` exige deux origines indépendantes (l'agenda VdL relaie echo.lu et ne compte pas).
+`status` (published, complete, cancelled, draft), `format` (concert, workshop…) et `audience` (kids, family…)
+viennent d'echo.lu ; `is_cancelled` est vrai dès qu'une source annonce l'annulation.
 
 Détail des sources, licences et limites : [DATA_CATALOG.md](DATA_CATALOG.md) et
 [rapport de vérification des sources](sources/Sources%20ouvertes%20Luxembourg%20vérifiées.md).

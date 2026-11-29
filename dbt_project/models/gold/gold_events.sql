@@ -1,11 +1,11 @@
 -- Gold événements unifiés : une ligne par événement réel, quelle que soit la source qui le cite.
 -- Clé = titre normalisé + jour local + commune. Chaque champ vient de la source la plus prioritaire
--- qui le renseigne : salle officielle (Rockhal) > echo.lu > agenda Ville de Luxembourg.
+-- qui le renseigne : salle officielle (Rockhal, Opderschmelz) > echo.lu > agenda Ville de Luxembourg.
 WITH src AS (
     SELECT
         *,
         CASE
-            WHEN source_id = 'events_rockhal' THEN 1
+            WHEN source_id IN ('events_rockhal', 'events_opderschmelz') THEN 1
             WHEN source_id LIKE 'culture_echo_lu%' THEN 2
             ELSE 3
         END AS prio,
@@ -14,7 +14,7 @@ WITH src AS (
             AS source_name,
         -- POURQUOI : l'agenda VdL affiche les fiches echo.lu (« Contenu délivré par echo.lu ») :
         -- VdL + echo ne sont pas deux confirmations indépendantes
-        CASE WHEN source_id = 'events_rockhal' THEN 'rockhal' ELSE 'echo' END AS origin,
+        CASE WHEN source_id IN ('events_rockhal', 'events_opderschmelz') THEN source_id ELSE 'echo' END AS origin,
         -- POURQUOI : titre comparé sans accents, ponctuation ni labels entre crochets ([TEMPLE OF METAL])
         REGEXP_REPLACE(
             LOWER(STRIP_ACCENTS(REGEXP_REPLACE(title, '\[[^\]]*\]', '', 'g'))), '[^a-z0-9]', '', 'g'
@@ -69,6 +69,11 @@ per_source AS (
         COUNT(DISTINCT start_utc) AS sessions,
         ANY_VALUE(venue) AS venue,
         ANY_VALUE(category) AS category,
+        ANY_VALUE(format) AS format,
+        ANY_VALUE(audience) AS audience,
+        -- POURQUOI : une séance annulée ne doit pas annuler tout le jour : statut commun aux séances,
+        -- sinon « published »
+        CASE WHEN COUNT(DISTINCT status) = 1 THEN ANY_VALUE(status) ELSE 'published' END AS status,
         BOOL_OR(is_free) AS is_free,
         MIN(price_min_eur) AS price_min_eur,
         MIN(url) AS url,
@@ -94,6 +99,11 @@ unified AS (
         MAX(sessions) AS session_count,
         ARG_MIN(venue, prio) AS venue,
         ARG_MIN(category, prio) AS category,
+        ARG_MIN(format, prio) AS format,
+        ARG_MIN(audience, prio) AS audience,
+        ARG_MIN(status, prio) AS status,
+        -- POURQUOI : une annulation annoncée par une seule source suffit à alerter
+        BOOL_OR(status = 'cancelled') AS is_cancelled,
         ARG_MIN(is_free, prio) AS is_free,
         ARG_MIN(price_min_eur, prio) AS price_min_eur,
         ARG_MIN(url, prio) AS url,
