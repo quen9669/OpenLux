@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 23345,
+  "row_count": 23346,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-09-10 00:00:00",
-   "to": "2026-11-29 23:00:00"
+   "to": "2026-11-29 23:14:00"
   },
-  "last_collected_utc": "2026-11-29 17:03:18",
+  "last_collected_utc": "2026-11-29 23:14:59",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -221,13 +221,13 @@
   "dataset": "gold_water_levels",
   "title": "Niveaux d'eau des rivières (15 min)",
   "domain": "Environnement",
-  "row_count": 44166,
+  "row_count": 45136,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-18 17:45:00",
-   "to": "2026-11-29 17:00:00"
+   "to": "2026-11-29 22:45:00"
   },
-  "last_collected_utc": "2026-11-29 17:03:19",
+  "last_collected_utc": "2026-11-29 23:16:34",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -438,13 +438,13 @@
   "dataset": "gold_traffic_events",
   "title": "Événements trafic LU et frontaliers",
   "domain": "Mobilité",
-  "row_count": 135,
+  "row_count": 136,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
    "to": "2026-11-30 06:00:00"
   },
-  "last_collected_utc": "2026-11-29 17:03:20",
+  "last_collected_utc": "2026-11-29 23:16:38",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -566,13 +566,13 @@
   "dataset": "gold_roadworks",
   "title": "Chantiers routiers",
   "domain": "Mobilité",
-  "row_count": 376,
+  "row_count": 389,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2020-05-28 22:00:00",
    "to": "2027-03-01 06:00:00"
   },
-  "last_collected_utc": "2026-11-29 08:11:05",
+  "last_collected_utc": "2026-11-29 23:16:48",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -682,13 +682,13 @@
   "dataset": "gold_transit_disruptions",
   "title": "Perturbations bus et trains",
   "domain": "Mobilité",
-  "row_count": 58,
+  "row_count": 60,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2026-05-03 02:00:00",
    "to": "2026-11-30 18:00:00"
   },
-  "last_collected_utc": "2026-11-29 17:03:25",
+  "last_collected_utc": "2026-11-29 23:16:42",
   "standards": [
    "SIRI SX"
   ],
@@ -776,13 +776,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 1976,
+  "row_count": 2115,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2025-05-28 01:38:59",
-   "to": "2026-11-29 17:02:52"
+   "to": "2026-11-29 23:15:52"
   },
-  "last_collected_utc": "2026-11-29 17:03:26",
+  "last_collected_utc": "2026-11-29 23:16:44",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -881,13 +881,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 522,
+  "row_count": 551,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-11-29 17:02:00"
+   "to": "2026-11-29 23:15:00"
   },
-  "last_collected_utc": "2026-11-29 17:03:27",
+  "last_collected_utc": "2026-11-29 23:16:44",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -985,13 +985,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 8908,
+  "row_count": 9432,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-11-29 17:03:27"
+   "to": "2026-11-29 23:16:45"
   },
-  "last_collected_utc": "2026-11-29 17:03:27",
+  "last_collected_utc": "2026-11-29 23:16:45",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1069,13 +1069,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 93,
+  "row_count": 96,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-11-29 17:03:25"
+   "to": "2026-11-29 23:16:38"
   },
-  "last_collected_utc": "2026-11-29 17:03:28",
+  "last_collected_utc": "2026-11-29 23:16:46",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1752,13 +1752,13 @@
   "dataset": "gold_culture_events",
   "title": "Agenda culturel",
   "domain": "Culture",
-  "row_count": 1547,
+  "row_count": 4087,
   "time_column": "start_utc",
   "coverage": {
-   "from": "2026-01-07 18:00:00",
-   "to": "2028-04-16 00:00:00"
+   "from": "2022-06-19 10:00:00",
+   "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-11-29 17:03:35",
+  "last_collected_utc": "2026-11-29 23:17:12",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1830,17 +1830,110 @@
    {
     "name": "canton",
     "type": "VARCHAR"
+   },
+   {
+    "name": "status",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "format",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "audience",
+    "type": "VARCHAR"
    }
   ],
   "sources": [
    {
     "source_id": "culture_echo_lu",
-    "description": "Agenda culturel national echo.lu (événements à venir)",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 0 à 3 jours)",
     "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
     "license_spdx": "unspecified",
     "data_origin": "community",
     "commercial_use_safe": false,
-    "known_limitations": "Index de recherche public limité à 1000 résultats par requête ; conditions de réutilisation non publiées."
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w2",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 3 à 7 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w3",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 7 à 14 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w4",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 14 à 30 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w5",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 30 à 60 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w6",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 60 à 90 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w7",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 90 à 120 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w8",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 120 à 180 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w9",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans plus de 180 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "events_opderschmelz",
+    "description": "Programme du centre culturel régional Opderschmelz (Dudelange)",
+    "url": "https://opderschmelz.lu/agenda.html",
+    "license_spdx": "unspecified",
+    "data_origin": "official",
+    "commercial_use_safe": false,
+    "known_limitations": "Page agenda HTML (pas de flux structuré) ; heure absente pour les festivals sur plusieurs jours."
    },
    {
     "source_id": "events_rockhal",
@@ -1863,6 +1956,132 @@
   ]
  },
  {
+  "dataset": "gold_events",
+  "title": "Événements unifiés multi-sources",
+  "domain": "Culture",
+  "row_count": 3220,
+  "time_column": "start_utc",
+  "coverage": {
+   "from": "2022-06-19 10:00:00",
+   "to": "2028-04-16 18:00:00"
+  },
+  "last_collected_utc": "2026-11-29 23:17:12",
+  "standards": [
+   "GeoJSON (EPSG:4326)"
+  ],
+  "columns": [
+   {
+    "name": "event_key",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "title",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "event_date",
+    "type": "DATE"
+   },
+   {
+    "name": "start_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "end_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "session_count",
+    "type": "BIGINT"
+   },
+   {
+    "name": "venue",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "category",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "format",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "audience",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "status",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "is_cancelled",
+    "type": "BOOLEAN"
+   },
+   {
+    "name": "is_free",
+    "type": "BOOLEAN"
+   },
+   {
+    "name": "price_min_eur",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "url",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "lat",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "lon",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "primary_source",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "sources",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "source_urls",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "source_count",
+    "type": "BIGINT"
+   },
+   {
+    "name": "is_confirmed",
+    "type": "BOOLEAN"
+   },
+   {
+    "name": "first_seen_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "collected_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "commune_lau",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "commune_name",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "canton",
+    "type": "VARCHAR"
+   }
+  ],
+  "sources": []
+ },
+ {
   "dataset": "gold_strikes_news",
   "title": "Articles de presse sur les grèves",
   "domain": "Actualité",
@@ -1872,7 +2091,7 @@
    "from": "2013-11-05 08:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-11-29 17:03:36",
+  "last_collected_utc": "2026-11-29 23:17:12",
   "standards": [
    "RSS 2.0"
   ],
