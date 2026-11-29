@@ -11,7 +11,7 @@
 
 ## 🎯 Mission
 
-Fédérer les données publiques **réelles et vérifiées** du Luxembourg (45 flux, 24 tables Gold : météo, air, eau, trafic LU et frontalier, transports, mobilité, économie, logement, calendrier, culture). Aucune donnée n'est inventée : une source en échec produit 0 ligne et un statut `ERROR`. Catalogue : [docs/DATA_CATALOG.md](docs/DATA_CATALOG.md) ; vérification des sources : [docs/sources/](docs/sources/).
+Fédérer les données publiques **réelles et vérifiées** du Luxembourg (54 flux, 25 tables Gold : météo, air, eau, trafic LU et frontalier, transports, mobilité, économie, logement, calendrier, culture). Aucune donnée n'est inventée : une source en échec produit 0 ligne et un statut `ERROR`. Catalogue : [docs/DATA_CATALOG.md](docs/DATA_CATALOG.md) ; vérification des sources : [docs/sources/](docs/sources/).
 - **Priorité Absolue — Rétention Incrémentale Stricte (Zéro Suppression)** : Chaque rechargement accumule les données au fur et à mesure sans jamais supprimer l'historique importé (`UNION ALL BY NAME` + `SELECT DISTINCT` sur l'ensemble des tables).
 - **Priorité Absolue — Couverture des 12 Cantons & Historique Maximum** : Couverture géographique exhaustive sur l'ensemble des 12 cantons du Grand-Duché et récupération du maximum d'historique glissant possible (météo, air, crues, etc.).
 - **Bronze** : Données brutes immuables compressées (`.json.gz`, `.csv.gz`), rejouables hors-ligne.

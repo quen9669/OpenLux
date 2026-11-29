@@ -14,7 +14,7 @@ source est déclarée (`data_origin` : `official`, `model`, `community`, `press`
 
 ```mermaid
 flowchart LR
-    TOML["config/sources.toml<br/>45 flux vérifiés"] --> COL["collector.py<br/>primaire → backup<br/>2 essais, SHA-256"]
+    TOML["config/sources.toml<br/>54 flux vérifiés"] --> COL["collector.py<br/>primaire → backup<br/>2 essais, SHA-256"]
     COL -->|parser + sanitizer| BRZ[("Bronze<br/>data/bronze/{id}/AAAA/MM/JJ/*.json.gz")]
     BRZ --> STG["dbt staging<br/>schéma explicite par domaine"]
     SEEDS["seeds officiels<br/>communes, Vel'oh, stations hydro,<br/>points modèle"] --> STG
