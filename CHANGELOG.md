@@ -7,12 +7,17 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- Source `events_opderschmelz` (Dudelange) : 28 spectacles absents d'echo.lu ; statut complet ou annulé.
+- echo.lu : statut (annulé, complet), format (concert, atelier…) et public (enfants, famille) ; `gold_events.is_cancelled`.
+- echo.lu collecté en 9 fenêtres de dates : 3 644 fiches au lieu de 1 000 (plafond de l'index de recherche) ; `quality.max_rows` signale une page pleine.
+- Table `gold_events` : une ligne par événement réel, avec les sources qui le citent par ordre de priorité, le nombre de séances et `is_confirmed` (deux origines indépendantes).
 - Validité dbt réelle par source (`core/checks.py`) : un test en échec ou en warn fait passer les sources concernées en ATTENTION, avec le nom du test dans `STATUS.md`, `/v1/status` et la page Supervision.
 - Détection de chute de volume (< 50 % de la médiane des 5 derniers runs) sur les sources à volume stable (`min_rows` > 0) ; les listes d'événements (alertes, bouchons, chantiers) en sont exclues.
 - `required_fields` déclarés pour les 45 sources et vérifiés à chaque collecte ; la page Supervision affiche « ✗ champs requis vides » au lieu d'un ✓ systématique.
 - Test dbt générique `not_in_future` (warn) sur les 6 tables d'observation ; fraîcheur de la donnée affichée dans le drawer du site.
 
 ### Fixed
+- dbt en UTC : une date sans heure n'est plus décalée à 23:00 la veille selon le fuseau du poste.
 - Contexte quotidien : seuls hier et aujourd'hui sont recalculés ; en CI, les jours passés voyaient leurs compteurs trafic et chantiers écrasés par 0.
 - Un `dbt seed`, `run` ou `test` en échec arrête désormais le pipeline avant l'export Gold (code de sortie 1).
 - Alertes webhook : la règle « 3 ATTENTION de suite » reçoit l'historique réel de la source (elle ne pouvait jamais se déclencher).

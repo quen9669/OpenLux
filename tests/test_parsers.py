@@ -45,6 +45,7 @@ def run(parser: str, fixture: str) -> list[dict]:
         ("echo_algolia", "echo_algolia.json", "event_id"),
         ("vdl_agenda_rss", "vdl_agenda.xml", "event_id"),
         ("rockhal_shows", "rockhal_shows.json", "event_id"),
+        ("opderschmelz_agenda", "opderschmelz_agenda.html", "start_utc"),
     ],
 )
 def test_parser_returns_records_with_key(parser: str, fixture: str, key: str) -> None:
@@ -156,3 +157,24 @@ def test_strikes_rss_keeps_only_strike_titles() -> None:
 def test_culture_titles_are_truncated() -> None:
     for p, f in [("echo_algolia", "echo_algolia.json"), ("rockhal_shows", "rockhal_shows.json")]:
         assert all(len(r["title"]) <= 140 for r in run(p, f))
+
+
+def test_echo_status_format_audience() -> None:
+    first = run("echo_algolia", "echo_algolia.json")[0]
+    assert (first["status"], first["format"], first["audience"]) == (
+        "cancelled",
+        "concert",
+        "kids,family",
+    )
+
+
+def test_opderschmelz_local_time_status_and_festival_range() -> None:
+    recs = {r["event_id"]: r for r in run("opderschmelz_agenda", "opderschmelz_agenda.html")}
+    lamb = recs["opderschmelz-2128_2202"]
+    assert lamb["start_utc"] == "2026-12-01T19:00:00+00:00"  # 20h00 heure de Luxembourg
+    assert recs["opderschmelz-2080_2106"]["status"] == "complete"  # « Sold out »
+    fest = recs["opderschmelz-1091"]  # plage « 11-14 ― 03 ― 2027 », jour sans heure
+    assert (fest["start_utc"], fest["end_utc"]) == (
+        "2027-03-11T00:00:00+00:00",
+        "2027-03-14T00:00:00+00:00",
+    )

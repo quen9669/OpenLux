@@ -21,6 +21,7 @@ class EndpointConfig(BaseModel):
 
 class QualityConfig(BaseModel):
     min_rows: int = 0
+    max_rows: int | None = None  # POURQUOI : au-delà, la page de l'API est pleine => tronquée
     required_fields: list[str] = Field(default_factory=list)
 
 

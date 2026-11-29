@@ -89,6 +89,9 @@ def run_checks(
     if stable and (ref := volume_drop(res.row_count, past_rows)):
         res.status = "ATTENTION"
         notes.append(f"Volume en chute : {res.row_count} lignes (médiane {ref:.0f})")
+    if quality.max_rows is not None and res.row_count > quality.max_rows:
+        res.status = "ATTENTION" if res.status == "SUCCESS" else res.status
+        notes.append(f"Plafond atteint : {res.row_count} lignes, collecte probablement tronquée")
     if miss := missing_required(quality.required_fields, res.raw_bytes):
         notes.append(f"Champs requis vides : {', '.join(miss)}")
     if v_bad:

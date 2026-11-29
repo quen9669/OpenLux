@@ -9,6 +9,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -64,7 +65,12 @@ def _expand_url(url: str, now: datetime) -> str:
     }
     for k, v in tokens.items():
         url = url.replace(k, v)
-    return url
+
+    # POURQUOI : {now_ms+7d} découpe un index plafonné (Algolia : 1000 hits) en fenêtres de dates
+    def plus(m: re.Match[str]) -> str:
+        return str(int((now + timedelta(days=int(m[1]))).timestamp() * 1000))
+
+    return re.sub(r"\{now_ms\+(\d+)d\}", plus, url)
 
 
 def _token(var: str) -> str | None:

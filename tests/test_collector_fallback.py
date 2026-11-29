@@ -106,3 +106,5 @@ def test_url_date_tokens() -> None:
     now = datetime(2026, 11, 24, 12, 0, tzinfo=UTC)
     url = _expand_url("x?from={last_year}-01-01&to={today}&y={next_year}&t={now_ms}", now)
     assert url == "x?from=2025-01-01&to=2026-11-24&y=2027&t=1795521600000"
+    # fenêtres de dates (index plafonné) : +3 jours = +259 200 000 ms
+    assert _expand_url("a={now_ms+3d}&b={now_ms+180d}", now) == "a=1795780800000&b=1811073600000"
