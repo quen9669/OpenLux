@@ -1,0 +1,28 @@
+# Collecteur OpenLux (Coolify : base /infra/openlux-collector, branche main).
+# Secrets : apps/openlux dans OpenBao, déclarés ${NOM:?} (synchro Coolify sous 15 min).
+services:
+  collector:
+    build:
+      context: ../..
+      dockerfile: infra/openlux-collector/Dockerfile
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1536m
+    environment:
+      OPENLUX_DEPLOY_KEY: ${OPENLUX_DEPLOY_KEY:-}
+      JCDECAUX_API_KEY: ${JCDECAUX_API_KEY:-}
+      DATA_PUBLIC_LU_API_KEY: ${DATA_PUBLIC_LU_API_KEY:-}
+    volumes:
+      - openlux_work:/work   # clone + data/bronze + DuckDB : volume nommé, repris par la sauvegarde 03:15
+    healthcheck:
+      # POURQUOI : pas de serveur HTTP dans ce conteneur ; le heartbeat doit avoir < 15 min
+      test: ["CMD", "sh", "-c", "[ $(( $(date +%s) - $(cat /work/.heartbeat 2>/dev/null || echo 0) )) -lt 900 ]"]
+      interval: 60s
+      start_period: 20m
+      retries: 3
+volumes:
+  openlux_work:
