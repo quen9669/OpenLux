@@ -111,4 +111,4 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 ### Déploiement VPS
 
-`infra/openlux-collector/` : conteneur Coolify qui exécute `openlux run --due` toutes les 5 min dans un clone git (volume nommé `openlux_work`) et pousse le Gold toutes les 30 min (deploy key `OPENLUX_DEPLOY_KEY`, optionnelle). Voir `docs/adr/007-collecteur-vps-coolify.md`.
+`infra/collector/` : conteneur Coolify qui exécute `openlux run --due` toutes les 5 min dans un clone git (volume nommé `openlux_work`) et pousse le Gold toutes les 30 min (deploy key `OPENLUX_DEPLOY_KEY`, optionnelle). Voir `docs/adr/007-collecteur-vps-coolify.md`.

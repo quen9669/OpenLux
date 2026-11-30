@@ -1,4 +1,7 @@
-*
-!pyproject.toml
-!uv.lock
-!infra/openlux-collector/entrypoint.sh
+.git
+.env
+.venv
+data/bronze
+data/*.duckdb*
+dbt_project/target
+dbt_project/logs

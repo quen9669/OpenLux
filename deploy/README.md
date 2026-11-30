@@ -1,6 +1,6 @@
 # Déploiement en Production sur VPS — OpenLux Hub
 
-> Sur le VPS Coolify, utiliser plutôt `infra/openlux-collector/` (ADR 007). Les chemins `~/.cargo/bin` ci-dessous sont à lire `~/.local/bin`.
+> Sur le VPS Coolify, utiliser plutôt `infra/collector/` (ADR 007). Les chemins `~/.cargo/bin` ci-dessous sont à lire `~/.local/bin`.
 
 Ce guide explique comment faire tourner OpenLux Hub en continu 24/7 sur votre VPS pour ne perdre aucune donnée et alimenter votre Grafana.
 
