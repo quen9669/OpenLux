@@ -27,14 +27,14 @@ services:
 
   gold-sync:
     # Pousse le Gold du VPS vers GitHub toutes les 30 min (le VPS fait foi, ADR 007).
-    # Sans OPENLUX_DEPLOY_KEY (coffre apps/openlux), le service reste inactif.
+    # Sans OPENLUX_DEPLOY_KEY_B64 (coffre apps/openlux, clé SSH encodée en base64 : les retours à la ligne survivent mal aux variables Coolify), le service reste inactif.
     build:
       context: ../..
       dockerfile: infra/collector/Dockerfile
     command: ["sh", "/usr/local/bin/sync_gold.sh"]
     restart: unless-stopped
     environment:
-      OPENLUX_DEPLOY_KEY: ${OPENLUX_DEPLOY_KEY:-}
+      OPENLUX_DEPLOY_KEY_B64: ${OPENLUX_DEPLOY_KEY_B64:-}
     volumes:
       - openlux-data:/app/data:ro
       - openlux-sync:/sync

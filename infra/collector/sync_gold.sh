@@ -2,8 +2,8 @@
 # Pousse data/gold (+ catalogue et statut) vers GitHub ; le VPS fait foi : on repart toujours de origin/main.
 set -u
 PUSH_URL="${OPENLUX_PUSH_URL:-git@github.com:quen9669/OpenLux.git}"
-if [ -z "${OPENLUX_DEPLOY_KEY:-}" ]; then echo "OPENLUX_DEPLOY_KEY absente : push désactivé"; exec sleep infinity; fi
-printf '%s\n' "$OPENLUX_DEPLOY_KEY" > /tmp/key && chmod 600 /tmp/key
+if [ -z "${OPENLUX_DEPLOY_KEY_B64:-}" ]; then echo "OPENLUX_DEPLOY_KEY_B64 absente : push désactivé"; exec sleep infinity; fi
+printf '%s' "$OPENLUX_DEPLOY_KEY_B64" | base64 -d > /tmp/key && chmod 600 /tmp/key
 export GIT_SSH_COMMAND="ssh -i /tmp/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/known_hosts"
 export HOME=/sync/.home; mkdir -p "$HOME"; cd /sync
 [ -d repo/.git ] || git clone -q "$PUSH_URL" repo || exit 1
