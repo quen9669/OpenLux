@@ -113,6 +113,9 @@ def run_pipeline(sources_filter: list[str] | None = None, due_only: bool = False
         for sid, res in results.items():
             _score_and_record(con, sources[sid], res, r_id, history.get(sid, []), validity)
         generate_status_markdown(sources, get_latest_source_health(con))
+    from openlux.core.health import ping_heartbeat
+
+    ping_heartbeat(dbt_ok)
     if not dbt_ok:
         # POURQUOI : un modèle ou un test dbt en échec ne doit jamais être publié comme sain
         print("dbt en échec : export Gold annulé (voir STATUS.md).", file=sys.stderr)
