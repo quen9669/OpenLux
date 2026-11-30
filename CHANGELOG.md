@@ -7,6 +7,7 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- Supervision : `/health`, `/vitrine.json`, ping Healthchecks.io (`HEALTHCHECKS_URL`) après chaque run, collecteur Coolify servi par `serve --auto-sync` sur `obs-net` ; `/metrics` n'invente plus de Trust Score 100.
 - Source `events_opderschmelz` (Dudelange) : 28 spectacles absents d'echo.lu ; statut complet ou annulé.
 - echo.lu : statut (annulé, complet), format (concert, atelier…) et public (enfants, famille) ; `gold_events.is_cancelled`.
 - echo.lu collecté en 9 fenêtres de dates : 3 644 fiches au lieu de 1 000 (plafond de l'index de recherche) ; `quality.max_rows` signale une page pleine.

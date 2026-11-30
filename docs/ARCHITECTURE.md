@@ -51,6 +51,7 @@ est régénéré par `scripts/build_reference_seeds.py` depuis les limites admin
 | Module | Rôle |
 | :--- | :--- |
 | `config.py` | Modèle Pydantic du registre (`parser` obligatoire, `parser` propre au backup, `data_origin`). |
+| `core/health.py` | `/health` (en_service / degrade / arrete), `/vitrine.json`, ping heartbeat Healthchecks.io. |
 | `core/collector.py` | Collecte primaire → backup, 2 essais, jetons d'URL (`{today}`, `{last_year}`…), sanitisation, Bronze. |
 | `core/parsers.py` | Helpers (`_utc`, `_f`, `_x`) + DATEX II (CITA v2/v3, Bison Futé), Autobahn, infos trafic VdL. |
 | `core/parsers_transit.py` | SNCF SIRI SX, SNCB iRail, messages bus VdL. |
@@ -111,4 +112,4 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 ## Déploiement du collecteur (VPS)
 
-`infra/collector/` : application Coolify sans port publié, `openlux run --due` toutes les 5 min, racine en lecture seule, écritures dans le volume `openlux-data` (`data/`, `STATUS.md`, cibles et journaux dbt, catalogue du site). Clé optionnelle `JCDECAUX_API_KEY`.
+`infra/collector/` : application Coolify sans port publié, `openlux serve --auto-sync` (API + `run --due` toutes les 60 s dans un seul processus), `/health` (contrat infra, 503 si arrêté), `/vitrine.json` et `/metrics` sur `obs-net` pour Prometheus, ping Healthchecks.io (`HEALTHCHECKS_URL`) après chaque run (`core/health.py`), racine en lecture seule, écritures dans le volume `openlux-data` (`data/`, `STATUS.md`, cibles et journaux dbt, catalogue du site). Clé optionnelle `JCDECAUX_API_KEY`.
