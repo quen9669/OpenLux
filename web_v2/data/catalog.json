@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 23635,
+  "row_count": 23636,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-09-10 00:00:00",
    "to": "2026-11-30 23:00:00"
   },
-  "last_collected_utc": "2026-11-30 04:23:18",
+  "last_collected_utc": "2026-11-30 15:55:03",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -126,7 +126,7 @@
    "from": "2026-08-25 00:00:00",
    "to": "2026-11-30 23:00:00"
   },
-  "last_collected_utc": "2026-11-30 04:23:19",
+  "last_collected_utc": "2026-11-30 15:55:04",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -221,13 +221,13 @@
   "dataset": "gold_water_levels",
   "title": "Niveaux d'eau des rivières (15 min)",
   "domain": "Environnement",
-  "row_count": 45136,
+  "row_count": 47994,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-18 17:45:00",
-   "to": "2026-11-29 22:45:00"
+   "to": "2026-11-30 15:45:00"
   },
-  "last_collected_utc": "2026-11-29 23:16:34",
+  "last_collected_utc": "2026-11-30 15:55:05",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -438,13 +438,13 @@
   "dataset": "gold_traffic_events",
   "title": "Événements trafic LU et frontaliers",
   "domain": "Mobilité",
-  "row_count": 138,
+  "row_count": 147,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
-   "to": "2026-11-30 06:00:00"
+   "to": "2026-11-30 15:29:00"
   },
-  "last_collected_utc": "2026-11-30 04:23:22",
+  "last_collected_utc": "2026-11-30 15:55:09",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -543,6 +543,15 @@
     "known_limitations": "Filtré sur la zone lat 49,3–50,1 / lon 6,0–7,2 ; licence non précisée par l'API."
    },
    {
+    "source_id": "traffic_de_a8",
+    "description": "Alertes trafic A8 Perl – Sarrelouis (API Autobahn GmbH)",
+    "url": "https://verkehr.autobahn.de/o/autobahn/A8/services/warning",
+    "license_spdx": "unspecified",
+    "data_origin": "official",
+    "commercial_use_safe": false,
+    "known_limitations": "Filtré sur la zone frontalière ; licence non précisée par l'API."
+   },
+   {
     "source_id": "traffic_fr_dir_est",
     "description": "Événements routiers en Lorraine nord (A31/A30, Bison Futé / DIR Est, DATEX II)",
     "url": "http://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml",
@@ -566,13 +575,13 @@
   "dataset": "gold_roadworks",
   "title": "Chantiers routiers",
   "domain": "Mobilité",
-  "row_count": 389,
+  "row_count": 401,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2020-05-28 22:00:00",
    "to": "2027-03-01 06:00:00"
   },
-  "last_collected_utc": "2026-11-29 23:16:48",
+  "last_collected_utc": "2026-11-30 15:55:18",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -682,13 +691,13 @@
   "dataset": "gold_transit_disruptions",
   "title": "Perturbations bus et trains",
   "domain": "Mobilité",
-  "row_count": 60,
+  "row_count": 65,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2026-05-03 02:00:00",
    "to": "2026-11-30 18:00:00"
   },
-  "last_collected_utc": "2026-11-30 04:23:26",
+  "last_collected_utc": "2026-11-30 15:55:12",
   "standards": [
    "SIRI SX"
   ],
@@ -776,13 +785,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 2254,
+  "row_count": 2393,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2025-05-28 01:38:59",
-   "to": "2026-11-30 04:22:52"
+   "to": "2026-11-30 15:54:52"
   },
-  "last_collected_utc": "2026-11-30 04:23:28",
+  "last_collected_utc": "2026-11-30 15:55:14",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -881,13 +890,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 580,
+  "row_count": 609,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-11-30 04:22:00"
+   "to": "2026-11-30 15:54:00"
   },
-  "last_collected_utc": "2026-11-30 04:23:28",
+  "last_collected_utc": "2026-11-30 15:55:14",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -985,13 +994,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 9956,
+  "row_count": 10480,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-11-30 04:23:29"
+   "to": "2026-11-30 15:55:15"
   },
-  "last_collected_utc": "2026-11-30 04:23:29",
+  "last_collected_utc": "2026-11-30 15:55:15",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1069,13 +1078,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 98,
+  "row_count": 104,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-11-30 04:23:28"
+   "to": "2026-11-30 15:55:06"
   },
-  "last_collected_utc": "2026-11-30 04:23:30",
+  "last_collected_utc": "2026-11-30 15:55:16",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1255,13 +1264,13 @@
   "dataset": "gold_electricity_spot",
   "title": "Prix spot électricité DE-LU",
   "domain": "Économie",
-  "row_count": 47355,
+  "row_count": 47451,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2024-12-31 23:00:00",
-   "to": "2026-11-29 22:45:00"
+   "to": "2026-11-30 22:45:00"
   },
-  "last_collected_utc": "2026-11-29 08:11:09",
+  "last_collected_utc": "2026-11-30 15:55:22",
   "standards": [],
   "columns": [
    {
@@ -1752,13 +1761,13 @@
   "dataset": "gold_culture_events",
   "title": "Agenda culturel",
   "domain": "Culture",
-  "row_count": 4087,
+  "row_count": 4147,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-11-29 23:17:12",
+  "last_collected_utc": "2026-11-30 15:55:36",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1959,13 +1968,13 @@
   "dataset": "gold_events",
   "title": "Événements unifiés multi-sources",
   "domain": "Culture",
-  "row_count": 3220,
+  "row_count": 3287,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-11-29 23:17:12",
+  "last_collected_utc": "2026-11-30 15:55:36",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2085,13 +2094,13 @@
   "dataset": "gold_strikes_news",
   "title": "Articles de presse sur les grèves",
   "domain": "Actualité",
-  "row_count": 133,
+  "row_count": 135,
   "time_column": "published_at_utc",
   "coverage": {
    "from": "2012-10-02 07:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-11-30 04:23:31",
+  "last_collected_utc": "2026-11-30 15:55:47",
   "standards": [
    "RSS 2.0"
   ],
