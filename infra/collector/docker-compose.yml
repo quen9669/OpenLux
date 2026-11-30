@@ -1,0 +1,33 @@
+# Collecteur OpenLux : `openlux run --due` toutes les 5 min. Aucun port publié.
+# Coolify : projet `openlux`, base `/infra/collector`. Secret optionnel : coffre apps/openlux/.
+name: openlux-collector
+
+services:
+  openlux-collector:
+    build:
+      context: ../..
+      dockerfile: infra/collector/Dockerfile
+    restart: unless-stopped
+    environment:
+      JCDECAUX_API_KEY: ${JCDECAUX_API_KEY:-}   # absente : backup GBFS public
+    volumes: [openlux-data:/app/data]
+    networks: [net]
+    user: "10001:10001"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    healthcheck:
+      # datapackage.json n'est réécrit que par un run réussi (dbt OK)
+      test: ["CMD-SHELL", "find /app/data/gold/datapackage.json -mmin -60 | grep -q ."]
+      interval: 60s
+      retries: 3
+      start_period: 15m
+
+volumes:
+  openlux-data: {}
+
+networks:
+  net:
+    name: openlux-net
