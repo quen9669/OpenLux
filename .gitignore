@@ -41,3 +41,7 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
+
+# Claude Code : worktrees de session et réglages personnels
+.claude/worktrees/
+.claude/settings.local.json
