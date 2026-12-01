@@ -20,5 +20,7 @@ RUN mkdir -p data/site data/dbt_target data/dbt_logs web_v2 \
     && ln -s ../data/dbt_target dbt_project/target \
     && chown -R 10001:10001 data
 ENV PATH=/app/.venv/bin:$PATH HOME=/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DBT_LOG_PATH=/app/data/dbt_logs
+# POURQUOI : ssh exige une entrée /etc/passwd pour l uid 10001 ; /sync doit appartenir à cet uid (volume gold-sync)
+RUN useradd --uid 10001 --no-create-home openlux && mkdir -p /sync && chown 10001:10001 /sync
 USER 10001:10001
 CMD ["openlux", "schedule", "--interval", "300"]
