@@ -1263,3 +1263,107 @@ headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
 [sources.quality]
 required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
 min_rows = 100
+
+# ───────────── BACKFILL : historique antérieur aux flux temps réel (fenêtres fixes, collecte rare) ─────────────
+
+[[sources]]
+id = "meteo_openmeteo_archive_2020_2025"
+domain = "weather"
+description = "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2020-2025"
+semantic_summary = "Température, humidité, pression, vent, pluie et code WMO, 92 derniers jours + aujourd'hui."
+known_limitations = "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold."
+parser = "openmeteo_weather"
+cadence_minutes = 525600
+sla_minutes = 1051200
+license_spdx = "CC-BY-4.0"
+data_origin = "model"
+[sources.primary]
+url = "https://archive-api.open-meteo.com/v1/archive?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,precipitation,weather_code&start_date=2020-01-01&end_date=2025-12-31"
+[sources.quality]
+required_fields = ["station_id", "observed_at", "temperature_c"]
+min_rows = 1000
+
+[[sources]]
+id = "meteo_openmeteo_archive_recent"
+domain = "weather"
+description = "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, depuis 2026"
+semantic_summary = "Température, humidité, pression, vent, pluie et code WMO, 92 derniers jours + aujourd'hui."
+known_limitations = "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold."
+parser = "openmeteo_weather"
+cadence_minutes = 1440
+sla_minutes = 4320
+license_spdx = "CC-BY-4.0"
+data_origin = "model"
+[sources.primary]
+url = "https://archive-api.open-meteo.com/v1/archive?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,precipitation,weather_code&start_date=2026-01-01&end_date={today}"
+[sources.quality]
+required_fields = ["station_id", "observed_at", "temperature_c"]
+min_rows = 1000
+
+[[sources]]
+id = "air_quality_openmeteo_2020_2025"
+domain = "air_quality"
+description = "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020-2025"
+semantic_summary = "PM10, PM2.5, NO2, O3 et indice européen EAQI, 92 derniers jours."
+known_limitations = "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; historique depuis 2020 seulement pour limiter le poids du Gold."
+parser = "openmeteo_long"
+cadence_minutes = 525600
+sla_minutes = 1051200
+license_spdx = "CC-BY-4.0"
+data_origin = "model"
+[sources.primary]
+url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=pm10,pm2_5,nitrogen_dioxide,ozone,european_aqi&start_date=2020-01-01&end_date=2025-12-31"
+[sources.quality]
+required_fields = ["station_id", "observed_at", "pollutant", "value"]
+min_rows = 1000
+
+[[sources]]
+id = "air_quality_openmeteo_recent"
+domain = "air_quality"
+description = "Backfill qualité de l'air CAMS, 12 chefs-lieux, depuis 2026"
+semantic_summary = "PM10, PM2.5, NO2, O3 et indice européen EAQI, 92 derniers jours."
+known_limitations = "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; historique depuis 2020 seulement pour limiter le poids du Gold."
+parser = "openmeteo_long"
+cadence_minutes = 1440
+sla_minutes = 4320
+license_spdx = "CC-BY-4.0"
+data_origin = "model"
+[sources.primary]
+url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=pm10,pm2_5,nitrogen_dioxide,ozone,european_aqi&start_date=2026-01-01&end_date={today}"
+[sources.quality]
+required_fields = ["station_id", "observed_at", "pollutant", "value"]
+min_rows = 1000
+
+[[sources]]
+id = "electricity_spot_delu_2018_2021"
+domain = "energy"
+description = "Backfill prix spot day-ahead DE-LU 2018-2021"
+semantic_summary = "Prix au quart d'heure en €/MWh depuis le 1er janvier de l'année précédente."
+known_limitations = "Zone commune Allemagne-Luxembourg ; historique DE-LU disponible depuis le 2018-10-01."
+parser = "energy_charts_price"
+cadence_minutes = 525600
+sla_minutes = 1051200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://api.energy-charts.info/price?bzn=DE-LU&start=2018-10-01&end=2021-12-31"
+[sources.quality]
+required_fields = ["observed_at", "price_eur_per_mwh"]
+min_rows = 96
+
+[[sources]]
+id = "electricity_spot_delu_2022_2024"
+domain = "energy"
+description = "Backfill prix spot day-ahead DE-LU 2022-2024"
+semantic_summary = "Prix au quart d'heure en €/MWh depuis le 1er janvier de l'année précédente."
+known_limitations = "Zone commune Allemagne-Luxembourg ; historique DE-LU disponible depuis le 2018-10-01."
+parser = "energy_charts_price"
+cadence_minutes = 525600
+sla_minutes = 1051200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://api.energy-charts.info/price?bzn=DE-LU&start=2022-01-01&end=2024-12-31"
+[sources.quality]
+required_fields = ["observed_at", "price_eur_per_mwh"]
+min_rows = 96

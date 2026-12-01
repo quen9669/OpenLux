@@ -7,6 +7,7 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- Backfill : prix spot DE-LU depuis 2018-10, qualité de l'air CAMS depuis 2020 (3,2 M lignes), météo ERA5 depuis 2020 (sources `*_archive_*`, à collecter depuis le VPS).
 - Table `gold_statec_series` : 16 séries STATEC (population depuis 1821, emploi et chômage, PIB, salaires par commune, criminalité, véhicules, CO2, électricité) via le parser générique `lustat_series`.
 - Source `events_opderschmelz` (Dudelange) : 28 spectacles absents d'echo.lu ; statut complet ou annulé.
 - echo.lu : statut (annulé, complet), format (concert, atelier…) et public (enfants, famille) ; `gold_events.is_cancelled`.
