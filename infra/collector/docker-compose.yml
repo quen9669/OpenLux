@@ -1,0 +1,55 @@
+# Collecteur OpenLux : `openlux run --due` toutes les 5 min. Aucun port publié.
+# Coolify : projet `openlux`, base `/infra/collector`. Secret optionnel : coffre apps/openlux/.
+name: openlux-collector
+
+services:
+  openlux-collector:
+    build:
+      context: ../..
+      dockerfile: infra/collector/Dockerfile
+    restart: unless-stopped
+    environment:
+      JCDECAUX_API_KEY: ${JCDECAUX_API_KEY:-}   # absente : backup GBFS public
+    volumes: [openlux-data:/app/data]
+    networks: [net]
+    user: "10001:10001"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    healthcheck:
+      # datapackage.json n'est réécrit que par un run réussi (dbt OK)
+      test: ["CMD-SHELL", "find /app/data/gold/datapackage.json -mmin -60 | grep -q ."]
+      interval: 60s
+      retries: 3
+      start_period: 15m
+
+  gold-sync:
+    # Pousse le Gold du VPS vers GitHub toutes les 30 min (le VPS fait foi, ADR 007).
+    # Sans OPENLUX_DEPLOY_KEY_B64 (coffre apps/openlux, clé SSH encodée en base64 : les retours à la ligne survivent mal aux variables Coolify), le service reste inactif.
+    build:
+      context: ../..
+      dockerfile: infra/collector/Dockerfile
+    command: ["sh", "/usr/local/bin/sync_gold.sh"]
+    restart: unless-stopped
+    environment:
+      OPENLUX_DEPLOY_KEY_B64: ${OPENLUX_DEPLOY_KEY_B64:-}
+    volumes:
+      - openlux-data:/app/data:ro
+      - openlux-sync:/sync
+    networks: [net]
+    user: "10001:10001"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+
+volumes:
+  openlux-data: {}
+  openlux-sync: {}
+
+networks:
+  net:
+    name: openlux-net

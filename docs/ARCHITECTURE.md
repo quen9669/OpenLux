@@ -108,3 +108,7 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 - `openlux serve` : `/` redirige vers `/v2/` (le portail V1 à catalogue codé en dur a été retiré).
 - Le site V2 lit `/v1/datasets` et `/v1/status`, sinon l'instantané `web_v2/data/catalog.json` régénéré à chaque `openlux run`. Aucun chiffre n'est écrit à la main.
 - GitHub Actions (`data_pipeline.yml`, toutes les 30 min) : `openlux run --due` (seuls les flux échus), puis commit de `data/gold`, `STATUS.md` et `web_v2/data/catalog.json`. `data/openlux.duckdb` (`obs_runs`) est restauré d'un run à l'autre par `actions/cache` : `UNCHANGED`, `--due` et les alertes s'appuient sur cet historique.
+
+### Déploiement VPS
+
+`infra/collector/` : conteneur Coolify qui exécute `openlux run --due` toutes les 5 min dans un clone git (volume nommé `openlux_work`) et pousse le Gold toutes les 30 min (deploy key `OPENLUX_DEPLOY_KEY`, optionnelle). Voir `docs/adr/007-collecteur-vps-coolify.md`.
