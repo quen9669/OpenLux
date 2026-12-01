@@ -7,6 +7,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- `is_forecast` dans `gold_weather_observations` et `gold_air_quality` : prévisions séparées des mesures, exclues du contexte quotidien.
+- Âge réel des données : `quality.max_data_age_days` / `freshness_column` sur 12 sources ; une donnée périmée passe la source en ATTENTION.
+- Tests dbt de contenu `in_range` et couverture des 12 cantons pour les permis de bâtir ; `area_scope` et `canton` normalisé dans `gold_building_permits`.
 - Source `events_opderschmelz` (Dudelange) : 28 spectacles absents d'echo.lu ; statut complet ou annulé.
 - echo.lu : statut (annulé, complet), format (concert, atelier…) et public (enfants, famille) ; `gold_events.is_cancelled`.
 - echo.lu collecté en 9 fenêtres de dates : 3 644 fiches au lieu de 1 000 (plafond de l'index de recherche) ; `quality.max_rows` signale une page pleine.

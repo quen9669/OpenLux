@@ -22,6 +22,8 @@ url = "https://metapi.ana.lu/api/v1/hvd/observations"
 [sources.backup]
 url = "https://data.public.lu/fr/datasets/r/0e03052d-0506-481d-8fd8-98d670103204"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_weather_observations.observed_at_utc"
 required_fields = ["station_id", "observed_at", "temperature_c"]
 min_rows = 1
 
@@ -39,6 +41,8 @@ data_origin = "model"
 [sources.primary]
 url = "https://api.open-meteo.com/v1/forecast?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,precipitation,weather_code&past_days=7&forecast_days=1"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_weather_observations.observed_at_utc"
 required_fields = ["station_id", "observed_at", "temperature_c"]
 min_rows = 1000
 
@@ -56,6 +60,8 @@ data_origin = "model"
 [sources.primary]
 url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=pm10,pm2_5,nitrogen_dioxide,ozone,european_aqi&past_days=7&forecast_days=1"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_air_quality.observed_at_utc"
 required_fields = ["station_id", "observed_at", "pollutant", "value"]
 min_rows = 1000
 
@@ -73,6 +79,8 @@ data_origin = "model"
 [sources.primary]
 url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=birch_pollen,grass_pollen,alder_pollen,mugwort_pollen,ragweed_pollen&past_days=7&forecast_days=1"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_air_quality.observed_at_utc"
 min_rows = 1000
 required_fields = ["station_id", "observed_at", "pollutant", "value"]
 
@@ -92,6 +100,8 @@ url = "https://inondations.public.lu/dam-assets/ctie/datas/Water-Levels-LocalTim
 [sources.backup]
 url = "https://data.public.lu/fr/datasets/r/94fecbb1-4fce-4bee-8f2d-fc03b9fa314f"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_water_levels.observed_at_utc"
 required_fields = ["station_name", "observed_at", "water_level"]
 min_rows = 1000
 
@@ -441,6 +451,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://data.public.lu/fr/datasets/r/d3a17cf8-5afc-4bf5-8222-9519e343d29d"
 [sources.quality]
+max_data_age_days = 75
+freshness_column = "gold_fuel_prices.reference_month"
 required_fields = ["energy_type", "reference_month", "price_eur"]
 min_rows = 7
 
@@ -459,6 +471,8 @@ data_origin = "official"
 url = "https://lustat.statec.lu/rest/data/LU1,DSD_PRIX_CONSO@DF_E5100,1.0/all?dimensionAtObservation=AllDimensions"
 headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
 [sources.quality]
+max_data_age_days = 75
+freshness_column = "gold_inflation.reference_month"
 required_fields = ["time_period", "obs_value"]
 min_rows = 100
 
@@ -476,6 +490,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://api.energy-charts.info/price?bzn=DE-LU&start={last_year}-01-01&end={today}"
 [sources.quality]
+max_data_age_days = 2
+freshness_column = "gold_electricity_spot.observed_at_utc"
 required_fields = ["observed_at", "price_eur_per_mwh"]
 min_rows = 96
 
@@ -494,6 +510,8 @@ data_origin = "official"
 url = "https://lustat.statec.lu/rest/data/LU1,DF_D4113/all?dimensionAtObservation=AllDimensions"
 headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
 [sources.quality]
+max_data_age_days = 800
+freshness_column = "gold_building_permits.reference_year"
 required_fields = ["canton", "time_period", "obs_value"]
 min_rows = 100
 
@@ -511,6 +529,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://data.public.lu/fr/datasets/r/1d20f982-57e1-4ae2-a278-dc78c88c21dc"
 [sources.quality]
+max_data_age_days = 800
+freshness_column = "gold_housing_prices.reference_year"
 required_fields = ["commune_name", "reference_year"]
 min_rows = 100
 
@@ -528,6 +548,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://data.public.lu/fr/datasets/r/14b0156e-ff87-4a36-a867-933fc9a6f903"
 [sources.quality]
+max_data_age_days = 800
+freshness_column = "gold_housing_prices.reference_year"
 required_fields = ["commune_name", "reference_year"]
 min_rows = 100
 
@@ -545,6 +567,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://data.public.lu/fr/datasets/r/7bc964ea-7744-4860-ae84-24cc0ef3777d"
 [sources.quality]
+max_data_age_days = 75
+freshness_column = "gold_unemployment.reference_month"
 required_fields = ["commune_name", "reference_month", "sex", "job_seekers"]
 min_rows = 1000
 

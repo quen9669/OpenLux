@@ -1,5 +1,6 @@
 -- Gold contexte quotidien par canton : météo (modèle), air, calendrier, trafic, chantiers.
 -- POURQUOI : une ligne = (jour, canton) ; aucune valeur imputée, NULL si la source est absente.
+-- Les heures de prévision (is_forecast) sont exclues : ce contexte ne décrit que du déjà observé/modélisé.
 WITH wx AS (
     SELECT
         CAST(observed_at_utc AS DATE) AS context_date, canton,
@@ -9,13 +10,13 @@ WITH wx AS (
         ROUND(SUM(precipitation_mm), 1) AS total_precipitation_mm,
         MAX(wind_speed_kmh) AS max_wind_speed_kmh
     FROM {{ ref('gold_weather_observations') }}
-    WHERE data_origin = 'model' AND canton IS NOT NULL
+    WHERE data_origin = 'model' AND canton IS NOT NULL AND NOT is_forecast
     GROUP BY ALL
 ),
 aq AS (
     SELECT CAST(observed_at_utc AS DATE) AS context_date, canton, MAX(value) AS max_european_aqi
     FROM {{ ref('gold_air_quality') }}
-    WHERE pollutant = 'european_aqi' AND canton IS NOT NULL
+    WHERE pollutant = 'european_aqi' AND canton IS NOT NULL AND NOT is_forecast
     GROUP BY ALL
 ),
 pub AS (

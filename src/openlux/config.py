@@ -23,6 +23,10 @@ class QualityConfig(BaseModel):
     min_rows: int = 0
     max_rows: int | None = None  # POURQUOI : au-delà, la page de l'API est pleine => tronquée
     required_fields: list[str] = Field(default_factory=list)
+    # POURQUOI : la fraîcheur de collecte (SLA) ne dit rien de l'âge réel des données : une source
+    # qui répond toujours mais republie du vieux contenu doit passer en ATTENTION.
+    max_data_age_days: float | None = None
+    freshness_column: str | None = None  # "gold_table.colonne" ; l'âge part du début de la période
 
 
 class SourceConfig(BaseModel):

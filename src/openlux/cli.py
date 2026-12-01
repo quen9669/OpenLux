@@ -84,9 +84,9 @@ def _score_and_record(
     validity: dict[str, tuple[float, list[str]]],
 ) -> None:
     rows = [h["row_count"] for h in past]
-    v_score, req_ok, notes = run_checks(res, src.quality, rows, validity)
-    args = (res.status, res.source_used, res.row_count, res.checked_at_utc, v_score, req_ok)
-    m = calculate_trust_score(src, *args)
+    v_score, req_ok, notes = run_checks(res, src.quality, rows, validity, con)
+    a = (res.status, res.source_used, res.row_count, res.checked_at_utc, v_score, req_ok)
+    m = calculate_trust_score(src, *a)
     meta = (res.checked_at_utc, res.changed_at_utc, res.sha256, " | ".join(notes) or None)
     record_run(con, r_id, res.source_id, "git_v1", m, res.row_count, *meta)
     send_alert_if_needed(res.source_id, m.status, [h["status"] for h in past])

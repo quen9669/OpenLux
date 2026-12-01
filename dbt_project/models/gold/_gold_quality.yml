@@ -1,5 +1,6 @@
 version: 2
 # POURQUOI : une observation datée dans le futur est une prévision ou un fuseau mal lu.
+# Les heures de prévision (is_forecast) sont exclues du test : elles sont futures par construction.
 # severity warn : la source passe en ATTENTION (core/checks.py) sans bloquer l'export Gold.
 models:
   - name: gold_weather_observations
@@ -7,13 +8,19 @@ models:
       - name: observed_at_utc
         data_tests:
           - not_in_future:
-              config: {severity: warn}
+              config: {severity: warn, where: "NOT is_forecast"}
+      - {name: temperature_c, data_tests: [{in_range: {min_value: -40, max_value: 50, config: {severity: warn}}}]}
+      - {name: humidity_pct, data_tests: [{in_range: {min_value: 0, max_value: 100, config: {severity: warn}}}]}
+      - {name: pressure_hpa, data_tests: [{in_range: {min_value: 850, max_value: 1100, config: {severity: warn}}}]}
+      - {name: wind_speed_kmh, data_tests: [{in_range: {min_value: 0, max_value: 250, config: {severity: warn}}}]}
+      - {name: precipitation_mm, data_tests: [{in_range: {min_value: 0, max_value: 200, config: {severity: warn}}}]}
   - name: gold_air_quality
     columns:
       - name: observed_at_utc
         data_tests:
           - not_in_future:
-              config: {severity: warn}
+              config: {severity: warn, where: "NOT is_forecast"}
+      - {name: value, data_tests: [{in_range: {min_value: 0, config: {severity: warn}}}]}
   - name: gold_water_levels
     columns:
       - name: observed_at_utc
@@ -38,3 +45,22 @@ models:
         data_tests:
           - not_in_future:
               config: {severity: warn}
+
+# Tests de contenu : bornes physiques/économiques plausibles. Une valeur hors borne est une erreur de
+# parseur (unité, colonne décalée) plutôt qu'une donnée rare ; severity warn => source en ATTENTION.
+  - name: gold_electricity_spot
+    columns:
+      - {name: price_eur_per_mwh, data_tests: [{in_range: {min_value: -600, max_value: 4000, config: {severity: warn}}}]}
+  - name: gold_fuel_prices
+    columns:
+      - {name: price_eur, data_tests: [{in_range: {min_value: 0.01, max_value: 20, config: {severity: warn}}}]}
+  - name: gold_unemployment
+    columns:
+      - {name: job_seekers, data_tests: [{in_range: {min_value: 0, config: {severity: warn}}}]}
+  - name: gold_building_permits
+    columns:
+      - {name: dwellings, data_tests: [{in_range: {min_value: 0, config: {severity: warn}}}]}
+      - {name: reference_year, data_tests: [{in_range: {min_value: 1990, max_value: 2100, config: {severity: warn}}}]}
+  - name: gold_housing_prices
+    columns:
+      - {name: avg_price_eur_m2, data_tests: [{in_range: {min_value: 500, max_value: 30000, config: {severity: warn}}}]}

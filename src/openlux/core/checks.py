@@ -6,6 +6,7 @@ Hors-scope : Ne calcule pas le Trust Score (core/quality.py) et n'écrit rien.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from statistics import median
 
@@ -73,11 +74,38 @@ def missing_required(fields: list[str], payload: bytes) -> list[str]:
     return [f for f in fields if any(r.get(f) in (None, "") for r in recs if isinstance(r, dict))]
 
 
+def data_age_days(
+    con: duckdb.DuckDBPyConnection, freshness_column: str, source_id: str
+) -> float | None:
+    """Âge (jours) de la donnée la plus récente d'une source dans Gold ; None si aucune date."""
+    # POURQUOI : `table.colonne` vient de config/sources.toml ; la regex bloque tout autre contenu
+    if not re.fullmatch(r"gold_\w+\.\w+", freshness_column):
+        raise ValueError(f"freshness_column invalide : {freshness_column!r}")
+    table, col = freshness_column.split(".")
+    # POURQUOI : 'YYYY' et 'YYYY-MM' (périodes STATEC/ADEM) sont ramenés au 1er du mois/de l'année ;
+    # les dates futures (prévisions, day-ahead) sont ignorées pour ne pas masquer une source figée
+    v = f'CAST("{col}" AS VARCHAR)'
+    now = "CAST(current_timestamp AT TIME ZONE 'UTC' AS TIMESTAMP)"
+    sql = f"""
+        SELECT date_diff('second', MAX(d), {now}) FROM (
+            SELECT TRY_CAST(CASE LENGTH({v}) WHEN 4 THEN {v} || '-01-01'
+                WHEN 7 THEN {v} || '-01' ELSE {v} END AS TIMESTAMP) AS d
+            FROM "{table}" WHERE source_id = ?
+        ) WHERE d <= {now}
+    """  # noqa: S608
+    try:
+        secs = con.execute(sql, [source_id]).fetchone()
+    except duckdb.Error:
+        return None
+    return None if not secs or secs[0] is None else secs[0] / 86400.0
+
+
 def run_checks(
     res: CollectorResult,
     quality: QualityConfig,
     past_rows: list[int],
     validity: dict[str, tuple[float, list[str]]],
+    con: duckdb.DuckDBPyConnection | None = None,
 ) -> tuple[float, bool, list[str]]:
     """Contrôles d'une collecte -> (note de validité, champs requis OK, constats lisibles).
     Une chute de volume fait passer `res.status` de SUCCESS à ATTENTION."""
@@ -92,6 +120,16 @@ def run_checks(
     if quality.max_rows is not None and res.row_count > quality.max_rows:
         res.status = "ATTENTION" if res.status == "SUCCESS" else res.status
         notes.append(f"Plafond atteint : {res.row_count} lignes, collecte probablement tronquée")
+    max_age = quality.max_data_age_days
+    if max_age is not None and con is not None and res.status in ("SUCCESS", "UNCHANGED"):
+        age_days = data_age_days(con, quality.freshness_column or "", res.source_id)
+        if age_days is None:
+            notes.append("Âge des données inconnu : aucune ligne datée dans Gold")
+        elif age_days > max_age:
+            res.status = "ATTENTION"
+            notes.append(
+                f"Données périmées : plus récente il y a {age_days:.0f} j (max {max_age:g})"
+            )
     if miss := missing_required(quality.required_fields, res.raw_bytes):
         notes.append(f"Champs requis vides : {', '.join(miss)}")
     if v_bad:

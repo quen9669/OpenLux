@@ -98,8 +98,11 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 ## 6. Qualité
 
 - `pytest` (83 tests, 100 % hors ligne) sur de **vraies réponses réduites** (`tests/fixtures/`, capturées le 24/11/2026).
-- `dbt test` : unicité des clés Gold, absence d'e-mail ou de téléphone dans les textes, points rattachés à un canton situés dans l'emprise du Luxembourg (bloquants) ; `not_in_future` sur `observed_at_utc` des 6 tables d'observation (`models/gold/_gold_quality.yml`, `severity: warn`, non bloquant).
+- `dbt test` : unicité des clés Gold, absence d'e-mail ou de téléphone dans les textes, points rattachés à un canton situés dans l'emprise du Luxembourg (bloquants) ; `not_in_future` sur `observed_at_utc` des 6 tables d'observation (`models/gold/_gold_quality.yml`, `severity: warn`, non bloquant), `in_range` (bornes plausibles : température, humidité, pression, vent, pluie, prix, effectifs, loyers) et couverture des 12 cantons des autorisations de bâtir.
+- Prévisions : `gold_weather_observations` et `gold_air_quality` portent `is_forecast` (heure postérieure à la collecte). Le flag retombe à `false` quand une collecte ultérieure revoit la même heure ; le contexte quotidien et `not_in_future` ne retiennent que `NOT is_forecast`.
+- `gold_building_permits` : `canton` aligné sur les autres tables (Ville de Luxembourg et reste du canton → `Luxembourg`, `ESC` → `Esch-sur-Alzette`) ; `area_scope` (`ville`, `hors_ville`, `canton`) garde la distinction STATEC, `canton_code` reste la clé.
 - Trust Score = 0,35 × fraîcheur + 0,25 × complétude (`min_rows`) + 0,20 × validité + 0,20 × source (backup 80) ; échec de collecte ⇒ `ERROR` (< 60). Le pipeline collecte, lance dbt, **puis** note : la validité = % de nœuds dbt réussis touchant les tables Gold de la source. Validité < 100, champ requis vide ou chute de volume ⇒ `ATTENTION` (score ≤ 84), avec le constat dans `error_message` (« Anomalie » du site). Un `dbt seed/run/test` en erreur arrête l'export, mais `STATUS.md` est d'abord régénéré.
+- Âge réel des données : `quality.max_data_age_days` + `quality.freshness_column` (`gold_table.colonne`) dans `sources.toml`. Après dbt, `core/checks.py::data_age_days` mesure l'âge de la donnée la plus récente (périodes `YYYY` / `YYYY-MM` ramenées au 1er ; dates futures ignorées). Au-delà du seuil, la source passe en `ATTENTION` (« Données périmées »), même si la collecte répond. Appliqué à 12 sources (météo, air, eau, électricité, carburants, inflation, chômage, permis, logement).
 - Fraîcheur de la donnée : le drawer du site affiche le max de la colonne temporelle (`coverage.to`) et son âge, distinct de la date de collecte.
 - `gold_luxembourg_daily_context` ne recalcule que la veille et le jour courant ; les jours antérieurs restent figés dans le Parquet.
 
@@ -111,4 +114,4 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 ### Déploiement VPS
 
-`infra/collector/` : conteneur Coolify qui exécute `openlux run --due` toutes les 5 min dans un clone git (volume nommé `openlux_work`) et pousse le Gold toutes les 30 min (deploy key `OPENLUX_DEPLOY_KEY`, optionnelle). Voir `docs/adr/007-collecteur-vps-coolify.md`.
+`infra/collector/` : conteneur Coolify qui exécute `openlux run --due` toutes les 5 min dans un clone git (volume nommé `openlux_work`) et pousse le Gold toutes les 30 min (deploy key `OPENLUX_DEPLOY_KEY_B64`, optionnelle). Voir `docs/adr/007-collecteur-vps-coolify.md`.
