@@ -40,6 +40,7 @@ TABLE_INFO: dict[str, tuple[str, str, list[str]]] = {
     "gold_lu_alerts": ("Vie civique", "Alertes LU-Alert (CAP-LU)", ["CAP 1.2"]),
     "gold_transit_stops": ("Mobilité", "Arrêts de transport public (GTFS)", ["GTFS", _GEO]),
     "gold_traffic_flow": ("Mobilité", "Trafic mesuré horaire sur autoroutes", [_D2, _GEO]),
+    "gold_udata_inventory": ("Catalogue", "Inventaire des jeux de data.public.lu", []),
     "gold_equipment": ("Territoire", "Équipements : recyclage, DAE, vélo", [_GEO]),
     "gold_petitions": ("Vie civique", "Pétitions à la Chambre des Députés", []),
     "gold_culture_events": ("Culture", "Agenda culturel", [_GEO]),

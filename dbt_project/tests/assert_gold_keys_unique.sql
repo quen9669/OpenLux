@@ -58,3 +58,5 @@ UNION ALL
 SELECT 'gold_transit_stops' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_transit_stops') }} GROUP BY stop_id HAVING COUNT(*) > 1
 UNION ALL
 SELECT 'gold_traffic_flow' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_traffic_flow') }} GROUP BY site_id, hour_utc HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'gold_udata_inventory' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_udata_inventory') }} GROUP BY dataset_id HAVING COUNT(*) > 1

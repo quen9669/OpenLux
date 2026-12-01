@@ -43,6 +43,7 @@ def run(parser: str, fixture: str) -> list[dict]:
         ("lu_alert_cap", "lu_alert_cap.xml", "alert_id"),
         ("cita_trafficstatus", "cita_trafficstatus.xml", "site_id"),
         ("gtfs_stops", "gtfs_stops.zip", "stop_id"),
+        ("udata_datasets", "udata_datasets.json", "dataset_id"),
         ("lustat_series", "lustat_b1100.csv", "series_key"),
         ("fuel_prices_csv", "fuel_prices.csv", "energy_type"),
         ("recycling_gml", "recycling_centers.gml", "item_id"),

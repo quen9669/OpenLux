@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections.abc import Callable
 
-from openlux.core.parsers import _f, _utc, _x
+from openlux.core.parsers import _f, _j, _utc, _x
 
 
 def cita_trafficstatus(raw: bytes) -> list[dict]:
@@ -64,6 +64,33 @@ def gtfs_stops(raw: bytes) -> list[dict]:
         ]
 
 
+def udata_datasets(raw: bytes) -> list[dict]:
+    """Parse une page de l'API udata en inventaire (sans description ni ressources)."""
+    out = []
+    for d in _j(raw).get("data", []):
+        res, m = d.get("resources") or [], d.get("metrics") or {}
+        out.append(
+            {
+                "dataset_id": d["id"],
+                "slug": d.get("slug"),
+                "title": (d.get("title") or "")[:140],
+                "organization": (d.get("organization") or {}).get("name"),
+                "license": d.get("license"),
+                "frequency": d.get("frequency"),
+                "created_at_src": _utc(d.get("created_at")),
+                "last_modified_src": _utc(d.get("last_modified")),
+                "resources_count": len(res),
+                "formats": ",".join(sorted({r["format"] for r in res if r.get("format")})),
+                "views": m.get("views"),
+                "followers": m.get("followers"),
+                "reuses": m.get("reuses"),
+                "archived": bool(d.get("archived")),
+                "page_url": d.get("page"),
+            }
+        )
+    return out
+
+
 DATAPUB_PARSERS: dict[str, Callable[[bytes], list[dict]]] = {
-    f.__name__: f for f in (cita_trafficstatus, gtfs_stops)
+    f.__name__: f for f in (cita_trafficstatus, gtfs_stops, udata_datasets)
 }

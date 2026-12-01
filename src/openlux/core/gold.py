@@ -32,6 +32,7 @@ GOLD_KEYS: dict[str, str] = {
     "gold_lu_alerts": "alert_id",
     "gold_transit_stops": "stop_id",
     "gold_traffic_flow": "site_id, hour_utc",
+    "gold_udata_inventory": "dataset_id",
     "gold_statec_series": "dataset_id, series_key, time_period",
     "gold_electricity_spot": "observed_at_utc",
     "gold_building_permits": "canton_code, building_type_code, reference_year",

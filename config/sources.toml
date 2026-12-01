@@ -1643,3 +1643,89 @@ url = "https://www.cita.lu/info_trafic/datex/trafficstatus_b40"
 [sources.quality]
 required_fields = ["site_id", "observed_at"]
 min_rows = 1
+
+# ───────────── INVENTAIRE DU PORTAIL data.public.lu (udata) : 1000 jeux par page, tri par création ─────────────
+[[sources]]
+id = "udata_inventory_p1"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 1 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=1&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 1
+
+[[sources]]
+id = "udata_inventory_p2"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 2 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=2&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 1
+
+[[sources]]
+id = "udata_inventory_p3"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 3 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=3&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 1
+
+[[sources]]
+id = "udata_inventory_p4"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 4 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=4&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 1
+
+[[sources]]
+id = "udata_inventory_p5"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 5 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=5&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 0
