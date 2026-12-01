@@ -100,6 +100,7 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 - `pytest` (83 tests, 100 % hors ligne) sur de **vraies réponses réduites** (`tests/fixtures/`, capturées le 24/11/2026).
 - `dbt test` : unicité des clés Gold, absence d'e-mail ou de téléphone dans les textes, points rattachés à un canton situés dans l'emprise du Luxembourg (bloquants) ; `not_in_future` sur `observed_at_utc` des 6 tables d'observation (`models/gold/_gold_quality.yml`, `severity: warn`, non bloquant).
 - Trust Score = 0,35 × fraîcheur + 0,25 × complétude (`min_rows`) + 0,20 × validité + 0,20 × source (backup 80) ; échec de collecte ⇒ `ERROR` (< 60). Le pipeline collecte, lance dbt, **puis** note : la validité = % de nœuds dbt réussis touchant les tables Gold de la source. Validité < 100, champ requis vide ou chute de volume ⇒ `ATTENTION` (score ≤ 84), avec le constat dans `error_message` (« Anomalie » du site). Un `dbt seed/run/test` en erreur arrête l'export, mais `STATUS.md` est d'abord régénéré.
+- `gold_coverage` : une ligne par table (lignes, première/dernière date, `history_days`, `cantons_covered`, `cantons_missing` sur 12). Calculée par dbt sur Bronze : complète sur le VPS, limitée au run courant en CI.
 - Fraîcheur de la donnée : le drawer du site affiche le max de la colonne temporelle (`coverage.to`) et son âge, distinct de la date de collecte.
 - `gold_luxembourg_daily_context` ne recalcule que la veille et le jour courant ; les jours antérieurs restent figés dans le Parquet.
 

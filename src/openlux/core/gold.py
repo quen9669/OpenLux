@@ -40,6 +40,7 @@ GOLD_KEYS: dict[str, str] = {
     "gold_events": "event_key",
     "gold_strikes_news": "article_id",
     "gold_luxembourg_daily_context": "context_date, canton",
+    "gold_coverage": "table_name",
 }
 
 
