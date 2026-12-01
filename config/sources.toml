@@ -974,3 +974,292 @@ url = "https://news.google.com/rss/search?q=gr%C3%A8ve+Luxembourg&hl=fr&gl=LU&ce
 url = "https://www.rtl.lu/rss/national"
 [sources.quality]
 required_fields = ["article_id", "published_at_utc"]
+
+# ───────────────────────── STATEC : séries LUSTAT génériques (format long) ─────────────────────────
+[[sources]]
+id = "statec_b1100"
+domain = "statistics"
+description = "STATEC DF_B1100 : Population résidente par sexe et nationalité (1821→)"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B1100/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b1115"
+domain = "statistics"
+description = "STATEC DF_B1115 : Évolution de la population totale, luxembourgeoise et étrangère"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B1115/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b2112"
+domain = "statistics"
+description = "STATEC DF_B2112 : Indicateurs démographiques (natalité, nuptialité, fécondité)"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B2112/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b2400"
+domain = "statistics"
+description = "STATEC DF_B2400 : Arrivées, départs et solde migratoire"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B2400/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b3010"
+domain = "statistics"
+description = "STATEC DF_B3010 : Emploi et chômage mensuels"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 1440
+sla_minutes = 47520
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B3010/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b3019"
+domain = "statistics"
+description = "STATEC DF_B3019 : Emploi, chômage et taux de chômage mensuels désaisonnalisés"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 1440
+sla_minutes = 47520
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B3019/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b3201"
+domain = "statistics"
+description = "STATEC DF_B3201 : Offres et demandes d'emploi"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B3201/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_c1202"
+domain = "statistics"
+description = "STATEC DF_C1202 : Revenu annuel brut moyen par activité économique"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_C1202/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_c1600"
+domain = "statistics"
+description = "STATEC DF_C1600 : Salaires mensuels par commune"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_C1600/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_c5201"
+domain = "statistics"
+description = "STATEC DF_C5201 : Criminalité générale enregistrée par la police"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_C5201/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_a3207"
+domain = "statistics"
+description = "STATEC DF_A3207 : Émissions trimestrielles de CO2 de la combustion d'énergie"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 175200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_A3207/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_a4203"
+domain = "statistics"
+description = "STATEC DF_A4203 : Production d'électricité"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_A4203/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_d6120"
+domain = "statistics"
+description = "STATEC DF_D6120 : Immatriculations de véhicules neufs par type"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_D6120/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_d6130"
+domain = "statistics"
+description = "STATEC DF_D6130 : Parc de véhicules routiers immatriculés par type"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 1440
+sla_minutes = 47520
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_D6130/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_e2100"
+domain = "statistics"
+description = "STATEC DF_E2100 : Agrégats du PIB, trois approches, annuel"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_E2100/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_e2500"
+domain = "statistics"
+description = "STATEC DF_E2500 : Agrégats du PIB, trois approches, trimestriel"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 175200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_E2500/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 from collections.abc import Callable
 from functools import partial
 
@@ -127,6 +128,32 @@ def lustat_csv(raw: bytes) -> list[dict]:
     return out
 
 
+def lustat_series(raw: bytes) -> list[dict]:
+    """Parse un SDMX-CSV LUSTAT quelconque en format long : une ligne par observation chiffrée."""
+    rows = list(csv.reader(io.StringIO(raw.decode("utf-8-sig"))))
+    head, out = rows[0], []
+    # POURQUOI : dimensions = paires (code, libellé) entre ACTION et TIME_PERIOD ; les notes et
+    # statuts qui suivent la valeur ne sont pas des dimensions de série.
+    end = head.index("TIME_PERIOD")
+    dims = [(head[i], i) for i in range(4, end, 2) if head[i] != "FREQ"]
+    for r in rows[1:]:
+        if (val := _f(r[head.index("OBS_VALUE")])) is None:
+            continue  # POURQUOI : « Not available » = absence de donnée, jamais un zéro
+        out.append(
+            {
+                "dataset_id": r[1].split(":")[-1].split("(")[0],
+                "dataset_title": r[2],
+                "series_key": "|".join(r[i] for _, i in dims),
+                "series_label": " | ".join(r[i + 1] for _, i in dims),
+                "dimensions": json.dumps({k: r[i + 1] for k, i in dims}, ensure_ascii=False),
+                "freq": r[head.index("FREQ")],
+                "time_period": r[end],
+                "obs_value": val,
+            }
+        )
+    return out
+
+
 _MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
 
 
@@ -154,6 +181,7 @@ CIVIC_PARSERS: dict[str, Callable[[bytes], list[dict]]] = {
         petitions_chd_csv,
         adem_communes_csv,
         lustat_csv,
+        lustat_series,
         fuel_prices_csv,
     )
 } | {

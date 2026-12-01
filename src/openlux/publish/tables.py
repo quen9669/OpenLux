@@ -26,6 +26,7 @@ TABLE_INFO: dict[str, tuple[str, str, list[str]]] = {
     "gold_aviation": ("Mobilité", "Aéronefs au-dessus du Luxembourg", [_GEO]),
     "gold_fuel_prices": ("Économie", "Prix mensuels des carburants", []),
     "gold_inflation": ("Économie", "Indice des prix IPCN (STATEC)", ["SDMX"]),
+    "gold_statec_series": ("Économie", "Séries statistiques STATEC", ["SDMX"]),
     "gold_electricity_spot": ("Économie", "Prix spot électricité DE-LU", []),
     "gold_unemployment": ("Économie", "Demandeurs d'emploi par commune (ADEM)", []),
     "gold_building_permits": ("Logement", "Logements autorisés par canton (STATEC)", ["SDMX"]),

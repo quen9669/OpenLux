@@ -48,3 +48,5 @@ UNION ALL
 SELECT 'gold_strikes_news' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_strikes_news') }} GROUP BY article_id HAVING COUNT(*) > 1
 UNION ALL
 SELECT 'gold_luxembourg_daily_context' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_luxembourg_daily_context') }} GROUP BY context_date, canton HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'gold_statec_series' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_statec_series') }} GROUP BY dataset_id, series_key, time_period HAVING COUNT(*) > 1
