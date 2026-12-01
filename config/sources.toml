@@ -1487,3 +1487,159 @@ url = "https://features.geoportail.lu/collections/423/items?f=json&limit=2000"
 [sources.quality]
 required_fields = ["collection_id", "feature_id", "lat", "lon"]
 min_rows = 1
+
+# ───────────── DATA.PUBLIC.LU : LU-Alert, GTFS et trafic mesuré Cita ─────────────
+[[sources]]
+id = "lu_alert_cap"
+domain = "alerts"
+description = "Dernière alerte LU-Alert (CAP-LU) publiée sur data.public.lu"
+semantic_summary = "Rappels alimentaires, alertes météo et sécurité civile : type, niveau cell broadcast, validité, titre."
+known_limitations = "Une publication = une alerte : seule la plus récente est lue à chaque collecte ; description éditoriale volontairement exclue."
+parser = "lu_alert_cap"
+cadence_minutes = 30
+sla_minutes = 1440
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/67aca67bcaea3ae62308114f/"
+follow = "resources.0.url"
+[sources.quality]
+required_fields = ["alert_id", "sent_utc", "event"]
+min_rows = 1
+
+[[sources]]
+id = "gtfs_stops_lu"
+domain = "transit"
+description = "Arrêts et gares du réseau de transport public luxembourgeois (GTFS Mobiliteit.lu)"
+semantic_summary = "Arrêts de bus, tram et train avec position, gare parente, quai et accessibilité PMR."
+known_limitations = "Seul stops.txt est lu (horaires exclus) ; accessibilité 0 = inconnue."
+parser = "gtfs_stops"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/"
+follow = "resources.0.url"
+[sources.quality]
+required_fields = ["stop_id", "stop_name", "lat", "lon"]
+min_rows = 1000
+
+[[sources]]
+id = "traffic_flow_cita_a1"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A1 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a1"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a3"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A3 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a3"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a4"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A4 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a4"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a6"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A6 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a6"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a7"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A7 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a7"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a13"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A13 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a13"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_b40"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur B40 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_b40"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1

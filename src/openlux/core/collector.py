@@ -5,6 +5,7 @@ Hors-scope : N'exécute pas dbt ; n'écrit JAMAIS de données de substitution si
 
 from __future__ import annotations
 
+import functools
 import gzip
 import hashlib
 import json
@@ -19,9 +20,11 @@ import httpx
 
 from openlux.config import EndpointConfig, SourceConfig
 from openlux.core.parsers import TRAFFIC_PARSERS
+from openlux.core.parsers_cap import CAP_PARSERS
 from openlux.core.parsers_city import CITY_PARSERS
 from openlux.core.parsers_civic import CIVIC_PARSERS
 from openlux.core.parsers_culture import CULTURE_PARSERS
+from openlux.core.parsers_datapub import DATAPUB_PARSERS
 from openlux.core.parsers_env import ENV_PARSERS
 from openlux.core.parsers_files import FILE_PARSERS
 from openlux.core.parsers_ogc import OGC_PARSERS
@@ -37,6 +40,8 @@ PARSERS = (
     | CULTURE_PARSERS
     | FILE_PARSERS
     | OGC_PARSERS
+    | CAP_PARSERS
+    | DATAPUB_PARSERS
 )
 BRONZE = Path("data/bronze")
 
@@ -96,6 +101,15 @@ def _fetch_endpoint(endpoint: EndpointConfig, client: httpx.Client, timeout: flo
         try:
             resp = client.get(url, headers=headers, timeout=timeout, follow_redirects=True)
             resp.raise_for_status()
+            if endpoint.follow:
+                # POURQUOI : URL de la dernière ressource data.public.lu (change à chaque dépôt)
+                nxt = functools.reduce(
+                    lambda o, k: o[int(k) if k.isdigit() else k],
+                    endpoint.follow.split("."),
+                    resp.json(),
+                )
+                resp = client.get(nxt, headers=headers, timeout=timeout, follow_redirects=True)
+                resp.raise_for_status()
             return resp.content
         except (httpx.TransportError, httpx.HTTPStatusError):
             # POURQUOI : CDN en cours de rafraîchissement / serveurs Overpass saturés => 2e essai
