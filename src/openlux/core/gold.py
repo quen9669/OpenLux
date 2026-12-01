@@ -28,6 +28,7 @@ GOLD_KEYS: dict[str, str] = {
     "gold_aviation": "icao24, observed_at_utc",
     "gold_fuel_prices": "reference_month, energy_type",
     "gold_inflation": "reference_month",
+    "gold_geoportail_features": "collection_id, feature_id",
     "gold_statec_series": "dataset_id, series_key, time_period",
     "gold_electricity_spot": "observed_at_utc",
     "gold_building_permits": "canton_code, building_type_code, reference_year",

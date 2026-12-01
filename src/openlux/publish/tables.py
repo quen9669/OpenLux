@@ -32,6 +32,11 @@ TABLE_INFO: dict[str, tuple[str, str, list[str]]] = {
     "gold_building_permits": ("Logement", "Logements autorisés par canton (STATEC)", ["SDMX"]),
     "gold_housing_prices": ("Logement", "Prix annoncés par commune (Observatoire)", []),
     "gold_holidays": ("Calendrier", "Jours fériés LU/FR/BE/DE et vacances", []),
+    "gold_geoportail_features": (
+        "Territoire",
+        "Objets Geoportail (musées, gares, éoliennes…)",
+        [_GEO],
+    ),
     "gold_equipment": ("Territoire", "Équipements : recyclage, DAE, vélo", [_GEO]),
     "gold_petitions": ("Vie civique", "Pétitions à la Chambre des Députés", []),
     "gold_culture_events": ("Culture", "Agenda culturel", [_GEO]),

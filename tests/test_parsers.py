@@ -39,6 +39,7 @@ def run(parser: str, fixture: str) -> list[dict]:
         ("adem_communes_csv", "adem_communes.csv", "reference_month"),
         ("lustat_csv", "lustat_ipcn.csv", "time_period"),
         ("lustat_csv", "lustat_permits.csv", "time_period"),
+        ("ogc_features", "geoportail_ogc_gares.json", "feature_id"),
         ("lustat_series", "lustat_b1100.csv", "series_key"),
         ("fuel_prices_csv", "fuel_prices.csv", "energy_type"),
         ("recycling_gml", "recycling_centers.gml", "item_id"),

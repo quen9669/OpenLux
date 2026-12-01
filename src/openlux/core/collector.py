@@ -24,6 +24,7 @@ from openlux.core.parsers_civic import CIVIC_PARSERS
 from openlux.core.parsers_culture import CULTURE_PARSERS
 from openlux.core.parsers_env import ENV_PARSERS
 from openlux.core.parsers_files import FILE_PARSERS
+from openlux.core.parsers_ogc import OGC_PARSERS
 from openlux.core.parsers_transit import TRANSIT_PARSERS
 from openlux.core.sanitizer import apply_factual_only, sanitize_value
 
@@ -35,6 +36,7 @@ PARSERS = (
     | CIVIC_PARSERS
     | CULTURE_PARSERS
     | FILE_PARSERS
+    | OGC_PARSERS
 )
 BRONZE = Path("data/bronze")
 

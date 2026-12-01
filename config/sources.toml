@@ -1367,3 +1367,123 @@ url = "https://api.energy-charts.info/price?bzn=DE-LU&start=2022-01-01&end=2024-
 [sources.quality]
 required_fields = ["observed_at", "price_eur_per_mwh"]
 min_rows = 96
+
+# ───────── GEOPORTAIL : OGC API Features (collections statiques, parser générique ogc_features) ─────────
+[[sources]]
+id = "geoportail_musees"
+domain = "territory"
+description = "Musées et sites culturels du Luxembourg (Geoportail, collection 2043)"
+semantic_summary = "Musées (Geoportail) : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/2043/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_campings"
+domain = "territory"
+description = "Campings du Luxembourg (Geoportail, collection 2037)"
+semantic_summary = "Campings : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/2037/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_stations_velo"
+domain = "territory"
+description = "Stations de recharge e-bike et de service vélo (Geoportail, collection 2040)"
+semantic_summary = "Stations de recharge et service vélo : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/2040/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_eau_potable"
+domain = "territory"
+description = "Bornes publiques d'eau potable par commune (Geoportail, collection 3066)"
+semantic_summary = "Bornes publiques d'eau potable : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/3066/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_eoliennes"
+domain = "territory"
+description = "Éoliennes (puissance, hauteur, état) (Geoportail, collection 1360)"
+semantic_summary = "Éoliennes : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/1360/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_comptage_cyclistes"
+domain = "territory"
+description = "Postes de comptage du trafic cycliste sur les pistes nationales (Geoportail, collection 3406)"
+semantic_summary = "Postes de comptage cycliste : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/3406/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_gares_cfl"
+domain = "territory"
+description = "Gares CFL avec ligne et point kilométrique (Geoportail, collection 423)"
+semantic_summary = "Gares CFL : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/423/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1

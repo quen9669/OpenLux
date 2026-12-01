@@ -73,7 +73,7 @@ Environnement : `gold_weather_observations`, `gold_air_quality` (+ pollens), `go
 `gold_roadworks`, `gold_transit_disruptions`, `gold_mobility_veloh`, `gold_mobility_parkings`,
 `gold_chargy_stations`, `gold_aviation`. Économie : `gold_fuel_prices`, `gold_inflation`, `gold_statec_series` (16 séries STATEC en format long),
 `gold_electricity_spot`, `gold_unemployment`. Logement : `gold_building_permits`, `gold_housing_prices`.
-Calendrier : `gold_holidays`. Territoire : `gold_equipment`. Vie civique : `gold_petitions`.
+Calendrier : `gold_holidays`. Territoire : `gold_equipment`, `gold_geoportail_features` (7 collections OGC API Features, parser `ogc_features`). Vie civique : `gold_petitions`.
 Culture : `gold_culture_events` (une ligne par fiche source), `gold_events` (une ligne par événement réel). Actualité : `gold_strikes_news`. Synthèse : `gold_luxembourg_daily_context`
 (jour × canton).
 
