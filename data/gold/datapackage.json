@@ -14,8 +14,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 24214,
-      "sha256": "62a4e75b3f88f78422c91c265eb4503e863ff42198b5a16324a550df6c983703",
+      "row_count": 24472,
+      "sha256": "a1f59ab393fd0f0ea5e1790e61fdcfc3a5ddd6836867a3ff605dfa85bf04da78",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -123,7 +123,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 288000,
-      "sha256": "8caa6f747f1148ea56e5719ba226cc8cdd5c538db9b72bb862554069fed54abe",
+      "sha256": "77b963f040aa19137a4cedd7580039f622914ba47adadb4319dcd67e174d6c73",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -213,8 +213,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 53197,
-      "sha256": "64cf769f2631977d7abc413a73850ed986a8582a42a35ea7ae4952112b1c6473",
+      "row_count": 56349,
+      "sha256": "31d0e8d79ac76638e977b3cc99a64805cee394d3d22803acd0d844759f696f79",
       "licenses": [
         "CC0-1.0"
       ],
@@ -281,7 +281,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 15,
-      "sha256": "20b58be183c913941cb00e0b219414f7a5f272731c31ca7d4a16d36876da3b4c",
+      "sha256": "e156d84c1d0d8259206ce54ff0bdb2c373b5847675c3ded9a6499f02b39aaf00",
       "licenses": [
         "CC0-1.0"
       ],
@@ -414,8 +414,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 158,
-      "sha256": "ba55b6c9600c633e6d93fdc19117f189e75934d8a84130b44246908a7f92909d",
+      "row_count": 304,
+      "sha256": "3c0be52d81152c6afd09d4858e2ec2cb36b580636b8d54fccef25295428bfff2",
       "licenses": [
         "CC0-1.0",
         "etalab-2.0",
@@ -429,6 +429,10 @@
         {
           "title": "traffic_de_a1",
           "path": "https://verkehr.autobahn.de/o/autobahn/A1/services/warning"
+        },
+        {
+          "title": "traffic_de_a64",
+          "path": "https://verkehr.autobahn.de/o/autobahn/A64/services/warning"
         },
         {
           "title": "traffic_de_a8",
@@ -527,8 +531,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 435,
-      "sha256": "b5aa8907df6652ded0476a64599631a74c2bcc22aaf83a2f5ada0fe737603330",
+      "row_count": 474,
+      "sha256": "946f3b152b072f12800ff54f66f2643e70e02eb3b3210c0d6449bef45d1330a2",
       "licenses": [
         "CC0-1.0"
       ],
@@ -622,8 +626,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 69,
-      "sha256": "3bce2e011bc7cb3cc7d2acc6e069d388f2b9a31ad208fffe7e68fb5cc1e0c0de",
+      "row_count": 99,
+      "sha256": "ea8102921720bf60a4ce2a67498e242f77d66782f50449622b16e0ef6f23cfb4",
       "licenses": [
         "CC0-1.0",
         "ODbL-1.0",
@@ -703,8 +707,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 2671,
-      "sha256": "bfe547472177f44ce3048573540588c2952ada20b12c5898e27d98a3cd23cb2e",
+      "row_count": 27229,
+      "sha256": "f92dae71c57df0b424e16947f46030eb9fb4af3080e8c715e51899bd5312713f",
       "licenses": [
         "unspecified"
       ],
@@ -802,8 +806,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 667,
-      "sha256": "61b8f19bc5615f6a0010a1b5504f5dd27174d5b199bccba2291c0c88f8ecb811",
+      "row_count": 5858,
+      "sha256": "09d14db3e4712586d34446d755504e69d76aeb32881994b71ade2f47458b9e54",
       "licenses": [
         "CC0-1.0"
       ],
@@ -901,8 +905,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 11528,
-      "sha256": "292bd1220f673907fdeb7e123b0ca44b066f775439c949f9acd22bb87f5aabc5",
+      "row_count": 104800,
+      "sha256": "a78c3cdc98ed33194008f0c9b9b5d65ae58fc642811b4b299114ff5e904d82e1",
       "licenses": [
         "CC0-1.0"
       ],
@@ -980,8 +984,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 112,
-      "sha256": "7e737738c6ae2ed2c406b0e85cec0274a71886acc48afa8f370057e9abf66c69",
+      "row_count": 544,
+      "sha256": "2384053a93afe4756f0229958aa3e3b556fde3f9dd064f595877c64dc8b66d90",
       "licenses": [
         "unspecified"
       ],
@@ -1060,7 +1064,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 77,
-      "sha256": "7380d323213ca1fe98e94e57728711ccc93a3e0ad5c059a3438efd505a84a6ef",
+      "sha256": "f5cdb1b72f0c509bc35170b0f8d6bd7343ba090c6c54c4d86af3ca6e6e24aff7",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1107,7 +1111,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 946,
-      "sha256": "07b37a70a1555f08f8be0c9c64ccad998b472c6ab9a8ccd161b2634080237e8d",
+      "sha256": "2a68983d1282b6ad76f062561e35d32c36dae453ca0b70eb69fad83a131898f2",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -1154,7 +1158,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 47643,
-      "sha256": "07a0ffa21f2ac013e5629eec5a27f242aba328ae6dbb99988a1ca08dc71f4951",
+      "sha256": "3588d1b8d663a2dc66d97c5019bae1b21eb95b570daa8535924675075ed34ded",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -1197,7 +1201,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 36186,
-      "sha256": "835275ffc9e5ef2bf407323680ab92d471a01126edddf2af6bc9d399707f07c3",
+      "sha256": "8a0adad47faf2b1741bd6a910b2eb601091ac3c14843f5ea68344ffc56f907a0",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1252,7 +1256,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1040,
-      "sha256": "b4c778a8810309f520c1ef272c9f709ce4638e4fd450f55d5e6668130a74b7db",
+      "sha256": "73a1821b66b9560784a48be873be7e87b989399925faa0b2dc023458fe7ec66a",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -1311,7 +1315,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3382,
-      "sha256": "c97c66727cff9d9a04f626275b91ecdf793ecfaf9a48245f2edef1ba27ac37d1",
+      "sha256": "3623c6263c87f9f964dabd85259ce749bb056a7a54c3e7fc89f6ccfba151c88e",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1378,7 +1382,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 435,
-      "sha256": "abe668b713a2884f09d461aa7c2c6ba8202fb4b0980503de4e5f2209ee3d8e89",
+      "sha256": "490ba7913980ee8161a38a71997c1ea6236f745592d65a8396e35720d844092c",
       "licenses": [
         "CC0-1.0",
         "unspecified"
@@ -1457,8 +1461,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 1021,
-      "sha256": "b1bc1c16f107bed154f34cfc0c474ea0151877a53bc9a54c819945cd6cdd34c5",
+      "row_count": 1024,
+      "sha256": "b2bada7ede5d91e0558fa5ebebd06aa7099fd00a97f6976bf303cfdbc2326383",
       "licenses": [
         "CC0-1.0",
         "ODbL-1.0"
@@ -1538,7 +1542,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3146,
-      "sha256": "a1e12c2b2767ae452abe12833adb03be27de6c2bf941e5ad7a0188da30399e36",
+      "sha256": "fbd87c28f8a894bd57d11a6f458463b248b17164fceb2ecbc69a40ef84f76778",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1592,8 +1596,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 4264,
-      "sha256": "7568d2c0b1efddf6c34ac9c6a1b5ff57b252897ae2e4e54f3fd3e439b7a217cb",
+      "row_count": 4266,
+      "sha256": "7d67e50f2c65916c21a5d2032d6386ff003903d9c46b2b62fa9e10fd9b19a6f8",
       "licenses": [
         "unspecified"
       ],
@@ -1740,7 +1744,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3333,
-      "sha256": "f4a6886b1d2151c9a93db9091344fa6abdeb95854e9c22488b40ea51986e7670",
+      "sha256": "6fa465ac87be130f1164af673a63e52c284ea99b030d87a52596c24e36c74116",
       "licenses": [],
       "sources": [],
       "schema": {
@@ -1863,8 +1867,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 135,
-      "sha256": "48f7cbdef524003323f3d02c2a1508b64a7798c4ee42475c9fa2414380e952ac",
+      "row_count": 140,
+      "sha256": "1a54221ac964176e30d78d8b04ef0ffe56e27969835836646985ff61ec25d53e",
       "licenses": [
         "unspecified"
       ],
@@ -1919,7 +1923,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1008,
-      "sha256": "14a85b7aa4b2d8885281f7e9608577b03dd99bf360a4384925c9738ff4f464a3",
+      "sha256": "d22667c2124ab58cd7e54349457378bce60d355a714fe98290c1a1bff23c06d6",
       "licenses": [],
       "sources": [],
       "schema": {
