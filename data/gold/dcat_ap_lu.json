@@ -14,7 +14,7 @@
       "title": "Météo horaire (station Findel + 12 cantons)",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_weather_observations.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 187082,
+      "byteSize": 186511,
       "license": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -25,7 +25,7 @@
       "title": "Qualité de l'air et pollens (modèle CAMS)",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_air_quality.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 448762,
+      "byteSize": 441526,
       "license": [
         "CC-BY-4.0"
       ]
@@ -35,7 +35,7 @@
       "title": "Niveaux d'eau des rivières (15 min)",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_water_levels.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 83622,
+      "byteSize": 83872,
       "license": [
         "CC0-1.0"
       ]
@@ -65,7 +65,7 @@
       "title": "Événements trafic LU et frontaliers",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_events.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 20233,
+      "byteSize": 20298,
       "license": [
         "CC0-1.0",
         "etalab-2.0",
@@ -77,7 +77,7 @@
       "title": "Chantiers routiers",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_roadworks.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 24839,
+      "byteSize": 24770,
       "license": [
         "CC0-1.0"
       ]
@@ -99,7 +99,7 @@
       "title": "Disponibilités Vel'oh",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_veloh.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 152391,
+      "byteSize": 153208,
       "license": [
         "unspecified"
       ]
@@ -109,7 +109,7 @@
       "title": "Occupation des parkings (Ville)",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_parkings.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 19949,
+      "byteSize": 20062,
       "license": [
         "CC0-1.0"
       ]
@@ -119,7 +119,7 @@
       "title": "Bornes de recharge Chargy",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_chargy_stations.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 78968,
+      "byteSize": 78896,
       "license": [
         "CC0-1.0"
       ]
@@ -129,7 +129,7 @@
       "title": "Aéronefs au-dessus du Luxembourg",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_aviation.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 22130,
+      "byteSize": 22162,
       "license": [
         "unspecified"
       ]
@@ -241,7 +241,7 @@
       "title": "Événements unifiés multi-sources",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_events.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 279772,
+      "byteSize": 279758,
       "license": []
     },
     {
@@ -249,7 +249,7 @@
       "title": "Articles de presse sur les grèves",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_strikes_news.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 52976,
+      "byteSize": 52989,
       "license": [
         "unspecified"
       ]
@@ -259,7 +259,7 @@
       "title": "Contexte quotidien par canton",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_luxembourg_daily_context.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 12914,
+      "byteSize": 12911,
       "license": []
     }
   ]
