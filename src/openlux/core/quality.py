@@ -13,6 +13,15 @@ import duckdb
 
 from openlux.config import SourceConfig
 
+# Volumétrie par run : statut brut du collecteur (UNCHANGED vs SUCCESS), lignes écrites en Bronze,
+# doublons exacts dans la collecte, durée. NULL pour les runs antérieurs à ces colonnes.
+RUN_STATS_COLUMNS = (
+    "collector_status VARCHAR",
+    "rows_ingested BIGINT",
+    "duplicate_rows BIGINT",
+    "duration_ms BIGINT",
+)
+
 
 @dataclass
 class QualityMetrics:
@@ -34,6 +43,9 @@ def init_obs_runs_table(con: duckdb.DuckDBPyConnection) -> None:
             recorded_at_utc VARCHAR
         )
     """)
+    # POURQUOI : la base du VPS existe déjà ; les colonnes de volumétrie s'ajoutent sans rien perdre
+    for col in RUN_STATS_COLUMNS:
+        con.execute(f"ALTER TABLE obs_runs ADD COLUMN IF NOT EXISTS {col}")
 
 
 def calculate_trust_score(
@@ -100,6 +112,7 @@ def record_run(
     last_changed_utc: str,
     sha256: str,
     error_message: str | None = None,
+    stats: tuple[str, int, int, int] = ("", 0, 0, 0),
 ) -> None:
     vals = [
         run_id,
@@ -117,8 +130,9 @@ def record_run(
         sha256,
         error_message or "",
         datetime.now(UTC).isoformat(),
+        *stats,
     ]
-    con.execute("INSERT INTO obs_runs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", vals)
+    con.execute(f"INSERT INTO obs_runs VALUES ({', '.join('?' * len(vals))})", vals)
 
 
 def get_latest_source_health(con: duckdb.DuckDBPyConnection) -> dict[str, dict[str, Any]]:

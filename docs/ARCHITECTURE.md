@@ -63,6 +63,7 @@ est régénéré par `scripts/build_reference_seeds.py` depuis les limites admin
 | `core/gold_query.py` | Lecture paramétrée (`?`), filtre rayon (haversine SQL), streaming CSV et GeoJSON, métadonnées mesurées. |
 | `core/checks.py` | Contrôles après dbt : validité par source (`run_results.json` + `manifest.json` → tables `gold_*` → `source_id`), chute de volume (< 50 % de la médiane des 5 derniers runs, sources avec `min_rows` > 0 seulement), `required_fields` vides. |
 | `core/quality.py` / `core/monitoring.py` | Trust Score (un échec de collecte vaut toujours `ERROR`), `obs_runs`, `STATUS.md`, `/v1/status`. |
+| `core/run_metrics.py` | `/metrics` : volumétrie par source depuis `obs_runs` (passages par statut, lignes écrites en Bronze, doublons exacts, durée, cause du dernier échec, dernier succès, cadence, SLA) et par table Gold (lignes, clés en double). Alimente le dashboard Grafana « OpenLux - Qualité des sources » (dépôt Référentiel). |
 | `publish/opendata_lu.py`, `publish/tables.py` | Catalogue mesuré (volumes, couverture, sources, licences) → API, site, Data Package, DCAT-AP-LU. |
 | `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/data`, `/v1/exports`, `/v1/status`) et 4 outils MCP. |
 

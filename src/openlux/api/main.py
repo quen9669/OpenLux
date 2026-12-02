@@ -26,6 +26,7 @@ from openlux.core.gold_query import (
 )
 from openlux.core.monitoring import build_monitoring_payload, format_prometheus_metrics
 from openlux.core.quality import get_latest_source_health, get_source_run_history
+from openlux.core.run_metrics import format_run_metrics
 from openlux.publish.opendata_lu import build_catalog
 
 _cached_health: dict[str, Any] = {}
@@ -94,7 +95,14 @@ def get_status() -> dict[str, Any]:
 def get_prometheus_metrics() -> PlainTextResponse:
     sources = load_sources_config()
     health, _ = _get_health_and_history()
-    return PlainTextResponse(format_prometheus_metrics(sources, health))
+    text, db = format_prometheus_metrics(sources, health), Path("data/openlux.duckdb")
+    for _ in range(3):  # POURQUOI : le collecteur écrit la base : verrou court, on réessaie
+        try:
+            with duckdb.connect(str(db), read_only=True) as con:
+                return PlainTextResponse(text + format_run_metrics(con, sources))
+        except duckdb.Error:
+            time.sleep(0.05)
+    return PlainTextResponse(text + format_run_metrics(None, sources))
 
 
 @app.get("/v1/datasets")
