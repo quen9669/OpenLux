@@ -4,26 +4,26 @@
 
 | Domaine | Source ID | État | Trust Score | Source Active | Lignes | Dernier contrôle (UTC) | Dernière mutation (UTC) | Licence |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- | :--- |
-| *weather* | `meteo_findel_meteolux` | 🟡 `ATTENTION` | 84.0 | - | 1 | 2026-12-02T19:56:05.093886+00:00 | 2026-12-02T19:56:05.093886+00:00 | `CC0-1.0` |
+| *weather* | `meteo_findel_meteolux` | 🟡 `ATTENTION` | 84.0 | - | 1 | 2026-12-02T20:09:29.740796+00:00 | 2026-12-02T20:09:29.740796+00:00 | `CC0-1.0` |
 | *weather* | `meteo_cantons_openmeteo` | 🟡 `ATTENTION` | 84.0 | - | 2304 | 2026-12-02T19:43:10.827894+00:00 | 2026-12-02T19:43:10.827894+00:00 | `CC-BY-4.0` |
 | *air_quality* | `air_quality_openmeteo` | 🟡 `ATTENTION` | 84.0 | - | 11520 | 2026-12-02T19:49:32.557061+00:00 | 2026-12-02T12:27:39.804462+00:00 | `CC-BY-4.0` |
 | *air_quality* | `pollen_openmeteo` | 🟡 `ATTENTION` | 84.0 | - | 11520 | 2026-12-02T19:36:45.758301+00:00 | 2026-12-02T01:18:09.076491+00:00 | `CC-BY-4.0` |
 | *water_levels* | `water_levels_age` | 🟢 `GOOD` | 100.0 | primary | 28171 | 2026-12-02T19:49:33.185716+00:00 | 2026-12-02T19:49:33.185716+00:00 | `CC0-1.0` |
 | *bathing_water* | `bathing_status_age` | 🟢 `GOOD` | 100.0 | primary | 15 | 2026-12-02T16:08:10.608453+00:00 | 2026-11-30T16:00:15.484516+00:00 | `CC0-1.0` |
 | *bathing_water* | `bathing_quality_age` | 🟢 `GOOD` | 100.0 | primary | 15 | 2026-12-02T16:02:07.436229+00:00 | 2026-11-30T16:00:15.631785+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_cita_datex2` | 🟢 `GOOD` | 100.0 | primary | 32 | 2026-12-02T19:43:11.164145+00:00 | 2026-12-02T19:43:11.164145+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_cita_datex2` | 🟢 `GOOD` | 100.0 | primary | 32 | 2026-12-02T20:02:32.580094+00:00 | 2026-12-02T19:43:11.164145+00:00 | `CC0-1.0` |
 | *traffic* | `traffic_vdl_info` | 🟢 `GOOD` | 100.0 | primary | 31 | 2026-12-02T19:49:34.563200+00:00 | 2026-12-01T22:36:47.284998+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_fr_dir_est` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-02T19:43:11.303165+00:00 | 2026-12-02T18:39:21.931467+00:00 | `etalab-2.0` |
-| *traffic* | `traffic_de_a1` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-02T19:43:11.759253+00:00 | 2026-12-02T13:17:20.916259+00:00 | `unspecified` |
-| *traffic* | `traffic_de_a8` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-02T19:43:11.875961+00:00 | 2026-12-02T19:23:29.410283+00:00 | `unspecified` |
-| *traffic* | `traffic_de_a64` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-02T19:43:11.993679+00:00 | 2026-11-30T17:40:14.929993+00:00 | `unspecified` |
-| *transit* | `rail_sncf_siri` | 🟢 `GOOD` | 100.0 | primary | 2 | 2026-12-02T19:43:12.127592+00:00 | 2026-12-02T19:23:29.663993+00:00 | `ODbL-1.0` |
-| *transit* | `rail_sncb_irail` | 🟢 `GOOD` | 100.0 | primary | 3 | 2026-12-02T19:43:12.549067+00:00 | 2026-12-02T19:10:21.885611+00:00 | `unspecified` |
-| *transit* | `bus_vdl_messages` | 🟢 `GOOD` | 100.0 | primary | 6 | 2026-12-02T19:43:12.732357+00:00 | 2026-12-01T04:32:19.041472+00:00 | `CC0-1.0` |
-| *mobility_veloh* | `veloh_stations` | 🟢 `GOOD` | 100.0 | primary | 140 | 2026-12-02T19:43:13.107664+00:00 | 2026-12-02T19:43:13.107664+00:00 | `unspecified` |
-| *mobility_parkings* | `parkings_vdl` | 🟢 `GOOD` | 100.0 | primary | 29 | 2026-12-02T19:43:13.335595+00:00 | 2026-12-02T19:43:13.335595+00:00 | `CC0-1.0` |
-| *mobility_charging* | `chargy_stations` | 🟢 `GOOD` | 100.0 | primary | 524 | 2026-12-02T19:43:13.869044+00:00 | 2026-12-02T19:43:13.869044+00:00 | `CC0-1.0` |
-| *aviation* | `aviation_opensky` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-02T19:43:14.746372+00:00 | 2026-12-02T19:43:14.746372+00:00 | `unspecified` |
+| *traffic* | `traffic_fr_dir_est` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-02T20:15:54.307339+00:00 | 2026-12-02T18:39:21.931467+00:00 | `etalab-2.0` |
+| *traffic* | `traffic_de_a1` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-02T20:02:32.783648+00:00 | 2026-12-02T13:17:20.916259+00:00 | `unspecified` |
+| *traffic* | `traffic_de_a8` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-02T20:02:32.894186+00:00 | 2026-12-02T20:02:32.894186+00:00 | `unspecified` |
+| *traffic* | `traffic_de_a64` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-02T20:02:33.020837+00:00 | 2026-11-30T17:40:14.929993+00:00 | `unspecified` |
+| *transit* | `rail_sncf_siri` | 🟢 `GOOD` | 100.0 | primary | 2 | 2026-12-02T20:02:33.147018+00:00 | 2026-12-02T19:23:29.663993+00:00 | `ODbL-1.0` |
+| *transit* | `rail_sncb_irail` | 🟢 `GOOD` | 100.0 | primary | 3 | 2026-12-02T20:15:54.890631+00:00 | 2026-12-02T20:15:54.890631+00:00 | `unspecified` |
+| *transit* | `bus_vdl_messages` | 🟢 `GOOD` | 100.0 | primary | 6 | 2026-12-02T20:15:55.159193+00:00 | 2026-12-01T04:32:19.041472+00:00 | `CC0-1.0` |
+| *mobility_veloh* | `veloh_stations` | 🟢 `GOOD` | 100.0 | primary | 140 | 2026-12-02T20:02:33.620689+00:00 | 2026-12-02T20:02:33.620689+00:00 | `unspecified` |
+| *mobility_parkings* | `parkings_vdl` | 🟢 `GOOD` | 100.0 | primary | 29 | 2026-12-02T20:02:58.823977+00:00 | 2026-12-02T20:02:58.823977+00:00 | `CC0-1.0` |
+| *mobility_charging* | `chargy_stations` | 🟢 `GOOD` | 100.0 | primary | 524 | 2026-12-02T20:02:58.991484+00:00 | 2026-12-02T20:02:58.991484+00:00 | `CC0-1.0` |
+| *aviation* | `aviation_opensky` | 🟢 `GOOD` | 100.0 | primary | 6 | 2026-12-02T20:15:55.742617+00:00 | 2026-12-02T20:15:55.742617+00:00 | `unspecified` |
 | *roadworks* | `roadworks_cita_current` | 🟢 `GOOD` | 100.0 | primary | 237 | 2026-12-02T16:14:11.066873+00:00 | 2026-12-02T16:14:11.066873+00:00 | `CC0-1.0` |
 | *roadworks* | `roadworks_cita_planned` | 🟢 `GOOD` | 100.0 | primary | 120 | 2026-12-02T16:08:10.777087+00:00 | 2026-12-02T16:08:10.777087+00:00 | `CC0-1.0` |
 | *roadworks* | `roadworks_vdl` | 🟢 `GOOD` | 100.0 | primary | 21 | 2026-12-02T16:14:11.299420+00:00 | 2026-12-02T04:10:18.398952+00:00 | `CC0-1.0` |
@@ -40,7 +40,7 @@
 | *calendar* | `holidays_fr` | 🟢 `GOOD` | 100.0 | primary | 72 | 2026-11-30T16:00:31.503842+00:00 | 2026-11-30T16:00:31.503842+00:00 | `unspecified` |
 | *calendar* | `holidays_be` | 🟢 `GOOD` | 100.0 | primary | 36 | 2026-11-30T16:00:31.952677+00:00 | 2026-11-30T16:00:31.952677+00:00 | `unspecified` |
 | *calendar* | `holidays_de` | 🟢 `GOOD` | 100.0 | primary | 124 | 2026-11-30T16:00:32.152556+00:00 | 2026-11-30T16:00:32.152556+00:00 | `unspecified` |
-| *alerts* | `weather_warnings_meteoalarm` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-02T19:43:14.936138+00:00 | 2026-11-30T16:00:32.386649+00:00 | `CC-BY-4.0` |
+| *alerts* | `weather_warnings_meteoalarm` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-02T20:15:55.967885+00:00 | 2026-11-30T16:00:32.386649+00:00 | `CC-BY-4.0` |
 | *equipment* | `aed_osm` | 🟡 `ATTENTION` | 84.0 | - | 301 | 2026-11-30T16:00:32.722650+00:00 | 2026-11-30T16:00:32.722650+00:00 | `ODbL-1.0` |
 | *equipment* | `recycling_centers` | 🟢 `GOOD` | 100.0 | primary | 26 | 2026-11-30T16:04:18.347095+00:00 | 2026-11-30T16:04:18.347095+00:00 | `CC0-1.0` |
 | *equipment* | `bike_routes_regional` | 🟢 `GOOD` | 100.0 | primary | 717 | 2026-11-30T16:04:18.800713+00:00 | 2026-11-30T16:04:18.800713+00:00 | `CC0-1.0` |
