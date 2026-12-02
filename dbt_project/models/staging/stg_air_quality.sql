@@ -7,6 +7,10 @@ SELECT
     COALESCE(c.lat, m.lat) AS lat, COALESCE(c.lon, m.lon) AS lon
 FROM (SELECT * FROM {{ bronze('air_quality_openmeteo', cols) }}
 UNION ALL BY NAME
-SELECT * FROM {{ bronze('pollen_openmeteo', cols) }}) m
+SELECT * FROM {{ bronze('pollen_openmeteo', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('air_quality_openmeteo_2020_2025', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('air_quality_openmeteo_recent', cols) }}) m
 LEFT JOIN {{ ref('ref_model_points') }} p USING (location_index)
 LEFT JOIN {{ ref('ref_communes_lu') }} c ON c.code_lau = p.code_lau

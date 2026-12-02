@@ -7,6 +7,11 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- Table `gold_udata_inventory` : inventaire des 3 224 jeux du portail data.public.lu (producteur, licence, fréquence, formats, audience).
+- Tables `gold_lu_alerts` (LU-Alert, CAP-LU), `gold_transit_stops` (2 805 arrêts GTFS) et `gold_traffic_flow` (trafic mesuré horaire, 7 axes Cita) ; option de source `follow` pour suivre la dernière ressource d'un jeu data.public.lu.
+- Table `gold_geoportail_features` : 7 collections Geoportail (OGC API Features) via le parser générique `ogc_features`.
+- Backfill : prix spot DE-LU depuis 2018-10, qualité de l'air CAMS depuis 2020 (3,2 M lignes), météo ERA5 depuis 2020 (sources `*_archive_*`, à collecter depuis le VPS).
+- Table `gold_statec_series` : 16 séries STATEC (population depuis 1821, emploi et chômage, PIB, salaires par commune, criminalité, véhicules, CO2, électricité) via le parser générique `lustat_series`.
 - Source `events_opderschmelz` (Dudelange) : 28 spectacles absents d'echo.lu ; statut complet ou annulé.
 - echo.lu : statut (annulé, complet), format (concert, atelier…) et public (enfants, famille) ; `gold_events.is_cancelled`.
 - echo.lu collecté en 9 fenêtres de dates : 3 644 fiches au lieu de 1 000 (plafond de l'index de recherche) ; `quality.max_rows` signale une page pleine.

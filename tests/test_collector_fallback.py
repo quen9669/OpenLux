@@ -108,3 +108,20 @@ def test_url_date_tokens() -> None:
     assert url == "x?from=2025-01-01&to=2026-11-24&y=2027&t=1795521600000"
     # fenêtres de dates (index plafonné) : +3 jours = +259 200 000 ms
     assert _expand_url("a={now_ms+3d}&b={now_ms+180d}", now) == "a=1795780800000&b=1811073600000"
+
+
+def test_follow_suit_l_url_de_la_derniere_ressource() -> None:
+    """`follow` lit l'URL dans la réponse JSON (dataset data.public.lu) puis télécharge la cible."""
+    seen: list[str] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        seen.append(str(req.url))
+        if req.url.path == "/api/dataset":
+            return httpx.Response(200, json={"resources": [{"url": "https://mock.dl/latest.json"}]})
+        return httpx.Response(200, json=PAYLOAD)
+
+    src = _source(backup=None)
+    src.primary = EndpointConfig(url="https://mock.primary/api/dataset", follow="resources.0.url")
+    res = collect_source(src, client=_client(handler))
+    assert res.status == "SUCCESS", res.message
+    assert seen == ["https://mock.primary/api/dataset", "https://mock.dl/latest.json"]

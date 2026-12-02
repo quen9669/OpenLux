@@ -16,6 +16,9 @@ class EndpointConfig(BaseModel):
     url: str
     headers: dict[str, str] = Field(default_factory=dict)
     auth_env_var: str | None = None
+    follow: str | None = (
+        None  # POURQUOI : chemin JSON (ex. resources.0.url) vers l'URL à télécharger
+    )
     parser: str | None = None  # POURQUOI : un backup peut avoir un format différent du primaire
 
 

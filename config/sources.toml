@@ -974,3 +974,758 @@ url = "https://news.google.com/rss/search?q=gr%C3%A8ve+Luxembourg&hl=fr&gl=LU&ce
 url = "https://www.rtl.lu/rss/national"
 [sources.quality]
 required_fields = ["article_id", "published_at_utc"]
+
+# ───────────────────────── STATEC : séries LUSTAT génériques (format long) ─────────────────────────
+[[sources]]
+id = "statec_b1100"
+domain = "statistics"
+description = "STATEC DF_B1100 : Population résidente par sexe et nationalité (1821→)"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B1100/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b1115"
+domain = "statistics"
+description = "STATEC DF_B1115 : Évolution de la population totale, luxembourgeoise et étrangère"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B1115/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b2112"
+domain = "statistics"
+description = "STATEC DF_B2112 : Indicateurs démographiques (natalité, nuptialité, fécondité)"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B2112/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b2400"
+domain = "statistics"
+description = "STATEC DF_B2400 : Arrivées, départs et solde migratoire"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B2400/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b3010"
+domain = "statistics"
+description = "STATEC DF_B3010 : Emploi et chômage mensuels"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 1440
+sla_minutes = 47520
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B3010/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b3019"
+domain = "statistics"
+description = "STATEC DF_B3019 : Emploi, chômage et taux de chômage mensuels désaisonnalisés"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 1440
+sla_minutes = 47520
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B3019/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_b3201"
+domain = "statistics"
+description = "STATEC DF_B3201 : Offres et demandes d'emploi"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_B3201/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_c1202"
+domain = "statistics"
+description = "STATEC DF_C1202 : Revenu annuel brut moyen par activité économique"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_C1202/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_c1600"
+domain = "statistics"
+description = "STATEC DF_C1600 : Salaires mensuels par commune"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_C1600/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_c5201"
+domain = "statistics"
+description = "STATEC DF_C5201 : Criminalité générale enregistrée par la police"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_C5201/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_a3207"
+domain = "statistics"
+description = "STATEC DF_A3207 : Émissions trimestrielles de CO2 de la combustion d'énergie"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 175200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_A3207/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_a4203"
+domain = "statistics"
+description = "STATEC DF_A4203 : Production d'électricité"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_A4203/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_d6120"
+domain = "statistics"
+description = "STATEC DF_D6120 : Immatriculations de véhicules neufs par type"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_D6120/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_d6130"
+domain = "statistics"
+description = "STATEC DF_D6130 : Parc de véhicules routiers immatriculés par type"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 1440
+sla_minutes = 47520
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_D6130/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_e2100"
+domain = "statistics"
+description = "STATEC DF_E2100 : Agrégats du PIB, trois approches, annuel"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_E2100/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+[[sources]]
+id = "statec_e2500"
+domain = "statistics"
+description = "STATEC DF_E2500 : Agrégats du PIB, trois approches, trimestriel"
+semantic_summary = "Série(s) officielle(s) STATEC en format long (une ligne par observation chiffrée), historique complet."
+known_limitations = "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+parser = "lustat_series"
+cadence_minutes = 10080
+sla_minutes = 175200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://lustat.statec.lu/rest/data/LU1,DF_E2500/all?dimensionAtObservation=AllDimensions"
+headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
+[sources.quality]
+required_fields = ["dataset_id", "series_key", "time_period", "obs_value"]
+min_rows = 100
+
+# ───────────── BACKFILL : historique antérieur aux flux temps réel (fenêtres fixes, collecte rare) ─────────────
+
+[[sources]]
+id = "meteo_openmeteo_archive_2020_2025"
+domain = "weather"
+description = "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2020-2025"
+semantic_summary = "Température, humidité, pression, vent, pluie et code WMO, 92 derniers jours + aujourd'hui."
+known_limitations = "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold."
+parser = "openmeteo_weather"
+cadence_minutes = 525600
+sla_minutes = 1051200
+license_spdx = "CC-BY-4.0"
+data_origin = "model"
+[sources.primary]
+url = "https://archive-api.open-meteo.com/v1/archive?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,precipitation,weather_code&start_date=2020-01-01&end_date=2025-12-31"
+[sources.quality]
+required_fields = ["station_id", "observed_at", "temperature_c"]
+min_rows = 1000
+
+[[sources]]
+id = "meteo_openmeteo_archive_recent"
+domain = "weather"
+description = "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, depuis 2026"
+semantic_summary = "Température, humidité, pression, vent, pluie et code WMO, 92 derniers jours + aujourd'hui."
+known_limitations = "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold."
+parser = "openmeteo_weather"
+cadence_minutes = 1440
+sla_minutes = 4320
+license_spdx = "CC-BY-4.0"
+data_origin = "model"
+[sources.primary]
+url = "https://archive-api.open-meteo.com/v1/archive?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,precipitation,weather_code&start_date=2026-01-01&end_date={today}"
+[sources.quality]
+required_fields = ["station_id", "observed_at", "temperature_c"]
+min_rows = 1000
+
+[[sources]]
+id = "air_quality_openmeteo_2020_2025"
+domain = "air_quality"
+description = "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020-2025"
+semantic_summary = "PM10, PM2.5, NO2, O3 et indice européen EAQI, 92 derniers jours."
+known_limitations = "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; historique depuis 2020 seulement pour limiter le poids du Gold."
+parser = "openmeteo_long"
+cadence_minutes = 525600
+sla_minutes = 1051200
+license_spdx = "CC-BY-4.0"
+data_origin = "model"
+[sources.primary]
+url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=pm10,pm2_5,nitrogen_dioxide,ozone,european_aqi&start_date=2020-01-01&end_date=2025-12-31"
+[sources.quality]
+required_fields = ["station_id", "observed_at", "pollutant", "value"]
+min_rows = 1000
+
+[[sources]]
+id = "air_quality_openmeteo_recent"
+domain = "air_quality"
+description = "Backfill qualité de l'air CAMS, 12 chefs-lieux, depuis 2026"
+semantic_summary = "PM10, PM2.5, NO2, O3 et indice européen EAQI, 92 derniers jours."
+known_limitations = "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; historique depuis 2020 seulement pour limiter le poids du Gold."
+parser = "openmeteo_long"
+cadence_minutes = 1440
+sla_minutes = 4320
+license_spdx = "CC-BY-4.0"
+data_origin = "model"
+[sources.primary]
+url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=pm10,pm2_5,nitrogen_dioxide,ozone,european_aqi&start_date=2026-01-01&end_date={today}"
+[sources.quality]
+required_fields = ["station_id", "observed_at", "pollutant", "value"]
+min_rows = 1000
+
+[[sources]]
+id = "electricity_spot_delu_2018_2021"
+domain = "energy"
+description = "Backfill prix spot day-ahead DE-LU 2018-2021"
+semantic_summary = "Prix au quart d'heure en €/MWh depuis le 1er janvier de l'année précédente."
+known_limitations = "Zone commune Allemagne-Luxembourg ; historique DE-LU disponible depuis le 2018-10-01."
+parser = "energy_charts_price"
+cadence_minutes = 525600
+sla_minutes = 1051200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://api.energy-charts.info/price?bzn=DE-LU&start=2018-10-01&end=2021-12-31"
+[sources.quality]
+required_fields = ["observed_at", "price_eur_per_mwh"]
+min_rows = 96
+
+[[sources]]
+id = "electricity_spot_delu_2022_2024"
+domain = "energy"
+description = "Backfill prix spot day-ahead DE-LU 2022-2024"
+semantic_summary = "Prix au quart d'heure en €/MWh depuis le 1er janvier de l'année précédente."
+known_limitations = "Zone commune Allemagne-Luxembourg ; historique DE-LU disponible depuis le 2018-10-01."
+parser = "energy_charts_price"
+cadence_minutes = 525600
+sla_minutes = 1051200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://api.energy-charts.info/price?bzn=DE-LU&start=2022-01-01&end=2024-12-31"
+[sources.quality]
+required_fields = ["observed_at", "price_eur_per_mwh"]
+min_rows = 96
+
+# ───────── GEOPORTAIL : OGC API Features (collections statiques, parser générique ogc_features) ─────────
+[[sources]]
+id = "geoportail_musees"
+domain = "territory"
+description = "Musées et sites culturels du Luxembourg (Geoportail, collection 2043)"
+semantic_summary = "Musées (Geoportail) : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/2043/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_campings"
+domain = "territory"
+description = "Campings du Luxembourg (Geoportail, collection 2037)"
+semantic_summary = "Campings : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/2037/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_stations_velo"
+domain = "territory"
+description = "Stations de recharge e-bike et de service vélo (Geoportail, collection 2040)"
+semantic_summary = "Stations de recharge et service vélo : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/2040/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_eau_potable"
+domain = "territory"
+description = "Bornes publiques d'eau potable par commune (Geoportail, collection 3066)"
+semantic_summary = "Bornes publiques d'eau potable : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/3066/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_eoliennes"
+domain = "territory"
+description = "Éoliennes (puissance, hauteur, état) (Geoportail, collection 1360)"
+semantic_summary = "Éoliennes : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/1360/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_comptage_cyclistes"
+domain = "territory"
+description = "Postes de comptage du trafic cycliste sur les pistes nationales (Geoportail, collection 3406)"
+semantic_summary = "Postes de comptage cycliste : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/3406/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+[[sources]]
+id = "geoportail_gares_cfl"
+domain = "territory"
+description = "Gares CFL avec ligne et point kilométrique (Geoportail, collection 423)"
+semantic_summary = "Gares CFL : position, nom et attributs d'origine (JSON), une ligne par objet."
+known_limitations = "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+parser = "ogc_features"
+cadence_minutes = 10080
+sla_minutes = 525600
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://features.geoportail.lu/collections/423/items?f=json&limit=2000"
+[sources.quality]
+required_fields = ["collection_id", "feature_id", "lat", "lon"]
+min_rows = 1
+
+# ───────────── DATA.PUBLIC.LU : LU-Alert, GTFS et trafic mesuré Cita ─────────────
+[[sources]]
+id = "lu_alert_cap"
+domain = "alerts"
+description = "Dernière alerte LU-Alert (CAP-LU) publiée sur data.public.lu"
+semantic_summary = "Rappels alimentaires, alertes météo et sécurité civile : type, niveau cell broadcast, validité, titre."
+known_limitations = "Une publication = une alerte : seule la plus récente est lue à chaque collecte ; description éditoriale volontairement exclue."
+parser = "lu_alert_cap"
+cadence_minutes = 30
+sla_minutes = 1440
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/67aca67bcaea3ae62308114f/"
+follow = "resources.0.url"
+[sources.quality]
+required_fields = ["alert_id", "sent_utc", "event"]
+min_rows = 1
+
+[[sources]]
+id = "gtfs_stops_lu"
+domain = "transit"
+description = "Arrêts et gares du réseau de transport public luxembourgeois (GTFS Mobiliteit.lu)"
+semantic_summary = "Arrêts de bus, tram et train avec position, gare parente, quai et accessibilité PMR."
+known_limitations = "Seul stops.txt est lu (horaires exclus) ; accessibilité 0 = inconnue."
+parser = "gtfs_stops"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/"
+follow = "resources.0.url"
+[sources.quality]
+required_fields = ["stop_id", "stop_name", "lat", "lon"]
+min_rows = 1000
+
+[[sources]]
+id = "traffic_flow_cita_a1"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A1 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a1"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a3"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A3 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a3"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a4"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A4 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a4"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a6"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A6 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a6"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a7"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A7 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a7"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_a13"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur A13 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a13"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+[[sources]]
+id = "traffic_flow_cita_b40"
+domain = "traffic"
+description = "Trafic mesuré (vitesse, débit, occupation) sur B40 (Cita, DATEX II)"
+semantic_summary = "Mesures des boucles d'induction : vitesse moyenne, débit horaire et taux d'occupation par site."
+known_limitations = "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+parser = "cita_trafficstatus"
+cadence_minutes = 15
+sla_minutes = 120
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/info_trafic/datex/trafficstatus_b40"
+[sources.quality]
+required_fields = ["site_id", "observed_at"]
+min_rows = 1
+
+# ───────────── INVENTAIRE DU PORTAIL data.public.lu (udata) : 1000 jeux par page, tri par création ─────────────
+[[sources]]
+id = "udata_inventory_p1"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 1 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=1&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 1
+
+[[sources]]
+id = "udata_inventory_p2"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 2 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=2&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 1
+
+[[sources]]
+id = "udata_inventory_p3"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 3 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=3&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 1
+
+[[sources]]
+id = "udata_inventory_p4"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 4 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=4&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 1
+
+[[sources]]
+id = "udata_inventory_p5"
+domain = "catalog"
+description = "Inventaire des jeux de données de data.public.lu, page 5 (tri par date de création)"
+semantic_summary = "Titre, producteur, licence, fréquence, formats, nombre de ressources et audience de chaque jeu du portail national."
+known_limitations = "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+parser = "udata_datasets"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/?page_size=1000&page=5&sort=created"
+[sources.quality]
+required_fields = ["dataset_id", "title"]
+min_rows = 0

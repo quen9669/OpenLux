@@ -48,3 +48,15 @@ UNION ALL
 SELECT 'gold_strikes_news' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_strikes_news') }} GROUP BY article_id HAVING COUNT(*) > 1
 UNION ALL
 SELECT 'gold_luxembourg_daily_context' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_luxembourg_daily_context') }} GROUP BY context_date, canton HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'gold_statec_series' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_statec_series') }} GROUP BY dataset_id, series_key, time_period HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'gold_geoportail_features' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_geoportail_features') }} GROUP BY collection_id, feature_id HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'gold_lu_alerts' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_lu_alerts') }} GROUP BY alert_id HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'gold_transit_stops' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_transit_stops') }} GROUP BY stop_id HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'gold_traffic_flow' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_traffic_flow') }} GROUP BY site_id, hour_utc HAVING COUNT(*) > 1
+UNION ALL
+SELECT 'gold_udata_inventory' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_udata_inventory') }} GROUP BY dataset_id HAVING COUNT(*) > 1
