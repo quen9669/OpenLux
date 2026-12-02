@@ -58,6 +58,13 @@ class CollectorResult:
     checked_at_utc: str
     changed_at_utc: str
     error_message: str | None = None
+    duplicate_rows: int = 0
+    duration_ms: int = 0
+
+    def run_stats(self) -> tuple[str, int, int, int]:
+        # POURQUOI : Bronze n'est écrit que si le contenu a changé : c'est le volume ingéré
+        ingested = self.row_count if self.file_path else 0
+        return (self.status, ingested, self.duplicate_rows, self.duration_ms)
 
 
 def _expand_url(url: str, now: datetime) -> str:
@@ -138,7 +145,28 @@ def _write_bronze(source_id: str, payload: bytes, sha256_hex: str, now: datetime
     return archive
 
 
+def _duplicates(payload: bytes) -> int:
+    """Enregistrements strictement identiques au sein d'une même collecte."""
+    recs = json.loads(payload) if payload else []
+    return len(recs) - len({json.dumps(r, sort_keys=True) for r in recs})
+
+
 def collect_source(
+    source: SourceConfig,
+    client: httpx.Client | None = None,
+    last_sha256: str | None = None,
+    last_changed_utc: str | None = None,
+) -> CollectorResult:
+    t0 = time.monotonic()
+    res = _collect_once(source, client, last_sha256, last_changed_utc)
+    res.duration_ms, res.duplicate_rows = (
+        int((time.monotonic() - t0) * 1000),
+        _duplicates(res.raw_bytes),
+    )
+    return res
+
+
+def _collect_once(
     source: SourceConfig,
     client: httpx.Client | None = None,
     last_sha256: str | None = None,

@@ -88,7 +88,7 @@ def _score_and_record(
     args = (res.status, res.source_used, res.row_count, res.checked_at_utc, v_score, req_ok)
     m = calculate_trust_score(src, *args)
     meta = (res.checked_at_utc, res.changed_at_utc, res.sha256, " | ".join(notes) or None)
-    record_run(con, r_id, res.source_id, "git_v1", m, res.row_count, *meta)
+    record_run(con, r_id, res.source_id, "git_v1", m, res.row_count, *meta, res.run_stats())
     send_alert_if_needed(res.source_id, m.status, [h["status"] for h in past])
 
 
