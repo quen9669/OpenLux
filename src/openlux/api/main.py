@@ -96,13 +96,13 @@ def get_prometheus_metrics() -> PlainTextResponse:
     sources = load_sources_config()
     health, _ = _get_health_and_history()
     text, db = format_prometheus_metrics(sources, health), Path("data/openlux.duckdb")
-    try:
-        with duckdb.connect(str(db), read_only=True) as con:
-            return PlainTextResponse(text + format_run_metrics(con, sources))
-    except (
-        duckdb.Error
-    ):  # POURQUOI : base absente ou verrouillée pendant un run : métriques de base
-        return PlainTextResponse(text + format_run_metrics(None, sources))
+    for _ in range(3):  # POURQUOI : le collecteur écrit la base : verrou court, on réessaie
+        try:
+            with duckdb.connect(str(db), read_only=True) as con:
+                return PlainTextResponse(text + format_run_metrics(con, sources))
+        except duckdb.Error:
+            time.sleep(0.05)
+    return PlainTextResponse(text + format_run_metrics(None, sources))
 
 
 @app.get("/v1/datasets")
