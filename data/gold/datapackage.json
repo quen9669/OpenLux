@@ -14,8 +14,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 24480,
-      "sha256": "b5ac75bedf110afa37cb9a81cd0b5b64da2d3072cbe7638c1764587b09df8491",
+      "row_count": 691881,
+      "sha256": "b71978d73ce808ad04920f54498d4fbcbf2fa84b784bebbd9d42d84dbdcd21c6",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -28,6 +28,14 @@
         {
           "title": "meteo_findel_meteolux",
           "path": "https://metapi.ana.lu/api/v1/hvd/observations"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2020_2025",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_recent",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
         }
       ],
       "schema": {
@@ -123,7 +131,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 288000,
-      "sha256": "72262f8bbe807c95ea7ca0192d55e057ebe2bcbe122004b0c4554d779d8eaadf",
+      "sha256": "fb4f0a3e91cb569793ece71c73b3ebeda6774f8025937f8390ba55caee02b0c2",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -213,8 +221,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 56733,
-      "sha256": "12a18daf0aa0a172449b256846b87c2fd3de54ff665d2dec7ee3b0f53b421d36",
+      "row_count": 57029,
+      "sha256": "ab99b80bb007b47fa1d848bdcfc42f97a3521b13f9c37065af48294614828d4c",
       "licenses": [
         "CC0-1.0"
       ],
@@ -414,8 +422,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 310,
-      "sha256": "fddf6854619cd8fa0a3e9c4b3613f1f6d4972e3290ace1812e0fde2fb1b1fae7",
+      "row_count": 314,
+      "sha256": "81283d17861f1ef972cbdb7a25fd2f7df4c181dc0892143ca34b0ad66243a7b7",
       "licenses": [
         "CC0-1.0",
         "etalab-2.0",
@@ -532,7 +540,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 474,
-      "sha256": "56bd8a71af44aa97ea439cf3678bdc5bc7be8e2a5d9f2646c8e80a6f20dac69f",
+      "sha256": "2eeb95db351e8dc4e1c34c8c2af3fd4d629758694d7f3174023e02588fe33d6d",
       "licenses": [
         "CC0-1.0"
       ],
@@ -627,7 +635,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 101,
-      "sha256": "e5d1fe8e5b420e5ed1a765c791ce9fb09444b0bb80902cf390c2516b61f84e8d",
+      "sha256": "08c7de5d07919b0270ee06a1d8e251d64f56aaf22e9f2ce2c05d0086ecc04ce1",
       "licenses": [
         "CC0-1.0",
         "ODbL-1.0",
@@ -707,8 +715,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 27929,
-      "sha256": "9929e777c91a11182e53c001d29f04097e5ddc7c3ce4a7c23b61f576a2e3c106",
+      "row_count": 29593,
+      "sha256": "f6183bdeec0ceb51f686026e73a42bd851d1f569349ed6726ebaa5ecd1fc75c5",
       "licenses": [
         "unspecified"
       ],
@@ -806,8 +814,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 6003,
-      "sha256": "4aba0c97ba6ebf9460e045e7fe6a61a1df7d8a90332cfb2cb0c9b0861380b8bd",
+      "row_count": 6351,
+      "sha256": "25566180fb619a2fbfedf732cd433fa4ae6c836037be98cf69f2d380cef2d0d0",
       "licenses": [
         "CC0-1.0"
       ],
@@ -905,8 +913,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 107420,
-      "sha256": "a8c5ee2a1759d5c1adf585eddf433d22b5c32b484f1db39ef456968a8552df98",
+      "row_count": 113708,
+      "sha256": "ff50dd52ec70b5bbdf5b2807fa11d8d9c62f8931b4e21b176ffe1562ec7bfa37",
       "licenses": [
         "CC0-1.0"
       ],
@@ -984,8 +992,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 557,
-      "sha256": "d86142b975f4027f35a515d8f10d9525ce566f27d24966462fc20652bd8271d0",
+      "row_count": 608,
+      "sha256": "4994d6cf002e2bdb546bdfb40e1e6769c7a68398aa3a68a63ce487cea2b87278",
       "licenses": [
         "unspecified"
       ],
@@ -1151,20 +1159,151 @@
       }
     },
     {
+      "name": "gold_statec_series",
+      "title": "Séries statistiques STATEC",
+      "path": "gold_statec_series.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 34867,
+      "sha256": "3ecdf1e49a452927d3f3ec62a407cb19453c38358d1b5684201049c80887da3f",
+      "licenses": [
+        "CC-BY-4.0"
+      ],
+      "sources": [
+        {
+          "title": "statec_a3207",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_A3207/all"
+        },
+        {
+          "title": "statec_a4203",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_A4203/all"
+        },
+        {
+          "title": "statec_b1100",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_B1100/all"
+        },
+        {
+          "title": "statec_b1115",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_B1115/all"
+        },
+        {
+          "title": "statec_b2112",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_B2112/all"
+        },
+        {
+          "title": "statec_b2400",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_B2400/all"
+        },
+        {
+          "title": "statec_b3010",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_B3010/all"
+        },
+        {
+          "title": "statec_b3019",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_B3019/all"
+        },
+        {
+          "title": "statec_b3201",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_B3201/all"
+        },
+        {
+          "title": "statec_c1202",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_C1202/all"
+        },
+        {
+          "title": "statec_c1600",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_C1600/all"
+        },
+        {
+          "title": "statec_c5201",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_C5201/all"
+        },
+        {
+          "title": "statec_d6120",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_D6120/all"
+        },
+        {
+          "title": "statec_d6130",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_D6130/all"
+        },
+        {
+          "title": "statec_e2100",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_E2100/all"
+        },
+        {
+          "title": "statec_e2500",
+          "path": "https://lustat.statec.lu/rest/data/LU1,DF_E2500/all"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "dataset_id",
+            "type": "string"
+          },
+          {
+            "name": "dataset_title",
+            "type": "string"
+          },
+          {
+            "name": "series_key",
+            "type": "string"
+          },
+          {
+            "name": "series_label",
+            "type": "string"
+          },
+          {
+            "name": "dimensions",
+            "type": "string"
+          },
+          {
+            "name": "freq",
+            "type": "string"
+          },
+          {
+            "name": "time_period",
+            "type": "string"
+          },
+          {
+            "name": "obs_value",
+            "type": "number"
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
       "name": "gold_electricity_spot",
       "title": "Prix spot électricité DE-LU",
       "path": "gold_electricity_spot.parquet",
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 47643,
-      "sha256": "3588d1b8d663a2dc66d97c5019bae1b21eb95b570daa8535924675075ed34ded",
+      "row_count": 102460,
+      "sha256": "63b2073edd140b05e2a745f2935805b1259ca184540b489cab1b664d673bed2b",
       "licenses": [
         "CC-BY-4.0"
       ],
       "sources": [
         {
           "title": "electricity_spot_delu",
+          "path": "https://api.energy-charts.info/price"
+        },
+        {
+          "title": "electricity_spot_delu_2018_2021",
+          "path": "https://api.energy-charts.info/price"
+        },
+        {
+          "title": "electricity_spot_delu_2022_2024",
           "path": "https://api.energy-charts.info/price"
         }
       ],
@@ -1450,6 +1589,422 @@
           {
             "name": "end_date",
             "type": "date"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gold_geoportail_features",
+      "title": "Objets Geoportail (musées, gares, éoliennes…)",
+      "path": "gold_geoportail_features.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 525,
+      "sha256": "bbcaf242fb2b45cf6529467f422412b1f1e41f29f1e043a7cbe308af6e21b096",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "title": "geoportail_campings",
+          "path": "https://features.geoportail.lu/collections/2037/items"
+        },
+        {
+          "title": "geoportail_comptage_cyclistes",
+          "path": "https://features.geoportail.lu/collections/3406/items"
+        },
+        {
+          "title": "geoportail_eau_potable",
+          "path": "https://features.geoportail.lu/collections/3066/items"
+        },
+        {
+          "title": "geoportail_eoliennes",
+          "path": "https://features.geoportail.lu/collections/1360/items"
+        },
+        {
+          "title": "geoportail_gares_cfl",
+          "path": "https://features.geoportail.lu/collections/423/items"
+        },
+        {
+          "title": "geoportail_musees",
+          "path": "https://features.geoportail.lu/collections/2043/items"
+        },
+        {
+          "title": "geoportail_stations_velo",
+          "path": "https://features.geoportail.lu/collections/2040/items"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "collection_id",
+            "type": "string"
+          },
+          {
+            "name": "feature_id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "geometry_type",
+            "type": "string"
+          },
+          {
+            "name": "lat",
+            "type": "number"
+          },
+          {
+            "name": "lon",
+            "type": "number"
+          },
+          {
+            "name": "properties",
+            "type": "string"
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "commune_lau",
+            "type": "string"
+          },
+          {
+            "name": "commune_name",
+            "type": "string"
+          },
+          {
+            "name": "canton",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gold_lu_alerts",
+      "title": "Alertes LU-Alert (CAP-LU)",
+      "path": "gold_lu_alerts.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 1,
+      "sha256": "fd3590b5ee67e746035142f32d7f4f7c87ea9ccea0a59f347f2b0e158827c55c",
+      "licenses": [
+        "CC-BY-4.0"
+      ],
+      "sources": [
+        {
+          "title": "lu_alert_cap",
+          "path": "https://data.public.lu/api/1/datasets/67aca67bcaea3ae62308114f/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "alert_id",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "msg_type",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "event",
+            "type": "string"
+          },
+          {
+            "name": "event_code",
+            "type": "string"
+          },
+          {
+            "name": "severity",
+            "type": "string"
+          },
+          {
+            "name": "headline",
+            "type": "string"
+          },
+          {
+            "name": "zone_name",
+            "type": "string"
+          },
+          {
+            "name": "cell_broadcast_level",
+            "type": "string"
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "sent_at_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "effective_at_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "expires_at_utc",
+            "type": "datetime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gold_transit_stops",
+      "title": "Arrêts de transport public (GTFS)",
+      "path": "gold_transit_stops.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 2805,
+      "sha256": "3291b84c47b56b159a0665578d8a806b8d11a37c853d260fe8de96a0cabbc526",
+      "licenses": [
+        "CC-BY-4.0"
+      ],
+      "sources": [
+        {
+          "title": "gtfs_stops_lu",
+          "path": "https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "stop_id",
+            "type": "string"
+          },
+          {
+            "name": "stop_name",
+            "type": "string"
+          },
+          {
+            "name": "lat",
+            "type": "number"
+          },
+          {
+            "name": "lon",
+            "type": "number"
+          },
+          {
+            "name": "location_type",
+            "type": "integer"
+          },
+          {
+            "name": "parent_station",
+            "type": "string"
+          },
+          {
+            "name": "wheelchair_boarding",
+            "type": "integer"
+          },
+          {
+            "name": "platform_code",
+            "type": "string"
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "commune_lau",
+            "type": "string"
+          },
+          {
+            "name": "commune_name",
+            "type": "string"
+          },
+          {
+            "name": "canton",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gold_traffic_flow",
+      "title": "Trafic mesuré horaire sur autoroutes",
+      "path": "gold_traffic_flow.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 247,
+      "sha256": "ac512d44308ed957b803b8bd43f9a46383d819a54544c48ae43f8dcbe1269175",
+      "licenses": [],
+      "sources": [],
+      "schema": {
+        "fields": [
+          {
+            "name": "site_id",
+            "type": "string"
+          },
+          {
+            "name": "road",
+            "type": "string"
+          },
+          {
+            "name": "direction",
+            "type": "string"
+          },
+          {
+            "name": "hour_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "avg_speed_kmh",
+            "type": "number"
+          },
+          {
+            "name": "avg_flow_veh_per_h",
+            "type": "number"
+          },
+          {
+            "name": "avg_occupancy_pct",
+            "type": "number"
+          },
+          {
+            "name": "samples",
+            "type": "integer"
+          },
+          {
+            "name": "lat",
+            "type": "number"
+          },
+          {
+            "name": "lon",
+            "type": "number"
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gold_udata_inventory",
+      "title": "Inventaire des jeux de data.public.lu",
+      "path": "gold_udata_inventory.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 3224,
+      "sha256": "fb0e44b398afe9530f4e02ccbd1d7f2773946506998c11343f37b00ebd284623",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "title": "udata_inventory_p1",
+          "path": "https://data.public.lu/api/1/datasets/"
+        },
+        {
+          "title": "udata_inventory_p2",
+          "path": "https://data.public.lu/api/1/datasets/"
+        },
+        {
+          "title": "udata_inventory_p3",
+          "path": "https://data.public.lu/api/1/datasets/"
+        },
+        {
+          "title": "udata_inventory_p4",
+          "path": "https://data.public.lu/api/1/datasets/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "dataset_id",
+            "type": "string"
+          },
+          {
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "organization",
+            "type": "string"
+          },
+          {
+            "name": "license",
+            "type": "string"
+          },
+          {
+            "name": "frequency",
+            "type": "string"
+          },
+          {
+            "name": "resources_count",
+            "type": "integer"
+          },
+          {
+            "name": "formats",
+            "type": "string"
+          },
+          {
+            "name": "views",
+            "type": "integer"
+          },
+          {
+            "name": "followers",
+            "type": "integer"
+          },
+          {
+            "name": "reuses",
+            "type": "integer"
+          },
+          {
+            "name": "archived",
+            "type": "boolean"
+          },
+          {
+            "name": "page_url",
+            "type": "string"
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "created_at_utc",
+            "type": "datetime"
+          },
+          {
+            "name": "last_modified_utc",
+            "type": "datetime"
           }
         ]
       }
@@ -1744,7 +2299,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3333,
-      "sha256": "c8926b0e57f63630289718fadaf3c48b86c50736aa6b5591b0633c2736a3a2ea",
+      "sha256": "b47f4fa30f34caecef77b5f45b894c7a034f5024f97cc646e6301fd630131a1c",
       "licenses": [],
       "sources": [],
       "schema": {
@@ -1868,7 +2423,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 140,
-      "sha256": "ee811f5ead3351268c4472de43072b2a564db5fdd98512ea13d92daa3e049165",
+      "sha256": "1e220e37d6257ccc14bd6a9387195a2afc96013b1bb74ce4e51a68e1e34cf947",
       "licenses": [
         "unspecified"
       ],
@@ -1923,7 +2478,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1008,
-      "sha256": "033956097efc329db4ca524eeefd57437c29f11edfecaa5f0f72c9518d74e89d",
+      "sha256": "9b1e6d8098e12f375189178aae0cd6b68145e32bcd6a34ec942965b0d5cc3544",
       "licenses": [],
       "sources": [],
       "schema": {

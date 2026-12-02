@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 24480,
+  "row_count": 691881,
   "time_column": "observed_at_utc",
   "coverage": {
-   "from": "2026-09-10 00:00:00",
+   "from": "2020-01-01 00:00:00",
    "to": "2026-12-02 23:00:00"
   },
-  "last_collected_utc": "2026-12-02 20:09:29",
+  "last_collected_utc": "2026-12-02 21:42:24",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -113,6 +113,24 @@
     "data_origin": "official",
     "commercial_use_safe": true,
     "known_limitations": "Une seule station (Findel) ; instantané sans archive : l'historique est construit par accumulation."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2020_2025",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2020-2025",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_recent",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, depuis 2026",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold."
    }
   ]
  },
@@ -221,13 +239,13 @@
   "dataset": "gold_water_levels",
   "title": "Niveaux d'eau des rivières (15 min)",
   "domain": "Environnement",
-  "row_count": 56733,
+  "row_count": 57029,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-18 17:45:00",
-   "to": "2026-12-02 19:45:00"
+   "to": "2026-12-02 21:30:00"
   },
-  "last_collected_utc": "2026-12-02 19:49:33",
+  "last_collected_utc": "2026-12-02 21:42:28",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -438,13 +456,13 @@
   "dataset": "gold_traffic_events",
   "title": "Événements trafic LU et frontaliers",
   "domain": "Mobilité",
-  "row_count": 310,
+  "row_count": 314,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
-   "to": "2026-12-02 19:38:39"
+   "to": "2026-12-02 20:19:12.633"
   },
-  "last_collected_utc": "2026-12-02 20:02:32",
+  "last_collected_utc": "2026-12-02 21:42:31",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -706,7 +724,7 @@
    "from": "2026-05-03 02:00:00",
    "to": "2026-12-02 18:20:00"
   },
-  "last_collected_utc": "2026-12-02 20:15:54",
+  "last_collected_utc": "2026-12-02 21:42:32",
   "standards": [
    "SIRI SX"
   ],
@@ -794,13 +812,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 27929,
+  "row_count": 29593,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-02 20:02:51"
+   "to": "2026-12-02 21:41:52"
   },
-  "last_collected_utc": "2026-12-02 20:02:33",
+  "last_collected_utc": "2026-12-02 21:42:32",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -899,13 +917,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 6003,
+  "row_count": 6351,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-02 20:02:00"
+   "to": "2026-12-02 21:41:00"
   },
-  "last_collected_utc": "2026-12-02 20:02:58",
+  "last_collected_utc": "2026-12-02 21:42:32",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1003,13 +1021,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 107420,
+  "row_count": 113708,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-02 20:02:58"
+   "to": "2026-12-02 21:42:33"
   },
-  "last_collected_utc": "2026-12-02 20:02:58",
+  "last_collected_utc": "2026-12-02 21:42:33",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1087,13 +1105,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 557,
+  "row_count": 608,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-02 20:15:51"
+   "to": "2026-12-02 21:42:22"
   },
-  "last_collected_utc": "2026-12-02 20:15:55",
+  "last_collected_utc": "2026-12-02 21:42:33",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1270,16 +1288,219 @@
   ]
  },
  {
+  "dataset": "gold_statec_series",
+  "title": "Séries statistiques STATEC",
+  "domain": "Économie",
+  "row_count": 34867,
+  "time_column": "collected_at_utc",
+  "coverage": {
+   "from": "2026-12-02 21:42:34",
+   "to": "2026-12-02 21:42:48"
+  },
+  "last_collected_utc": "2026-12-02 21:42:48",
+  "standards": [
+   "SDMX"
+  ],
+  "columns": [
+   {
+    "name": "dataset_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "dataset_title",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "series_key",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "series_label",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "dimensions",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "freq",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "time_period",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "obs_value",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "collected_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "source_id",
+    "type": "VARCHAR"
+   }
+  ],
+  "sources": [
+   {
+    "source_id": "statec_a3207",
+    "description": "STATEC DF_A3207 : Émissions trimestrielles de CO2 de la combustion d'énergie",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_A3207/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_a4203",
+    "description": "STATEC DF_A4203 : Production d'électricité",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_A4203/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_b1100",
+    "description": "STATEC DF_B1100 : Population résidente par sexe et nationalité (1821→)",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_B1100/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_b1115",
+    "description": "STATEC DF_B1115 : Évolution de la population totale, luxembourgeoise et étrangère",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_B1115/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_b2112",
+    "description": "STATEC DF_B2112 : Indicateurs démographiques (natalité, nuptialité, fécondité)",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_B2112/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_b2400",
+    "description": "STATEC DF_B2400 : Arrivées, départs et solde migratoire",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_B2400/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_b3010",
+    "description": "STATEC DF_B3010 : Emploi et chômage mensuels",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_B3010/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_b3019",
+    "description": "STATEC DF_B3019 : Emploi, chômage et taux de chômage mensuels désaisonnalisés",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_B3019/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_b3201",
+    "description": "STATEC DF_B3201 : Offres et demandes d'emploi",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_B3201/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_c1202",
+    "description": "STATEC DF_C1202 : Revenu annuel brut moyen par activité économique",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_C1202/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_c1600",
+    "description": "STATEC DF_C1600 : Salaires mensuels par commune",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_C1600/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_c5201",
+    "description": "STATEC DF_C5201 : Criminalité générale enregistrée par la police",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_C5201/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_d6120",
+    "description": "STATEC DF_D6120 : Immatriculations de véhicules neufs par type",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_D6120/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_d6130",
+    "description": "STATEC DF_D6130 : Parc de véhicules routiers immatriculés par type",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_D6130/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_e2100",
+    "description": "STATEC DF_E2100 : Agrégats du PIB, trois approches, annuel",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_E2100/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   },
+   {
+    "source_id": "statec_e2500",
+    "description": "STATEC DF_E2500 : Agrégats du PIB, trois approches, trimestriel",
+    "url": "https://lustat.statec.lu/rest/data/LU1,DF_E2500/all",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut)."
+   }
+  ]
+ },
+ {
   "dataset": "gold_electricity_spot",
   "title": "Prix spot électricité DE-LU",
   "domain": "Économie",
-  "row_count": 47643,
+  "row_count": 102460,
   "time_column": "observed_at_utc",
   "coverage": {
-   "from": "2024-12-31 23:00:00",
+   "from": "2018-09-30 22:00:00",
    "to": "2026-12-02 22:45:00"
   },
-  "last_collected_utc": "2026-12-02 04:10:18",
+  "last_collected_utc": "2026-12-02 21:43:07",
   "standards": [],
   "columns": [
    {
@@ -1312,6 +1533,24 @@
     "data_origin": "official",
     "commercial_use_safe": true,
     "known_limitations": "Zone de marché commune Allemagne-Luxembourg."
+   },
+   {
+    "source_id": "electricity_spot_delu_2018_2021",
+    "description": "Backfill prix spot day-ahead DE-LU 2018-2021",
+    "url": "https://api.energy-charts.info/price",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Zone commune Allemagne-Luxembourg ; historique DE-LU disponible depuis le 2018-10-01."
+   },
+   {
+    "source_id": "electricity_spot_delu_2022_2024",
+    "description": "Backfill prix spot day-ahead DE-LU 2022-2024",
+    "url": "https://api.energy-charts.info/price",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Zone commune Allemagne-Luxembourg ; historique DE-LU disponible depuis le 2018-10-01."
    }
   ]
  },
@@ -1611,6 +1850,489 @@
     "data_origin": "community",
     "commercial_use_safe": true,
     "known_limitations": "Source communautaire alimentée depuis les calendriers officiels."
+   }
+  ]
+ },
+ {
+  "dataset": "gold_geoportail_features",
+  "title": "Objets Geoportail (musées, gares, éoliennes…)",
+  "domain": "Territoire",
+  "row_count": 525,
+  "time_column": "collected_at_utc",
+  "coverage": {
+   "from": "2026-12-02 21:43:08",
+   "to": "2026-12-02 21:43:10"
+  },
+  "last_collected_utc": "2026-12-02 21:43:10",
+  "standards": [
+   "GeoJSON (EPSG:4326)"
+  ],
+  "columns": [
+   {
+    "name": "collection_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "feature_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "name",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "geometry_type",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "lat",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "lon",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "properties",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "collected_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "source_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "commune_lau",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "commune_name",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "canton",
+    "type": "VARCHAR"
+   }
+  ],
+  "sources": [
+   {
+    "source_id": "geoportail_campings",
+    "description": "Campings du Luxembourg (Geoportail, collection 2037)",
+    "url": "https://features.geoportail.lu/collections/2037/items",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+   },
+   {
+    "source_id": "geoportail_comptage_cyclistes",
+    "description": "Postes de comptage du trafic cycliste sur les pistes nationales (Geoportail, collection 3406)",
+    "url": "https://features.geoportail.lu/collections/3406/items",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+   },
+   {
+    "source_id": "geoportail_eau_potable",
+    "description": "Bornes publiques d'eau potable par commune (Geoportail, collection 3066)",
+    "url": "https://features.geoportail.lu/collections/3066/items",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+   },
+   {
+    "source_id": "geoportail_eoliennes",
+    "description": "Éoliennes (puissance, hauteur, état) (Geoportail, collection 1360)",
+    "url": "https://features.geoportail.lu/collections/1360/items",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+   },
+   {
+    "source_id": "geoportail_gares_cfl",
+    "description": "Gares CFL avec ligne et point kilométrique (Geoportail, collection 423)",
+    "url": "https://features.geoportail.lu/collections/423/items",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+   },
+   {
+    "source_id": "geoportail_musees",
+    "description": "Musées et sites culturels du Luxembourg (Geoportail, collection 2043)",
+    "url": "https://features.geoportail.lu/collections/2043/items",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+   },
+   {
+    "source_id": "geoportail_stations_velo",
+    "description": "Stations de recharge e-bike et de service vélo (Geoportail, collection 2040)",
+    "url": "https://features.geoportail.lu/collections/2040/items",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points."
+   }
+  ]
+ },
+ {
+  "dataset": "gold_lu_alerts",
+  "title": "Alertes LU-Alert (CAP-LU)",
+  "domain": "Vie civique",
+  "row_count": 1,
+  "time_column": "collected_at_utc",
+  "coverage": {
+   "from": "2026-12-02 21:43:10",
+   "to": "2026-12-02 21:43:10"
+  },
+  "last_collected_utc": "2026-12-02 21:43:10",
+  "standards": [
+   "CAP 1.2"
+  ],
+  "columns": [
+   {
+    "name": "alert_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "status",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "msg_type",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "category",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "event",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "event_code",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "severity",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "headline",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "zone_name",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "cell_broadcast_level",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "collected_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "source_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "sent_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "effective_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "expires_at_utc",
+    "type": "TIMESTAMP"
+   }
+  ],
+  "sources": [
+   {
+    "source_id": "lu_alert_cap",
+    "description": "Dernière alerte LU-Alert (CAP-LU) publiée sur data.public.lu",
+    "url": "https://data.public.lu/api/1/datasets/67aca67bcaea3ae62308114f/",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Une publication = une alerte : seule la plus récente est lue à chaque collecte ; description éditoriale volontairement exclue."
+   }
+  ]
+ },
+ {
+  "dataset": "gold_transit_stops",
+  "title": "Arrêts de transport public (GTFS)",
+  "domain": "Mobilité",
+  "row_count": 2805,
+  "time_column": "collected_at_utc",
+  "coverage": {
+   "from": "2026-12-02 21:43:11",
+   "to": "2026-12-02 21:43:11"
+  },
+  "last_collected_utc": "2026-12-02 21:43:11",
+  "standards": [
+   "GTFS",
+   "GeoJSON (EPSG:4326)"
+  ],
+  "columns": [
+   {
+    "name": "stop_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "stop_name",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "lat",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "lon",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "location_type",
+    "type": "INTEGER"
+   },
+   {
+    "name": "parent_station",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "wheelchair_boarding",
+    "type": "INTEGER"
+   },
+   {
+    "name": "platform_code",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "collected_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "source_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "commune_lau",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "commune_name",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "canton",
+    "type": "VARCHAR"
+   }
+  ],
+  "sources": [
+   {
+    "source_id": "gtfs_stops_lu",
+    "description": "Arrêts et gares du réseau de transport public luxembourgeois (GTFS Mobiliteit.lu)",
+    "url": "https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Seul stops.txt est lu (horaires exclus) ; accessibilité 0 = inconnue."
+   }
+  ]
+ },
+ {
+  "dataset": "gold_traffic_flow",
+  "title": "Trafic mesuré horaire sur autoroutes",
+  "domain": "Mobilité",
+  "row_count": 247,
+  "time_column": "collected_at_utc",
+  "coverage": {
+   "from": "2026-12-02 21:43:13",
+   "to": "2026-12-02 21:43:13"
+  },
+  "last_collected_utc": "2026-12-02 21:43:13",
+  "standards": [
+   "DATEX II (CEN/TS 16157)",
+   "GeoJSON (EPSG:4326)"
+  ],
+  "columns": [
+   {
+    "name": "site_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "road",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "direction",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "hour_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "avg_speed_kmh",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "avg_flow_veh_per_h",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "avg_occupancy_pct",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "samples",
+    "type": "BIGINT"
+   },
+   {
+    "name": "lat",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "lon",
+    "type": "DOUBLE"
+   },
+   {
+    "name": "collected_at_utc",
+    "type": "TIMESTAMP"
+   }
+  ],
+  "sources": []
+ },
+ {
+  "dataset": "gold_udata_inventory",
+  "title": "Inventaire des jeux de data.public.lu",
+  "domain": "Catalogue",
+  "row_count": 3224,
+  "time_column": "collected_at_utc",
+  "coverage": {
+   "from": "2026-12-02 21:43:14",
+   "to": "2026-12-02 21:43:42"
+  },
+  "last_collected_utc": "2026-12-02 21:43:42",
+  "standards": [],
+  "columns": [
+   {
+    "name": "dataset_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "slug",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "title",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "organization",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "license",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "frequency",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "resources_count",
+    "type": "INTEGER"
+   },
+   {
+    "name": "formats",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "views",
+    "type": "INTEGER"
+   },
+   {
+    "name": "followers",
+    "type": "INTEGER"
+   },
+   {
+    "name": "reuses",
+    "type": "INTEGER"
+   },
+   {
+    "name": "archived",
+    "type": "BOOLEAN"
+   },
+   {
+    "name": "page_url",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "collected_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "source_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "created_at_utc",
+    "type": "TIMESTAMP"
+   },
+   {
+    "name": "last_modified_utc",
+    "type": "TIMESTAMP"
+   }
+  ],
+  "sources": [
+   {
+    "source_id": "udata_inventory_p1",
+    "description": "Inventaire des jeux de données de data.public.lu, page 1 (tri par date de création)",
+    "url": "https://data.public.lu/api/1/datasets/",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+   },
+   {
+    "source_id": "udata_inventory_p2",
+    "description": "Inventaire des jeux de données de data.public.lu, page 2 (tri par date de création)",
+    "url": "https://data.public.lu/api/1/datasets/",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+   },
+   {
+    "source_id": "udata_inventory_p3",
+    "description": "Inventaire des jeux de données de data.public.lu, page 3 (tri par date de création)",
+    "url": "https://data.public.lu/api/1/datasets/",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
+   },
+   {
+    "source_id": "udata_inventory_p4",
+    "description": "Inventaire des jeux de données de data.public.lu, page 4 (tri par date de création)",
+    "url": "https://data.public.lu/api/1/datasets/",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux."
    }
   ]
  },
@@ -2109,7 +2831,7 @@
    "from": "2012-10-02 07:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-12-02 19:49:35",
+  "last_collected_utc": "2026-12-02 21:42:33",
   "standards": [
    "RSS 2.0"
   ],
