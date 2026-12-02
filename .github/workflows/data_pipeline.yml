@@ -1,9 +1,7 @@
 name: OpenLux Data Pipeline & Sync
 
 on:
-  schedule:
-    # Exécution planifiée automatique toutes les 30 minutes
-    - cron: '*/30 * * * *'
+  # POURQUOI : la collecte planifiée tourne sur le VPS (ADR 007) ; ce workflow reste manuel (secours).
   workflow_dispatch:
     inputs:
       due_only:
