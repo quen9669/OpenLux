@@ -152,8 +152,10 @@ def format_prometheus_metrics(
         lines.append(
             f"openlux_flow_status{{{lbl}}} {st_val.get(h.get('status', 'NOT_TESTED'), 0.0)}"
         )
-        lines.append(f"openlux_flow_trust_score{{{lbl}}} {float(h.get('trust_score', 100.0)):.1f}")
-        lines.append(f"openlux_flow_rows_collected{{{lbl}}} {int(h.get('row_count', 0))}")
+        # POURQUOI : source jamais mesurée -> métriques absentes, jamais de 100 par défaut
+        if h.get("trust_score") is not None:
+            lines.append(f"openlux_flow_trust_score{{{lbl}}} {float(h['trust_score']):.1f}")
+            lines.append(f"openlux_flow_rows_collected{{{lbl}}} {int(h.get('row_count', 0))}")
         if chk := h.get("last_checked_utc"):
             try:
                 ts = datetime.fromisoformat(chk).timestamp()

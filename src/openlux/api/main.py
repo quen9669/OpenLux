@@ -14,7 +14,13 @@ from typing import Any
 
 import duckdb
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse, StreamingResponse
+from fastapi.responses import (
+    FileResponse,
+    JSONResponse,
+    PlainTextResponse,
+    RedirectResponse,
+    StreamingResponse,
+)
 from starlette.staticfiles import StaticFiles
 
 from openlux.config import load_sources_config
@@ -24,6 +30,7 @@ from openlux.core.gold_query import (
     query_gold_table,
     stream_gold_export,
 )
+from openlux.core.health import build_health, build_vitrine
 from openlux.core.monitoring import build_monitoring_payload, format_prometheus_metrics
 from openlux.core.quality import get_latest_source_health, get_source_run_history
 from openlux.core.run_metrics import format_run_metrics
@@ -89,6 +96,17 @@ def get_status() -> dict[str, Any]:
     sources = load_sources_config()
     health, history = _get_health_and_history()
     return build_monitoring_payload(sources, health, history)
+
+
+@app.get("/health")
+def get_health() -> JSONResponse:
+    h = build_health(get_status(), app.version)
+    return JSONResponse(h, status_code=503 if h["etat"] == "arrete" else 200)
+
+
+@app.get("/vitrine.json")
+def get_vitrine() -> dict[str, Any]:
+    return build_vitrine(get_status())
 
 
 @app.get("/metrics")
