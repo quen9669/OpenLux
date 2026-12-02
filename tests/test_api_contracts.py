@@ -77,3 +77,29 @@ def test_status_and_health_never_default_to_good(client: TestClient) -> None:
     health = get_platform_health(domain="weather")["sources"]
     assert health and all(s["status"] == "NOT_TESTED" and s["trust_score"] == 0 for s in health)
     assert client.get("/openapi.json").status_code == 200
+
+
+def test_health_is_stopped_without_any_run(client: TestClient) -> None:
+    # POURQUOI : aucun run enregistré -> jamais d'état sain inventé
+    res = client.get("/health")
+    assert res.status_code == 503 and res.json()["etat"] == "arrete"
+    assert client.get("/vitrine.json").json()["code"] == "openlux"
+
+
+def test_metrics_omit_unmeasured_sources(client: TestClient) -> None:
+    # POURQUOI : pas de trust_score=100 par défaut pour une source jamais mesurée
+    assert "openlux_flow_trust_score{" not in client.get("/metrics").text
+
+
+def test_health_states_from_payload() -> None:
+    from datetime import UTC, datetime
+
+    from openlux.core.health import build_health
+
+    now = datetime.now(UTC).isoformat()
+    src = {"source_id": "a", "status": "GOOD", "error_message": "", "last_checked_utc": now}
+    ok = {"sources": [src]}
+    ko = {"sources": [src | {"status": "ERROR", "error_message": "HTTP 500"}]}
+    assert build_health(ok, "1")["etat"] == "en_service"
+    h = build_health(ko, "1")
+    assert h["etat"] == "degrade" and h["controles"][0]["detail"] == "HTTP 500"

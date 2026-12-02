@@ -1,4 +1,5 @@
-# Collecteur OpenLux : `openlux run --due` toutes les 5 min. Aucun port publié.
+# Collecteur OpenLux : API + boucle `run --due` (--auto-sync, 60 s) dans un seul processus,
+# /health et /metrics joignables par Prometheus sur obs-net. Aucun port publié (R-02).
 # Coolify : projet `openlux`, base `/infra/collector`. Secret optionnel : coffre apps/openlux/.
 name: openlux-collector
 
@@ -8,10 +9,12 @@ services:
       context: ../..
       dockerfile: infra/collector/Dockerfile
     restart: unless-stopped
+    command: ["openlux", "serve", "--host", "0.0.0.0", "--port", "8000", "--auto-sync"]
     environment:
       JCDECAUX_API_KEY: ${JCDECAUX_API_KEY:-}   # absente : backup GBFS public
+      HEALTHCHECKS_URL: ${HEALTHCHECKS_URL:-}   # ping Healthchecks.io après chaque run (coffre)
     volumes: [openlux-data:/app/data]
-    networks: [net]
+    networks: [net, obs-net]
     user: "10001:10001"
     read_only: true
     tmpfs: [/tmp]
@@ -19,8 +22,8 @@ services:
     security_opt: ["no-new-privileges:true"]
     mem_limit: 2g
     healthcheck:
-      # datapackage.json n'est réécrit que par un run réussi (dbt OK)
-      test: ["CMD-SHELL", "find /app/data/gold/datapackage.json -mmin -60 | grep -q ."]
+      # /health répond 503 si "arrete" ; datapackage.json n'est réécrit que par un run réussi
+      test: ["CMD-SHELL", "python -c \"import urllib.request as u;u.urlopen('http://localhost:8000/health')\""]
       interval: 60s
       retries: 3
       start_period: 15m
@@ -53,3 +56,6 @@ volumes:
 networks:
   net:
     name: openlux-net
+  obs-net:
+    external: true
+    name: obs-net
