@@ -9,7 +9,17 @@ FROM (SELECT * FROM {{ bronze('air_quality_openmeteo', cols) }}
 UNION ALL BY NAME
 SELECT * FROM {{ bronze('pollen_openmeteo', cols) }}
 UNION ALL BY NAME
-SELECT * FROM {{ bronze('air_quality_openmeteo_2020_2025', cols) }}
+SELECT * FROM {{ bronze('air_quality_openmeteo_2020', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('air_quality_openmeteo_2021', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('air_quality_openmeteo_2022', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('air_quality_openmeteo_2023', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('air_quality_openmeteo_2024', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('air_quality_openmeteo_2025', cols) }}
 UNION ALL BY NAME
 SELECT * FROM {{ bronze('air_quality_openmeteo_recent', cols) }}) m
 LEFT JOIN {{ ref('ref_model_points') }} p USING (location_index)

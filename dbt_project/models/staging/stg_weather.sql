@@ -9,7 +9,17 @@ FROM (SELECT * FROM {{ bronze('meteo_findel_meteolux', cols) }}
 UNION ALL BY NAME
 SELECT * FROM {{ bronze('meteo_cantons_openmeteo', cols) }}
 UNION ALL BY NAME
-SELECT * FROM {{ bronze('meteo_openmeteo_archive_2020_2025', cols) }}
+SELECT * FROM {{ bronze('meteo_openmeteo_archive_2020', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('meteo_openmeteo_archive_2021', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('meteo_openmeteo_archive_2022', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('meteo_openmeteo_archive_2023', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('meteo_openmeteo_archive_2024', cols) }}
+UNION ALL BY NAME
+SELECT * FROM {{ bronze('meteo_openmeteo_archive_2025', cols) }}
 UNION ALL BY NAME
 SELECT * FROM {{ bronze('meteo_openmeteo_archive_recent', cols) }}) m
 LEFT JOIN {{ ref('ref_model_points') }} p USING (location_index)
