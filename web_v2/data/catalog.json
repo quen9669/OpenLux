@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692238,
+  "row_count": 692240,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
    "to": "2026-12-03 23:00:00"
   },
-  "last_collected_utc": "2026-12-03 11:15:42",
+  "last_collected_utc": "2026-12-03 11:39:54",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -462,7 +462,7 @@
    "from": "2023-03-24 17:30:00",
    "to": "2026-12-07 06:00:00"
   },
-  "last_collected_utc": "2026-12-03 10:34:31",
+  "last_collected_utc": "2026-12-03 11:39:55",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -724,7 +724,7 @@
    "from": "2025-11-16 23:00:00",
    "to": "2026-12-03 07:38:00"
   },
-  "last_collected_utc": "2026-12-03 10:34:33",
+  "last_collected_utc": "2026-12-03 11:39:58",
   "standards": [
    "SIRI SX"
   ],
@@ -812,13 +812,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 36313,
+  "row_count": 36593,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-03 11:08:52"
+   "to": "2026-12-03 11:39:52"
   },
-  "last_collected_utc": "2026-12-03 11:08:54",
+  "last_collected_utc": "2026-12-03 11:39:58",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -917,13 +917,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 7743,
+  "row_count": 7801,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-03 11:07:00"
+   "to": "2026-12-03 11:38:00"
   },
-  "last_collected_utc": "2026-12-03 11:08:54",
+  "last_collected_utc": "2026-12-03 11:39:59",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1021,13 +1021,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 138860,
+  "row_count": 139908,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-03 11:08:54"
+   "to": "2026-12-03 11:39:59"
   },
-  "last_collected_utc": "2026-12-03 11:08:54",
+  "last_collected_utc": "2026-12-03 11:39:59",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1105,13 +1105,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 711,
+  "row_count": 716,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-03 11:05:20"
+   "to": "2026-12-03 11:39:50"
   },
-  "last_collected_utc": "2026-12-03 11:05:23",
+  "last_collected_utc": "2026-12-03 11:39:59",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2160,9 +2160,9 @@
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-03 11:08:56"
+   "to": "2026-12-03 11:40:10"
   },
-  "last_collected_utc": "2026-12-03 11:08:56",
+  "last_collected_utc": "2026-12-03 11:40:10",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
