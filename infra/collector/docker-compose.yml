@@ -49,8 +49,32 @@ services:
     security_opt: ["no-new-privileges:true"]
     mem_limit: 256m
 
+  tailscale:
+    # Accès privé au site : https://openlux.<tailnet>.ts.net -> openlux-collector:8000, sans port publié (R-02).
+    # Clé TS_AUTHKEY dans le coffre apps/openlux ; sans elle le service échoue seul, le collecteur n'est pas touché.
+    # POURQUOI : la config `serve` est écrite au démarrage pour éviter un fichier monté (Coolify ne monte pas le dépôt).
+    image: tailscale/tailscale:stable   # à épingler par digest au déploiement (R-conteneurs)
+    entrypoint: ["sh", "-c", "printf '%s' \"$$SERVE_JSON\" > /tmp/serve.json && exec /usr/local/bin/containerboot"]
+    restart: unless-stopped
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_HOSTNAME: openlux
+      TS_USERSPACE: "true"
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /tmp/serve.json
+      SERVE_JSON: '{"TCP":{"443":{"HTTPS":true}},"Web":{"$${TS_CERT_DOMAIN}:443":{"Handlers":{"/":{"Proxy":"http://openlux-collector:8000"}}}}}'
+    volumes: [openlux-tailscale:/var/lib/tailscale]
+    networks: [net]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    depends_on: [openlux-collector]
+
 volumes:
   openlux-data: {}
+  openlux-tailscale: {}
   openlux-sync: {}
 
 networks:
