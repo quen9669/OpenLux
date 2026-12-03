@@ -18,7 +18,6 @@ from fastapi.responses import (
     FileResponse,
     JSONResponse,
     PlainTextResponse,
-    RedirectResponse,
     StreamingResponse,
 )
 from starlette.staticfiles import StaticFiles
@@ -185,16 +184,7 @@ def export_geojson(dataset: str) -> StreamingResponse:
     )
 
 
-@app.get("/v2")
-def v2_portal() -> RedirectResponse:
-    return RedirectResponse(url="/v2/")
-
-
-@app.get("/")
-def root_portal() -> RedirectResponse:
-    # POURQUOI : l'ancien portail V1 (catalogue codé en dur) est retiré au profit de la V2
-    return RedirectResponse(url="/v2/")
-
-
-if Path("web_v2").exists():
-    app.mount("/v2", StaticFiles(directory="web_v2", html=True), name="web_v2")
+# POURQUOI : monté en dernier, il ne masque ainsi aucune route /v1, /health ni /metrics
+_WEB = Path("web").resolve()  # chemin figé à l'import : indépendant du cwd ensuite
+if _WEB.exists():
+    app.mount("/", StaticFiles(directory=_WEB, html=True), name="web")

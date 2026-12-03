@@ -13,9 +13,9 @@ while true; do
   # POURQUOI : reset sur origin/main = jamais de conflit de rebase sur des Parquet binaires
   git fetch -q origin main && git reset -q --hard origin/main
   cp /app/data/gold/*.parquet /app/data/gold/*.json data/gold/ 2>/dev/null
-  [ -f /app/data/site/catalog.json ] && cp /app/data/site/catalog.json web_v2/data/catalog.json
+  [ -f /app/data/site/catalog.json ] && cp /app/data/site/catalog.json web/data/catalog.json
   [ -f /app/data/STATUS.md ] && cp /app/data/STATUS.md STATUS.md
-  git add data/gold web_v2/data/catalog.json STATUS.md
+  git add data/gold web/data/catalog.json STATUS.md
   if git diff --staged --quiet -- data/gold/*.parquet; then
     git reset -q --hard
   else

@@ -20,9 +20,9 @@ flowchart LR
     SEEDS["seeds officiels<br/>communes, Vel'oh, stations hydro,<br/>points modèle"] --> STG
     STG --> GLD["dbt gold<br/>dédoublonnage par clé +<br/>commune/canton"]
     GLD -->|export clé par clé| PQ[("data/gold/*.parquet ZSTD")]
-    PQ --> API["FastAPI /v1"] --> SITE["Site V2 /v2"]
+    PQ --> API["FastAPI /v1"] --> SITE["Site /"]
     PQ --> MCP["FastMCP"]
-    PQ --> CAT["datapackage.json, dcat_ap_lu.json,<br/>web_v2/data/catalog.json"]
+    PQ --> CAT["datapackage.json, dcat_ap_lu.json,<br/>web/data/catalog.json"]
     COL --> OBS["obs_runs + Trust Score<br/>STATUS.md"]
 ```
 
@@ -107,9 +107,9 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 ## 7. Exposition
 
-- `openlux serve` : `/` redirige vers `/v2/` (le portail V1 à catalogue codé en dur a été retiré).
-- Le site V2 lit `/v1/datasets` et `/v1/status`, sinon l'instantané `web_v2/data/catalog.json` régénéré à chaque `openlux run`. Aucun chiffre n'est écrit à la main.
-- GitHub Actions (`data_pipeline.yml`, toutes les 30 min) : `openlux run --due` (seuls les flux échus), puis commit de `data/gold`, `STATUS.md` et `web_v2/data/catalog.json`. `data/openlux.duckdb` (`obs_runs`) est restauré d'un run à l'autre par `actions/cache` : `UNCHANGED`, `--due` et les alertes s'appuient sur cet historique.
+- `openlux serve` : `/` sert le site (`web/`) ; l'ancien portail à catalogue codé en dur a été retiré.
+- Le site lit `/v1/datasets` et `/v1/status`, sinon l'instantané `web/data/catalog.json` régénéré à chaque `openlux run`. Aucun chiffre n'est écrit à la main.
+- GitHub Actions (`data_pipeline.yml`, toutes les 30 min) : `openlux run --due` (seuls les flux échus), puis commit de `data/gold`, `STATUS.md` et `web/data/catalog.json`. `data/openlux.duckdb` (`obs_runs`) est restauré d'un run à l'autre par `actions/cache` : `UNCHANGED`, `--due` et les alertes s'appuient sur cet historique.
 
 ### Déploiement VPS
 

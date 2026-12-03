@@ -1,7 +1,7 @@
 # Catalogue des données OpenLux (V3)
 
 > Instantané mesuré le 25/11/2026 à partir de `data/gold/*.parquet` (volumes, couverture, sources).
-> La version vivante est servie par `GET /v1/datasets` et par le site `/v2/`. Aucune donnée n'est saisie à la main.
+> La version vivante est servie par `GET /v1/datasets` et par le site `/`. Aucune donnée n'est saisie à la main.
 
 | Table | Domaine | Lignes | Couverture | Sources | Licences |
 | :--- | :--- | ---: | :--- | :--- | :--- |

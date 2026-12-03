@@ -36,9 +36,9 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     return TestClient(app)
 
 
-def test_root_redirects_to_v2_portal(client: TestClient) -> None:
-    res = client.get("/", follow_redirects=False)
-    assert res.status_code in (302, 307) and res.headers["location"] == "/v2/"
+def test_root_serves_site(client: TestClient) -> None:
+    res = client.get("/")
+    assert res.status_code == 200 and "OpenLux" in res.text
 
 
 def test_datasets_catalog_is_measured(client: TestClient) -> None:
