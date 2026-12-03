@@ -1,5 +1,5 @@
 /* =============================================================================
-   OPENLUX HUB — V2 DESIGN SYSTEM (INSTITUTIONAL LUXEMBOURG & GOVERNANCE)
+   OPENLUX HUB — DESIGN SYSTEM (INSTITUTIONAL LUXEMBOURG & GOVERNANCE)
    Palette : Luxembourg Red (#EA141D) / White (#FFF) / Sky Blue (#00A1DE)
              + Emerald Governance Shield (#10B981) + Deep Obsidian (#0B0E14)
    Style : Épuré, statutaire, souverain, digne des ministères et institutions.
@@ -217,7 +217,7 @@ body {
   gap: 0.4rem;
 }
 
-.logo-main-title .badge-v2 {
+.logo-main-title .badge {
   font-size: 0.65rem;
   font-weight: 700;
   padding: 0.1rem 0.4rem;
@@ -438,13 +438,13 @@ body {
 }
 
 /* ================= HERO INSTITUTIONNEL ================= */
-.hero-v2 {
+.hero {
   text-align: center;
   max-width: 960px;
   margin: 0 auto 3rem;
 }
 
-.hero-v2-badge {
+.hero-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -458,7 +458,7 @@ body {
   margin-bottom: 1.25rem;
 }
 
-.hero-v2-title {
+.hero-title {
   font-size: 2.85rem;
   font-weight: 800;
   line-height: 1.18;
@@ -466,10 +466,10 @@ body {
   margin-bottom: 1.25rem;
 }
 
-.hero-v2-title .text-lux-blue { color: var(--lux-blue); }
-.hero-v2-title .text-lux-red { color: var(--lux-red); }
+.hero-title .text-lux-blue { color: var(--lux-blue); }
+.hero-title .text-lux-red { color: var(--lux-red); }
 
-.hero-v2-desc {
+.hero-desc {
   font-size: 1.15rem;
   color: var(--text-secondary);
   line-height: 1.65;
@@ -480,14 +480,14 @@ body {
 }
 
 /* Stats Row */
-.stats-grid-v2 {
+.stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.25rem;
   margin-bottom: 3.5rem;
 }
 
-.stat-card-v2 {
+.stat-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -496,7 +496,7 @@ body {
   overflow: hidden;
 }
 
-.stat-card-v2::before {
+.stat-card::before {
   content: '';
   position: absolute;
   top: 0;
@@ -506,15 +506,15 @@ body {
   background-color: var(--lux-blue);
 }
 
-.stat-card-v2.gov::before {
+.stat-card.gov::before {
   background-color: var(--gov-green);
 }
 
-.stat-card-v2.red::before {
+.stat-card.red::before {
   background-color: var(--lux-red);
 }
 
-.stat-num-v2 {
+.stat-num {
   font-size: 2.2rem;
   font-weight: 800;
   line-height: 1;
@@ -522,7 +522,7 @@ body {
   margin-bottom: 0.35rem;
 }
 
-.stat-lbl-v2 {
+.stat-lbl {
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -530,7 +530,7 @@ body {
   color: var(--text-muted);
 }
 
-.stat-detail-v2 {
+.stat-detail {
   font-size: 0.75rem;
   color: var(--text-secondary);
   margin-top: 0.25rem;
@@ -712,13 +712,13 @@ body {
 }
 
 /* Grille des Cartes Data Marts */
-.datamarts-grid-v2 {
+.datamarts-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
   gap: 1.25rem;
 }
 
-.datamart-card-v2 {
+.datamart-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -730,7 +730,7 @@ body {
   transition: all var(--transition-fast);
 }
 
-.datamart-card-v2:hover {
+.datamart-card:hover {
   border-color: var(--lux-blue);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
@@ -812,7 +812,7 @@ body {
 }
 
 /* ================= TIROIR D'INSPECTION (DRAWER ENRICHI) ================= */
-.drawer-backdrop-v2 {
+.drawer-backdrop {
   position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.7);
@@ -823,12 +823,12 @@ body {
   transition: opacity var(--transition-normal);
 }
 
-.drawer-backdrop-v2.open {
+.drawer-backdrop.open {
   opacity: 1;
   pointer-events: auto;
 }
 
-.drawer-panel-v2 {
+.drawer-panel {
   position: fixed;
   top: 0;
   right: 0;
@@ -845,11 +845,11 @@ body {
   flex-direction: column;
 }
 
-.drawer-panel-v2.open {
+.drawer-panel.open {
   transform: translateX(0);
 }
 
-.drawer-header-v2 {
+.drawer-header {
   padding: 1.5rem;
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
@@ -858,7 +858,7 @@ body {
   gap: 1rem;
 }
 
-.drawer-body-v2 {
+.drawer-body {
   padding: 1.5rem;
   overflow-y: auto;
   flex: 1;
@@ -892,7 +892,7 @@ body {
 }
 
 /* ================= SECTION DÉCISIONS & ARCHITECTURE (A À Z) ================= */
-.decision-card-v2 {
+.decision-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -938,7 +938,7 @@ body {
 }
 
 /* ================= TOAST NOTIFICATION ================= */
-.toast-v2 {
+.toast {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
@@ -959,7 +959,7 @@ body {
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.toast-v2.show {
+.toast.show {
   transform: translateY(0);
   opacity: 1;
 }
@@ -1131,7 +1131,7 @@ body {
 @media (max-width: 900px) {
   .header-container { flex-direction: column; align-items: stretch; }
   .nav-tabs { overflow-x: auto; max-width: 100%; }
-  .hero-v2-title { font-size: 2.1rem; }
-  .datamarts-grid-v2 { grid-template-columns: 1fr; }
-  .drawer-panel-v2 { max-width: 100%; }
+  .hero-title { font-size: 2.1rem; }
+  .datamarts-grid { grid-template-columns: 1fr; }
+  .drawer-panel { max-width: 100%; }
 }

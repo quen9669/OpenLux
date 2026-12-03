@@ -6,6 +6,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Changed
+- Le site (anciennement V2) devient l'unique site : dossier `web/`, servi sur `/`, sans mention de version. Le préfixe `/v1` reste celui de l'API.
+
 ### Added
 - Suivi par run dans `obs_runs` (statut du collecteur, lignes écrites en Bronze, doublons exacts, durée) et métriques `/metrics` par source et par table Gold (`core/run_metrics.py`), base du dashboard Grafana « OpenLux - Qualité des sources ».
 - Table `gold_udata_inventory` : inventaire des 3 224 jeux du portail data.public.lu (producteur, licence, fréquence, formats, audience).

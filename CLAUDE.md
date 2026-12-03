@@ -8,7 +8,7 @@ Aucune donnée inventée : une source en échec écrit 0 ligne et passe `ERROR`,
 
 ## Commandes
 - Pipeline complet : `uv run openlux run` (un flux : `--sources <id>`, flux échus : `--due`)
-- API + site V2 : `uv run openlux serve` → http://localhost:8000/v2/ (aperçu : `.claude/launch.json`)
+- API + site : `uv run openlux serve` → http://localhost:8000/ (aperçu : `.claude/launch.json`)
 - Vérifications avant commit : `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest`
 - dbt : toujours depuis `dbt_project/` → `uv run dbt build --project-dir . --profiles-dir .`
 

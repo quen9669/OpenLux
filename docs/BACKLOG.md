@@ -9,7 +9,7 @@
 | Priorité | Action | Pourquoi | Étapes |
 | :--- | :--- | :--- | :--- |
 | **P1** | Créer l'adresse mail du projet (ex. `contact@openlux.lu`) | Une demande de clé API envoyée depuis une adresse au nom du projet est plus crédible | Acheter le domaine (`.lu` ou `.eu`) ; réception gratuite via Cloudflare Email Routing vers Gmail ; envoi via Gmail « Envoyer en tant que » + SMTP gratuit Brevo ; ajouter SPF et DKIM dans le DNS |
-| **P1** | Mettre le site et l'API en ligne | La demande à ECHO doit pouvoir montrer le projet (lien public) | Déployer `web_v2/` et l'API FastAPI sur le VPS (Coolify) sous le domaine du projet |
+| **P1** | Mettre le site et l'API en ligne | La demande à ECHO doit pouvoir montrer le projet (lien public) | Déployer `web/` et l'API FastAPI sur le VPS (Coolify) sous le domaine du projet |
 | **P1** | Demander la clé API officielle ECHO (`GET /v1/allExperiences`) | Accès légal et complet à la base nationale des événements ; remplace les 9 fenêtres de l'index de recherche public | 1. Créer un compte organisation « OpenLux » sur echo.lu avec l'adresse du projet. 2. Chercher la clé dans l'espace organisateur. 3. Sinon, écrire à info@echo.lu (adresse du communiqué de 2021, à confirmer) et ouvrir un ticket support (lien dans la doc `api.echo.lu`). 4. Relancer après 10 jours ouvrés. Brouillon dans l'artifact « Audit des sources d'événements » |
 | P2 | Demander un flux daté à den Atelier, Trifolion et Kulturfabrik | Leur API WordPress n'expose pas la date des spectacles ; den Atelier charge son agenda en JavaScript | E-mail type « Modèle pour une salle » de l'artifact d'audit |
 | P2 | Demander l'accord de la Rockhal pour son flux JSON | API WordPress non documentée ; l'heure de début manque | E-mail via la page presse rockhal.lu |

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenLux Hub V2 — Référentiel Souverain de Données du Luxembourg</title>
+  <title>OpenLux Hub — Référentiel Souverain de Données du Luxembourg</title>
   <meta name="description" content="Données ouvertes du Grand-Duché de Luxembourg issues de sources publiques vérifiées : tables Gold Parquet, Zero-PII, Factual-Only.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,7 @@
           <div class="logo-main-title">
             <span>OpenLux</span>
             <span style="color:var(--lux-blue)">Hub</span>
-            <span class="badge-v2">V2 GOUV</span>
+            <span class="badge">GOUV</span>
           </div>
           <span class="logo-subtitle">Portail Souverain de Données du Grand-Duché</span>
         </div>
@@ -68,17 +68,17 @@
         </button>
         <button class="nav-tab" data-view="charte">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-          Charte V2 & Tokens
+          Charte & Tokens
         </button>
       </nav>
 
       <!-- Actions Header -->
       <div class="header-actions">
-        <div id="headerStatusBadgeV2" style="font-size:0.75rem;display:flex;align-items:center;gap:0.4rem;padding:0.3rem 0.75rem;background:var(--gov-green-bg);border:1px solid var(--gov-green-border);border-radius:var(--radius-full);">
+        <div id="headerStatusBadge" style="font-size:0.75rem;display:flex;align-items:center;gap:0.4rem;padding:0.3rem 0.75rem;background:var(--gov-green-bg);border:1px solid var(--gov-green-border);border-radius:var(--radius-full);">
           <span style="width:8px;height:8px;border-radius:50%;background:var(--gov-green);display:inline-block;"></span>
           <span style="color:var(--text-muted);font-weight:700;">Statut en cours de chargement…</span>
         </div>
-        <button class="btn btn-icon" id="themeToggleBtnV2" title="Basculer le thème">
+        <button class="btn btn-icon" id="themeToggleBtn" title="Basculer le thème">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
       </div>
@@ -115,14 +115,14 @@
       </div>
 
       <!-- Hero Institutionnel -->
-      <div class="hero-v2">
-        <div class="hero-v2-badge">
+      <div class="hero">
+        <div class="hero-badge">
           <span>RÉFÉRENTIEL PUBLIC OFFICIEL</span> • <span>GRAND-DUCHÉ DE LUXEMBOURG</span>
         </div>
-        <h1 class="hero-v2-title">
+        <h1 class="hero-title">
           Le Référentiel de Données Souverain & Neutre du <span class="text-lux-blue">Grand-Duché</span> de <span class="text-lux-red">Luxembourg</span>
         </h1>
-        <p class="hero-v2-desc">
+        <p class="hero-desc">
           Plateforme institutionnelle unifiant l'ensemble des données publiques et sectorielles du Luxembourg. Données 100 % factuelles, nettoyées en amont de toute PII, modélisées en SQL dbt et distribuées en Parquet ZSTD haute fidélité pour les citoyens, institutions, entreprises et agents IA.
         </p>
         <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
@@ -142,26 +142,26 @@
       </div>
 
       <!-- Chiffres Clés Institutionnels -->
-      <div class="stats-grid-v2">
-        <div class="stat-card-v2">
-          <div class="stat-num-v2" id="statTablesV2" style="color:var(--lux-blue)">–</div>
-          <div class="stat-lbl-v2">Tables Gold</div>
-          <div class="stat-detail-v2" id="statRowsV2">Parquet ZSTD</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="statTables" style="color:var(--lux-blue)">–</div>
+          <div class="stat-lbl">Tables Gold</div>
+          <div class="stat-detail" id="statRows">Parquet ZSTD</div>
         </div>
-        <div class="stat-card-v2 gov">
-          <div class="stat-num-v2" id="statSourcesV2" style="color:var(--gov-green)">–</div>
-          <div class="stat-lbl-v2">Sources publiques</div>
-          <div class="stat-detail-v2">URLs vérifiées, empreinte SHA-256 à chaque collecte</div>
+        <div class="stat-card gov">
+          <div class="stat-num" id="statSources" style="color:var(--gov-green)">–</div>
+          <div class="stat-lbl">Sources publiques</div>
+          <div class="stat-detail">URLs vérifiées, empreinte SHA-256 à chaque collecte</div>
         </div>
-        <div class="stat-card-v2">
-          <div class="stat-num-v2">100</div>
-          <div class="stat-lbl-v2">Communes Officielles</div>
-          <div class="stat-detail-v2">Référentiel LAU officiel (limites administratives, CC0)</div>
+        <div class="stat-card">
+          <div class="stat-num">100</div>
+          <div class="stat-lbl">Communes Officielles</div>
+          <div class="stat-detail">Référentiel LAU officiel (limites administratives, CC0)</div>
         </div>
-        <div class="stat-card-v2 red">
-          <div class="stat-num-v2" style="color:var(--lux-red)">0</div>
-          <div class="stat-lbl-v2">Données Personnelles (PII)</div>
-          <div class="stat-detail-v2">Sanitizer amont + test dbt anti-PII sur les tables Gold</div>
+        <div class="stat-card red">
+          <div class="stat-num" style="color:var(--lux-red)">0</div>
+          <div class="stat-lbl">Données Personnelles (PII)</div>
+          <div class="stat-detail">Sanitizer amont + test dbt anti-PII sur les tables Gold</div>
         </div>
       </div>
 
@@ -285,7 +285,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             <span>API JSON (/v1/status)</span>
           </a>
-          <button class="btn btn-primary btn-sm" id="btnRefreshMonitoringV2" onclick="refreshMonitoringV2()">
+          <button class="btn btn-primary btn-sm" id="btnRefreshMonitoring" onclick="refreshMonitoring()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
             <span>Rafraîchir en direct</span>
           </button>
@@ -293,33 +293,33 @@
       </div>
 
       <!-- KPI Grid Observabilité -->
-      <div class="stats-grid-v2" style="margin-bottom:2rem;">
-        <div class="stat-card-v2 gov">
-          <div class="stat-num-v2" id="monKpiGlobalStatus">–</div>
-          <div class="stat-lbl-v2">Santé Globale des Flux</div>
-          <div class="stat-detail-v2" id="monKpiGlobalDetail">API de supervision non joignable</div>
+      <div class="stats-grid" style="margin-bottom:2rem;">
+        <div class="stat-card gov">
+          <div class="stat-num" id="monKpiGlobalStatus">–</div>
+          <div class="stat-lbl">Santé Globale des Flux</div>
+          <div class="stat-detail" id="monKpiGlobalDetail">API de supervision non joignable</div>
         </div>
-        <div class="stat-card-v2">
-          <div class="stat-num-v2 mono" id="monKpiTotalRows">-</div>
-          <div class="stat-lbl-v2">Données Extraites (Lignes)</div>
-          <div class="stat-detail-v2">Volume consolidé certifié</div>
+        <div class="stat-card">
+          <div class="stat-num mono" id="monKpiTotalRows">-</div>
+          <div class="stat-lbl">Données Extraites (Lignes)</div>
+          <div class="stat-detail">Volume consolidé certifié</div>
         </div>
-        <div class="stat-card-v2">
-          <div class="stat-num-v2 mono" id="monKpiAvgScore">–</div>
-          <div class="stat-lbl-v2">Trust Score Moyen</div>
-          <div class="stat-detail-v2">Fraîcheur, complétude & validité dbt</div>
+        <div class="stat-card">
+          <div class="stat-num mono" id="monKpiAvgScore">–</div>
+          <div class="stat-lbl">Trust Score Moyen</div>
+          <div class="stat-detail">Fraîcheur, complétude & validité dbt</div>
         </div>
-        <div class="stat-card-v2">
-          <div class="stat-num-v2 mono" id="monKpiActiveFlows">–</div>
-          <div class="stat-lbl-v2">Flux Sans Anomalie</div>
-          <div class="stat-detail-v2" id="monKpiAttentionErrors">–</div>
+        <div class="stat-card">
+          <div class="stat-num mono" id="monKpiActiveFlows">–</div>
+          <div class="stat-lbl">Flux Sans Anomalie</div>
+          <div class="stat-detail" id="monKpiAttentionErrors">–</div>
         </div>
       </div>
 
       <!-- Barre de Filtres et Recherche Monitoring -->
       <div class="catalog-header-bar" style="margin-bottom:1.25rem;">
         <div class="catalog-search-box">
-          <input type="text" class="catalog-search-input" id="monSearchInput" placeholder="Filtrer par flux, domaine, adaptateur (ex: meteo, datex2, cita, http_json)..." oninput="handleMonitoringSearchV2(this.value)">
+          <input type="text" class="catalog-search-input" id="monSearchInput" placeholder="Filtrer par flux, domaine, adaptateur (ex: meteo, datex2, cita, http_json)..." oninput="handleMonitoringSearch(this.value)">
           <span class="search-badge" id="monFilterCount">–</span>
         </div>
         <div class="filter-pills-bar" id="monStatusFilters">
@@ -333,7 +333,7 @@
 
       <!-- Tableau Central de Supervision des Flux -->
       <div class="monitoring-table-container">
-        <table class="monitoring-table" id="monitoringTableV2">
+        <table class="monitoring-table" id="monitoringTable">
           <thead>
             <tr>
               <th style="width:22%;">Flux & Domaine</th>
@@ -344,7 +344,7 @@
               <th style="width:16%;">Cadence & Prochain Run</th>
             </tr>
           </thead>
-          <tbody id="monitoringTableBodyV2">
+          <tbody id="monitoringTableBody">
             <!-- Rendu dynamique JS -->
           </tbody>
         </table>
@@ -363,19 +363,19 @@
 
       <div class="catalog-header-bar">
         <div class="catalog-search-box">
-          <input type="text" class="catalog-search-input" placeholder="Rechercher par mot-clé, table, organisme d'origine (ex: CITA, STATEC, MeteoLux)..." oninput="handleSearchV2(this.value)">
+          <input type="text" class="catalog-search-input" placeholder="Rechercher par mot-clé, table, organisme d'origine (ex: CITA, STATEC, MeteoLux)..." oninput="handleSearch(this.value)">
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
           <div class="filter-pills-row">
-            <span id="domainFiltersV2" style="display:contents;"><button class="filter-btn-pill active" onclick="setDomainFilterV2('all', this)">Tous les domaines</button></span>
+            <span id="domainFilters" style="display:contents;"><button class="filter-btn-pill active" onclick="setDomainFilter('all', this)">Tous les domaines</button></span>
           </div>
-          <span class="mono" id="catalogCountV2" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Chargement…</span>
+          <span class="mono" id="catalogCount" style="font-size:0.85rem;color:var(--text-muted);font-weight:600;">Chargement…</span>
         </div>
       </div>
 
       <!-- Grille des Datamarts -->
-      <div class="datamarts-grid-v2" id="datamartsGridV2">
+      <div class="datamarts-grid" id="datamartsGrid">
         <!-- Rendered dynamically -->
       </div>
     </section>
@@ -434,19 +434,19 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
           <h3 style="font-size:1.15rem;font-weight:700;">Exemples d'Interrogation Prêts à l'Emploi</h3>
           <div style="display:flex;gap:0.4rem;">
-            <button class="btn btn-secondary btn-sm dev-tab-v2 active" data-lang="python">Python DuckDB</button>
-            <button class="btn btn-secondary btn-sm dev-tab-v2" data-lang="curl">cURL REST</button>
-            <button class="btn btn-secondary btn-sm dev-tab-v2" data-lang="js">JavaScript</button>
-            <button class="btn btn-secondary btn-sm dev-tab-v2" data-lang="mcp">Agent IA (FastMCP)</button>
+            <button class="btn btn-secondary btn-sm dev-tab active" data-lang="python">Python DuckDB</button>
+            <button class="btn btn-secondary btn-sm dev-tab" data-lang="curl">cURL REST</button>
+            <button class="btn btn-secondary btn-sm dev-tab" data-lang="js">JavaScript</button>
+            <button class="btn btn-secondary btn-sm dev-tab" data-lang="mcp">Agent IA (FastMCP)</button>
           </div>
         </div>
 
         <div style="background-color:var(--bg-code);border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden;">
           <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 1rem;border-bottom:1px solid var(--border-subtle);font-size:0.75rem;color:var(--text-muted);">
             <span>Console</span>
-            <button class="btn btn-ghost btn-sm" onclick="copyTextV2('devSnippetCodeV2', 'Code')">Copier le snippet</button>
+            <button class="btn btn-ghost btn-sm" onclick="copyText('devSnippetCode', 'Code')">Copier le snippet</button>
           </div>
-          <pre class="mono" id="devSnippetCodeV2" style="padding:1rem;color:var(--lux-blue);font-size:0.85rem;overflow-x:auto;white-space:pre-wrap;"># Lecture in-memory DuckDB sans lock ni copie
+          <pre class="mono" id="devSnippetCode" style="padding:1rem;color:var(--lux-blue);font-size:0.85rem;overflow-x:auto;white-space:pre-wrap;"># Lecture in-memory DuckDB sans lock ni copie
 import duckdb
 
 con = duckdb.connect()
@@ -483,7 +483,7 @@ print(df)</pre>
       </div>
 
       <!-- Décision 1 -->
-      <div class="decision-card-v2">
+      <div class="decision-card">
         <div class="decision-card-header">
           <span class="decision-topic">1. Philosophie « Boring Technology » : 7 Dépendances Runtime Verrouillées</span>
           <span class="decision-badge-cat">Gouvernance & MLOps</span>
@@ -497,7 +497,7 @@ print(df)</pre>
       </div>
 
       <!-- Décision 2 -->
-      <div class="decision-card-v2">
+      <div class="decision-card">
         <div class="decision-card-header">
           <span class="decision-topic">2. Couche Gold 100% Parquet ZSTD & Écriture Atomique (os.replace)</span>
           <span class="decision-badge-cat">Stockage & Performance</span>
@@ -511,7 +511,7 @@ print(df)</pre>
       </div>
 
       <!-- Décision 3 -->
-      <div class="decision-card-v2">
+      <div class="decision-card">
         <div class="decision-card-header">
           <span class="decision-topic">3. Requêtes In-Memory DuckDB (:memory:) Sans Verrou</span>
           <span class="decision-badge-cat">Concurrence & Sécurité</span>
@@ -525,7 +525,7 @@ print(df)</pre>
       </div>
 
       <!-- Décision 4 -->
-      <div class="decision-card-v2">
+      <div class="decision-card">
         <div class="decision-card-header">
           <span class="decision-topic">4. Streaming CSV et GeoJSON à la Volée</span>
           <span class="decision-badge-cat">Efficacité Disque</span>
@@ -539,7 +539,7 @@ print(df)</pre>
       </div>
 
       <!-- Décision 5 -->
-      <div class="decision-card-v2">
+      <div class="decision-card">
         <div class="decision-card-header">
           <span class="decision-topic">5. Maintenance Facile : Ajout d'une Source en 3 Minutes Sans Code Python</span>
           <span class="decision-badge-cat">Architecture Déclarative</span>
@@ -553,7 +553,7 @@ print(df)</pre>
       </div>
 
       <!-- Décision 6 -->
-      <div class="decision-card-v2">
+      <div class="decision-card">
         <div class="decision-card-header">
           <span class="decision-topic">6. Reproductibilité & Rejeu 100% Offline (openlux rebuild)</span>
           <span class="decision-badge-cat">Auditabilité & Résilience</span>
@@ -567,11 +567,11 @@ print(df)</pre>
       </div>
     </section>
 
-    <!-- ================= VUE 5 : CHARTE V2 & FIGMA SPEC ================= -->
+    <!-- ================= VUE 5 : CHARTE & FIGMA SPEC ================= -->
     <section class="view-panel" id="view-charte">
       <div style="margin-bottom:1.75rem;">
         <span style="font-size:0.75rem;font-weight:700;color:var(--lux-blue);text-transform:uppercase;letter-spacing:0.06em;">DESIGN SYSTEM SOUVERAIN</span>
-        <h2 style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;margin-top:0.25rem;">Charte Graphique V2 : Luxembourg & Gouvernance</h2>
+        <h2 style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;margin-top:0.25rem;">Charte Graphique : Luxembourg & Gouvernance</h2>
         <p style="font-size:0.95rem;color:var(--text-secondary);max-width:780px;margin-top:0.35rem;">
           Combinaison des couleurs nationales luxembourgeoises et du vert de gouvernance certifiée.
         </p>
@@ -616,7 +616,7 @@ print(df)</pre>
         </div>
       </div>
 
-      <!-- Showcase des Boutons V2 -->
+      <!-- Showcase des Boutons -->
       <div style="background-color:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:2rem;">
         <h3 style="font-size:1.15rem;font-weight:700;margin-bottom:1rem;">2. Formats de Boutons & Badges de Validation</h3>
         <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center;">
@@ -634,44 +634,44 @@ print(df)</pre>
 
   </main>
 
-  <!-- ================= TIROIR D'INSPECTION V2 ================= -->
-  <div class="drawer-backdrop-v2" id="drawerBackdropV2"></div>
-  <aside class="drawer-panel-v2" id="drawerPanelV2" aria-labelledby="drawerTitleV2">
-    <div class="drawer-header-v2">
+  <!-- ================= TIROIR D'INSPECTION ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer-panel" id="drawerPanel" aria-labelledby="drawerTitle">
+    <div class="drawer-header">
       <div>
-        <span class="dm-domain-tag" id="drawerDomainV2">Mobilité</span>
-        <h2 id="drawerTitleV2" style="font-size:1.35rem;margin-top:0.35rem;font-weight:800;">gold_weather_observations</h2>
+        <span class="dm-domain-tag" id="drawerDomain">Mobilité</span>
+        <h2 id="drawerTitle" style="font-size:1.35rem;margin-top:0.35rem;font-weight:800;">gold_weather_observations</h2>
       </div>
-      <button class="btn btn-icon" id="drawerCloseBtnV2" title="Fermer (Échap)">
+      <button class="btn btn-icon" id="drawerCloseBtn" title="Fermer (Échap)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
 
-    <div class="drawer-body-v2">
+    <div class="drawer-body">
       <!-- Organisme & Source Primaire -->
       <div style="background:var(--bg-surface-elevated);padding:1rem;border-radius:var(--radius-md);border:1px solid var(--border-subtle);">
         <div style="font-size:0.75rem;font-weight:700;color:var(--lux-blue);text-transform:uppercase;">Source(s) d'origine</div>
-        <div id="drawerSourceOrgV2" style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-top:0.25rem;">-</div>
-        <a id="drawerSourceUrlV2" href="#" target="_blank" rel="noopener" class="mono" style="font-size:0.775rem;color:var(--text-muted);word-break:break-all;margin-top:0.25rem;display:inline-block;">-</a>
+        <div id="drawerSourceOrg" style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-top:0.25rem;">-</div>
+        <a id="drawerSourceUrl" href="#" target="_blank" rel="noopener" class="mono" style="font-size:0.775rem;color:var(--text-muted);word-break:break-all;margin-top:0.25rem;display:inline-block;">-</a>
       </div>
 
       <!-- Description Factuelle -->
       <div>
         <h4 style="font-size:0.8rem;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.35rem;">Description Neutre & Factuelle</h4>
-        <p id="drawerDescV2" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.5;"></p>
+        <p id="drawerDesc" style="font-size:0.9rem;color:var(--text-secondary);line-height:1.5;"></p>
       </div>
 
       <!-- Cadence & SLA -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
         <div style="background:var(--bg-surface-elevated);padding:0.75rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
           <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;">Couverture temporelle</div>
-          <div id="drawerCadenceV2" style="font-weight:700;margin-top:0.2rem;">-</div>
-          <div id="drawerSlaV2" style="font-size:0.75rem;color:var(--text-muted);margin-top:0.15rem;">-</div>
+          <div id="drawerCadence" style="font-weight:700;margin-top:0.2rem;">-</div>
+          <div id="drawerSla" style="font-size:0.75rem;color:var(--text-muted);margin-top:0.15rem;">-</div>
         </div>
         <div style="background:var(--bg-surface-elevated);padding:0.75rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
           <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;">Dernière collecte (UTC)</div>
-          <div id="drawerLastRefreshV2" class="mono" style="font-weight:700;margin-top:0.2rem;">-</div>
-          <div id="drawerStatusV2" style="font-size:0.75rem;color:var(--text-muted);font-weight:600;margin-top:0.15rem;">-</div>
+          <div id="drawerLastRefresh" class="mono" style="font-weight:700;margin-top:0.2rem;">-</div>
+          <div id="drawerStatus" style="font-size:0.75rem;color:var(--text-muted);font-weight:600;margin-top:0.15rem;">-</div>
         </div>
       </div>
 
@@ -680,22 +680,22 @@ print(df)</pre>
         <div class="sparkline-header">
           <span>Sources, licences et limites connues</span>
         </div>
-        <div id="drawerSourcesV2" style="font-size:0.8rem;line-height:1.5;"></div>
+        <div id="drawerSources" style="font-size:0.8rem;line-height:1.5;"></div>
       </div>
 
       <!-- Métriques de Volume & Licence -->
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;">
         <div style="background:var(--bg-surface-elevated);padding:0.75rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
           <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;">Total Lignes</div>
-          <div class="mono" id="drawerRowsV2" style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-top:0.2rem;">-</div>
+          <div class="mono" id="drawerRows" style="font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-top:0.2rem;">-</div>
         </div>
         <div style="background:var(--bg-surface-elevated);padding:0.75rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
           <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;">Trust Score</div>
-          <div class="mono" id="drawerTrustV2" style="font-size:1.1rem;font-weight:700;margin-top:0.2rem;">–</div>
+          <div class="mono" id="drawerTrust" style="font-size:1.1rem;font-weight:700;margin-top:0.2rem;">–</div>
         </div>
         <div style="background:var(--bg-surface-elevated);padding:0.75rem;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);">
           <div style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;">Licence SPDX</div>
-          <div class="mono" id="drawerLicenseV2" style="font-size:0.95rem;font-weight:700;color:var(--text-primary);margin-top:0.2rem;">-</div>
+          <div class="mono" id="drawerLicense" style="font-size:0.95rem;font-weight:700;color:var(--text-primary);margin-top:0.2rem;">-</div>
         </div>
       </div>
 
@@ -703,11 +703,11 @@ print(df)</pre>
       <div>
         <h4 style="font-size:0.8rem;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.5rem;">Téléchargement Direct en 1 Clic</h4>
         <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <a id="btnDlParquetV2" href="#" class="btn btn-primary btn-sm" download>
+          <a id="btnDlParquet" href="#" class="btn btn-primary btn-sm" download>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>Parquet ZSTD Officiel</span>
           </a>
-          <a id="btnDlCsvV2" href="#" class="btn btn-secondary btn-sm" download>
+          <a id="btnDlCsv" href="#" class="btn btn-secondary btn-sm" download>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>CSV Streamé (DuckDB)</span>
           </a>
@@ -726,7 +726,7 @@ print(df)</pre>
                 <th style="padding:0.5rem 0.75rem;border-bottom:1px solid var(--border-medium);">Description</th>
               </tr>
             </thead>
-            <tbody id="drawerSchemaBodyV2"></tbody>
+            <tbody id="drawerSchemaBody"></tbody>
           </table>
         </div>
       </div>
@@ -737,9 +737,9 @@ print(df)</pre>
         <div style="background:var(--bg-code);border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden;">
           <div style="display:flex;justify-content:space-between;padding:0.4rem 0.75rem;border-bottom:1px solid var(--border-subtle);font-size:0.75rem;color:var(--text-muted);">
             <span>DuckDB SQL</span>
-            <button class="btn btn-ghost btn-sm" onclick="copyTextV2('drawerSqlCodeV2', 'Requête SQL')">Copier</button>
+            <button class="btn btn-ghost btn-sm" onclick="copyText('drawerSqlCode', 'Requête SQL')">Copier</button>
           </div>
-          <pre class="mono" id="drawerSqlCodeV2" style="padding:0.75rem;color:var(--lux-blue);font-size:0.8rem;white-space:pre-wrap;"></pre>
+          <pre class="mono" id="drawerSqlCode" style="padding:0.75rem;color:var(--lux-blue);font-size:0.8rem;white-space:pre-wrap;"></pre>
         </div>
       </div>
 
@@ -748,16 +748,16 @@ print(df)</pre>
         <div style="background:var(--bg-code);border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden;">
           <div style="display:flex;justify-content:space-between;padding:0.4rem 0.75rem;border-bottom:1px solid var(--border-subtle);font-size:0.75rem;color:var(--text-muted);">
             <span>FastMCP Tool Call</span>
-            <button class="btn btn-ghost btn-sm" onclick="copyTextV2('drawerMcpCodeV2', 'Commande FastMCP')">Copier</button>
+            <button class="btn btn-ghost btn-sm" onclick="copyText('drawerMcpCode', 'Commande FastMCP')">Copier</button>
           </div>
-          <pre class="mono" id="drawerMcpCodeV2" style="padding:0.75rem;color:var(--gov-green);font-size:0.8rem;white-space:pre-wrap;"></pre>
+          <pre class="mono" id="drawerMcpCode" style="padding:0.75rem;color:var(--gov-green);font-size:0.8rem;white-space:pre-wrap;"></pre>
         </div>
       </div>
     </div>
   </aside>
 
   <!-- TOAST NOTIFICATION -->
-  <div class="toast-v2" id="toastV2">
+  <div class="toast" id="toast">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--gov-green)">
       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
       <polyline points="22 4 12 14.01 9 11.01"></polyline>
@@ -769,7 +769,7 @@ print(df)</pre>
   <footer style="border-top:1px solid var(--border-subtle);padding:2.5rem 0;margin-top:4rem;font-size:0.85rem;color:var(--text-muted);">
     <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;">
       <div>
-        <strong style="color:var(--text-primary);">OpenLux Hub V2</strong> — Référentiel Souverain de Données Ouvertes du Grand-Duché de Luxembourg.
+        <strong style="color:var(--text-primary);">OpenLux Hub</strong> — Référentiel Souverain de Données Ouvertes du Grand-Duché de Luxembourg.
         <div style="font-size:0.75rem;margin-top:0.25rem;">Données factuelles certifiées Zero-PII • Respect strict des licences SPDX • 100% Reproductible</div>
       </div>
       <div style="display:flex;gap:1.5rem;">

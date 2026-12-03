@@ -1,12 +1,12 @@
 /**
- * OPENLUX HUB V2 — Institutional Controller & Observability Engine
+ * OPENLUX HUB — Institutional Controller & Observability Engine
  * Version 2.0 (Charte Luxembourg, Gouvernance, Traçabilité & Transparence A à Z)
  * Anonymat garanti à 100% : aucune donnée personnelle.
  */
 
 // Catalogue : aucune donnée codée en dur. Source = API /v1/datasets, sinon instantané
 // data/catalog.json généré par le pipeline (mêmes chiffres mesurés).
-async function loadCatalogV2() {
+async function loadCatalog() {
   for (const url of ["/v1/datasets", "data/catalog.json"]) {
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
@@ -21,17 +21,17 @@ async function loadCatalogV2() {
   return { list: [], live: false };
 }
 
-function escapeHtmlV2(v) {
+function escapeHtml(v) {
   const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   return String(v ?? "").replace(/[&<>"']/g, c => map[c]);
 }
 
-function sourceLabelV2(d) {
+function sourceLabel(d) {
   return (d.sources || []).map(s => s.source_id).join(", ") || "—";
 }
 
-// État Global V2
-const stateV2 = {
+// État Global
+const state = {
   datasets: [],
   selectedDomain: "all",
   searchQuery: "",
@@ -41,36 +41,36 @@ const stateV2 = {
     searchQuery: "",
     statusFilter: "all"
   },
-  theme: localStorage.getItem("openlux_theme_v2") || "dark"
+  theme: localStorage.getItem("openlux_theme") || "dark"
 };
 
 document.addEventListener("DOMContentLoaded", async () => {
-  initThemeV2();
-  setupTabsV2();
-  setupDrawerV2();
-  setupDevSnippetsV2();
-  await refreshFromApiV2();
-  await refreshMonitoringV2();
-  renderDomainFiltersV2();
-  renderCatalogV2();
+  initTheme();
+  setupTabs();
+  setupDrawer();
+  setupDevSnippets();
+  await refreshFromApi();
+  await refreshMonitoring();
+  renderDomainFilters();
+  renderCatalog();
 });
 
 // Thème Dark / Light
-function initThemeV2() {
-  document.documentElement.setAttribute("data-theme", stateV2.theme);
-  const btn = document.getElementById("themeToggleBtnV2");
+function initTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const btn = document.getElementById("themeToggleBtn");
   if (btn) {
     btn.addEventListener("click", () => {
-      stateV2.theme = stateV2.theme === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", stateV2.theme);
-      localStorage.setItem("openlux_theme_v2", stateV2.theme);
-      showToastV2(`Thème ${stateV2.theme === "dark" ? "Sombre Institutionnel" : "Clair Statutaire"} activé`);
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      localStorage.setItem("openlux_theme", state.theme);
+      showToast(`Thème ${state.theme === "dark" ? "Sombre Institutionnel" : "Clair Statutaire"} activé`);
     });
   }
 }
 
 // Navigation par Onglets
-function setupTabsV2() {
+function setupTabs() {
   document.querySelectorAll(".nav-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       const view = tab.dataset.view;
@@ -84,16 +84,16 @@ function setupTabsV2() {
 }
 
 // Chargement du catalogue réel et chiffres clés
-async function refreshFromApiV2() {
-  const { list, live } = await loadCatalogV2();
-  stateV2.datasets = list;
+async function refreshFromApi() {
+  const { list, live } = await loadCatalog();
+  state.datasets = list;
   const rows = list.reduce((acc, d) => acc + (d.row_count || 0), 0);
   const srcs = new Set(list.flatMap(d => (d.sources || []).map(s => s.source_id)));
   const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  setText("statTablesV2", list.length || "–");
-  setText("statRowsV2", list.length ? `${rows.toLocaleString("fr-FR")} lignes en Parquet ZSTD` : "Catalogue indisponible");
-  setText("statSourcesV2", srcs.size || "–");
-  const badge = document.getElementById("headerStatusBadgeV2");
+  setText("statTables", list.length || "–");
+  setText("statRows", list.length ? `${rows.toLocaleString("fr-FR")} lignes en Parquet ZSTD` : "Catalogue indisponible");
+  setText("statSources", srcs.size || "–");
+  const badge = document.getElementById("headerStatusBadge");
   if (badge) {
     const color = live ? "var(--gov-green)" : "var(--text-muted)";
     const label = live ? "API CONNECTÉE" : (list.length ? "INSTANTANÉ HORS LIGNE" : "AUCUNE DONNÉE");
@@ -101,12 +101,12 @@ async function refreshFromApiV2() {
   }
 }
 
-function renderDomainFiltersV2() {
-  const box = document.getElementById("domainFiltersV2");
+function renderDomainFilters() {
+  const box = document.getElementById("domainFilters");
   if (!box) return;
-  const domains = [...new Set(stateV2.datasets.map(d => d.domain))];
-  box.innerHTML = `<button class="filter-btn-pill active" onclick="setDomainFilterV2('all', this)">Tous les domaines</button>` +
-    domains.map(dm => `<button class="filter-btn-pill" onclick="setDomainFilterV2('${escapeHtmlV2(dm)}', this)">${escapeHtmlV2(dm)}</button>`).join("");
+  const domains = [...new Set(state.datasets.map(d => d.domain))];
+  box.innerHTML = `<button class="filter-btn-pill active" onclick="setDomainFilter('all', this)">Tous les domaines</button>` +
+    domains.map(dm => `<button class="filter-btn-pill" onclick="setDomainFilter('${escapeHtml(dm)}', this)">${escapeHtml(dm)}</button>`).join("");
 }
 
 // Formatage du temps relatif
@@ -124,18 +124,18 @@ function formatRelativeTime(iso) {
 }
 
 // Appel direct FastAPI pour la Supervision des Flux
-async function refreshMonitoringV2() {
-  const btn = document.getElementById("btnRefreshMonitoringV2");
+async function refreshMonitoring() {
+  const btn = document.getElementById("btnRefreshMonitoring");
   if (btn) btn.classList.add("loading");
   try {
     const res = await fetch("/v1/status", { signal: AbortSignal.timeout(2500) });
     if (res.ok) {
       const data = await res.json();
-      stateV2.monitoring.sources = data.sources || [];
-      stateV2.monitoring.kpis = data.kpis || {};
+      state.monitoring.sources = data.sources || [];
+      state.monitoring.kpis = data.kpis || {};
       renderMonitoringKPIs(data);
-      renderMonitoringV2();
-      showToastV2("Supervision des flux actualisée en direct");
+      renderMonitoring();
+      showToast("Supervision des flux actualisée en direct");
     }
   } catch (e) {
     console.warn("Mode monitoring hors-ligne ou API indisponible", e);
@@ -175,28 +175,28 @@ function renderMonitoringKPIs(data) {
   }
 }
 
-function handleMonitoringSearchV2(q) {
-  stateV2.monitoring.searchQuery = q.trim().toLowerCase();
-  renderMonitoringV2();
+function handleMonitoringSearch(q) {
+  state.monitoring.searchQuery = q.trim().toLowerCase();
+  renderMonitoring();
 }
 
 function handleMonitoringStatusFilter(st) {
-  stateV2.monitoring.statusFilter = st;
+  state.monitoring.statusFilter = st;
   document.querySelectorAll("#monStatusFilters .filter-btn-pill").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.status === st);
   });
-  renderMonitoringV2();
+  renderMonitoring();
 }
 
-function renderMonitoringV2() {
-  const tbody = document.getElementById("monitoringTableBodyV2");
+function renderMonitoring() {
+  const tbody = document.getElementById("monitoringTableBody");
   const countEl = document.getElementById("monFilterCount");
   if (!tbody) return;
 
-  const q = stateV2.monitoring.searchQuery;
-  const fSt = stateV2.monitoring.statusFilter;
+  const q = state.monitoring.searchQuery;
+  const fSt = state.monitoring.statusFilter;
 
-  const filtered = stateV2.monitoring.sources.filter(s => {
+  const filtered = state.monitoring.sources.filter(s => {
     const matchQ = !q ||
       s.source_id.toLowerCase().includes(q) ||
       (s.domain && s.domain.toLowerCase().includes(q)) ||
@@ -317,9 +317,9 @@ function renderMonitoringV2() {
 }
 
 // Rendu du Catalogue
-function healthOfV2(d) {
+function healthOf(d) {
   const ids = (d.sources || []).map(s => s.source_id);
-  const st = stateV2.monitoring.sources.filter(s => ids.includes(s.source_id)).map(s => s.status);
+  const st = state.monitoring.sources.filter(s => ids.includes(s.source_id)).map(s => s.status);
   if (!st.length) return null;
   if (st.includes("ERROR")) return ["ERROR", "var(--gov-danger)"];
   if (st.includes("ATTENTION")) return ["ATTENTION", "var(--gov-warning)"];
@@ -327,7 +327,7 @@ function healthOfV2(d) {
 }
 
 // Fraîcheur de la DONNÉE (max de la colonne temporelle), distincte de la date de collecte
-function freshnessV2(d) {
+function freshness(d) {
   const to = d.coverage && d.coverage.to ? String(d.coverage.to) : "";
   const t = Date.parse(to.length > 10 ? to.replace(" ", "T").slice(0, 19) + "Z" : to);
   if (isNaN(t)) return d.time_column ? `colonne ${d.time_column}` : "";
@@ -336,18 +336,18 @@ function freshnessV2(d) {
   return `Donnée la plus récente : ${to.slice(0, 16)} UTC (${age}) — colonne ${d.time_column}`;
 }
 
-function coverageV2(d) {
+function coverage(d) {
   return d.coverage ? `${String(d.coverage.from).slice(0, 10)} → ${String(d.coverage.to).slice(0, 10)}` : "—";
 }
 
-function renderCatalogV2() {
-  const container = document.getElementById("datamartsGridV2");
-  const countEl = document.getElementById("catalogCountV2");
+function renderCatalog() {
+  const container = document.getElementById("datamartsGrid");
+  const countEl = document.getElementById("catalogCount");
   if (!container) return;
-  const q = stateV2.searchQuery.toLowerCase();
-  const filtered = stateV2.datasets.filter(d => {
-    const matchDomain = stateV2.selectedDomain === "all" || d.domain === stateV2.selectedDomain;
-    const hay = `${d.dataset} ${d.title} ${sourceLabelV2(d)}`.toLowerCase();
+  const q = state.searchQuery.toLowerCase();
+  const filtered = state.datasets.filter(d => {
+    const matchDomain = state.selectedDomain === "all" || d.domain === state.selectedDomain;
+    const hay = `${d.dataset} ${d.title} ${sourceLabel(d)}`.toLowerCase();
     return matchDomain && (!q || hay.includes(q));
   });
   if (countEl) countEl.textContent = `${filtered.length} table${filtered.length > 1 ? "s" : ""} Gold`;
@@ -356,115 +356,115 @@ function renderCatalogV2() {
     return;
   }
   container.innerHTML = filtered.map(d => {
-    const h = healthOfV2(d);
+    const h = healthOf(d);
     const origins = [...new Set((d.sources || []).map(s => s.data_origin))].join(" / ");
     const lic = [...new Set((d.sources || []).map(s => s.license_spdx))].join(", ");
     return `
-    <div class="datamart-card-v2" onclick="openDrawerV2('${escapeHtmlV2(d.dataset)}')">
+    <div class="datamart-card" onclick="openDrawer('${escapeHtml(d.dataset)}')">
       <div>
         <div class="dm-card-top">
-          <span class="dm-domain-tag">${escapeHtmlV2(d.domain)}</span>
+          <span class="dm-domain-tag">${escapeHtml(d.domain)}</span>
           ${h ? `<span class="mono" style="font-size:0.7rem;font-weight:700;color:${h[1]};">${h[0]}</span>` : ""}
         </div>
-        <h3 class="dm-title">${escapeHtmlV2(d.title)}</h3>
-        <div class="dm-source-origin"><span class="mono">${escapeHtmlV2(d.dataset)}</span></div>
-        <p class="dm-desc">Sources : ${escapeHtmlV2(sourceLabelV2(d))}<br>Nature : ${escapeHtmlV2(origins || "—")}<br>Couverture : ${escapeHtmlV2(coverageV2(d))}</p>
+        <h3 class="dm-title">${escapeHtml(d.title)}</h3>
+        <div class="dm-source-origin"><span class="mono">${escapeHtml(d.dataset)}</span></div>
+        <p class="dm-desc">Sources : ${escapeHtml(sourceLabel(d))}<br>Nature : ${escapeHtml(origins || "—")}<br>Couverture : ${escapeHtml(coverage(d))}</p>
       </div>
       <div class="dm-bottom-meta">
         <span class="mono" style="color:var(--text-primary);font-weight:600;">${(d.row_count || 0).toLocaleString("fr-FR")} lignes</span>
-        <span class="mono" style="color:var(--lux-blue);font-weight:600;">${escapeHtmlV2(lic)}</span>
+        <span class="mono" style="color:var(--lux-blue);font-weight:600;">${escapeHtml(lic)}</span>
       </div>
     </div>`;
   }).join("");
 }
 
 // Filtres du Catalogue
-function setDomainFilterV2(dom, btn) {
-  stateV2.selectedDomain = dom;
+function setDomainFilter(dom, btn) {
+  state.selectedDomain = dom;
   document.querySelectorAll(".filter-btn-pill").forEach(p => p.classList.remove("active"));
   btn.classList.add("active");
-  renderCatalogV2();
+  renderCatalog();
 }
 
-function handleSearchV2(val) {
-  stateV2.searchQuery = val;
-  renderCatalogV2();
+function handleSearch(val) {
+  state.searchQuery = val;
+  renderCatalog();
 }
 
 // Tiroir d'Inspection (Drawer)
-function openDrawerV2(datasetName) {
-  const d = stateV2.datasets.find(item => item.dataset === datasetName);
+function openDrawer(datasetName) {
+  const d = state.datasets.find(item => item.dataset === datasetName);
   if (!d) return;
   const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const first = (d.sources || [])[0] || {};
-  setText("drawerTitleV2", d.title);
-  setText("drawerDomainV2", d.domain);
-  setText("drawerDescV2", (d.sources || []).map(s => s.description).join(" • "));
-  setText("drawerSourceOrgV2", sourceLabelV2(d));
-  const linkEl = document.getElementById("drawerSourceUrlV2");
+  setText("drawerTitle", d.title);
+  setText("drawerDomain", d.domain);
+  setText("drawerDesc", (d.sources || []).map(s => s.description).join(" • "));
+  setText("drawerSourceOrg", sourceLabel(d));
+  const linkEl = document.getElementById("drawerSourceUrl");
   linkEl.href = first.url || "#";
   linkEl.textContent = first.url || "—";
-  setText("drawerCadenceV2", coverageV2(d));
-  setText("drawerSlaV2", freshnessV2(d));
-  setText("drawerLastRefreshV2", d.last_collected_utc || "—");
-  const h = healthOfV2(d);
-  setText("drawerStatusV2", h ? `Statut des sources : ${h[0]}` : "Statut : API de supervision non joignable");
+  setText("drawerCadence", coverage(d));
+  setText("drawerSla", freshness(d));
+  setText("drawerLastRefresh", d.last_collected_utc || "—");
+  const h = healthOf(d);
+  setText("drawerStatus", h ? `Statut des sources : ${h[0]}` : "Statut : API de supervision non joignable");
   const ids = (d.sources || []).map(s => s.source_id);
-  const scores = stateV2.monitoring.sources.filter(s => ids.includes(s.source_id)).map(s => s.trust_score);
-  setText("drawerTrustV2", scores.length ? `${Math.min(...scores).toFixed(1)} (min)` : "–");
-  setText("drawerRowsV2", (d.row_count || 0).toLocaleString("fr-FR"));
-  setText("drawerLicenseV2", [...new Set((d.sources || []).map(s => s.license_spdx))].join(", "));
-  const srcBox = document.getElementById("drawerSourcesV2");
+  const scores = state.monitoring.sources.filter(s => ids.includes(s.source_id)).map(s => s.trust_score);
+  setText("drawerTrust", scores.length ? `${Math.min(...scores).toFixed(1)} (min)` : "–");
+  setText("drawerRows", (d.row_count || 0).toLocaleString("fr-FR"));
+  setText("drawerLicense", [...new Set((d.sources || []).map(s => s.license_spdx))].join(", "));
+  const srcBox = document.getElementById("drawerSources");
   if (srcBox) {
     srcBox.innerHTML = (d.sources || []).map(s => `
       <div style="margin-bottom:0.5rem;">
-        <strong class="mono">${escapeHtmlV2(s.source_id)}</strong> — ${escapeHtmlV2(s.license_spdx)} — ${escapeHtmlV2(s.data_origin)}${s.commercial_use_safe ? "" : " — usage commercial non garanti"}<br>
-        <a href="${escapeHtmlV2(s.url)}" target="_blank" rel="noopener" class="mono" style="word-break:break-all;">${escapeHtmlV2(s.url)}</a><br>
-        <span style="color:var(--text-muted);">Limites : ${escapeHtmlV2(s.known_limitations)}</span>
+        <strong class="mono">${escapeHtml(s.source_id)}</strong> — ${escapeHtml(s.license_spdx)} — ${escapeHtml(s.data_origin)}${s.commercial_use_safe ? "" : " — usage commercial non garanti"}<br>
+        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="mono" style="word-break:break-all;">${escapeHtml(s.url)}</a><br>
+        <span style="color:var(--text-muted);">Limites : ${escapeHtml(s.known_limitations)}</span>
       </div>`).join("");
   }
-  const tbody = document.getElementById("drawerSchemaBodyV2");
+  const tbody = document.getElementById("drawerSchemaBody");
   tbody.innerHTML = (d.columns || []).map(c => `
     <tr>
-      <td class="mono font-heading" style="color:var(--text-primary)">${escapeHtmlV2(c.name)}</td>
-      <td class="mono" style="color:var(--lux-blue)">${escapeHtmlV2(c.type)}</td>
+      <td class="mono font-heading" style="color:var(--text-primary)">${escapeHtml(c.name)}</td>
+      <td class="mono" style="color:var(--lux-blue)">${escapeHtml(c.type)}</td>
       <td>${c.name === d.time_column ? "Colonne temporelle" : ""}</td>
     </tr>`).join("");
-  setText("drawerSqlCodeV2", `SELECT * FROM read_parquet('data/gold/${d.dataset}.parquet') LIMIT 50;`);
-  setText("drawerMcpCodeV2", `call_mcp_tool(server='openlux', tool='query_dataset', arguments={'dataset': '${d.dataset}', 'limit': 20})`);
-  document.getElementById("btnDlParquetV2").href = `/v1/exports/${d.dataset}.parquet`;
-  document.getElementById("btnDlCsvV2").href = `/v1/exports/${d.dataset}.csv`;
-  document.getElementById("drawerBackdropV2").classList.add("open");
-  document.getElementById("drawerPanelV2").classList.add("open");
+  setText("drawerSqlCode", `SELECT * FROM read_parquet('data/gold/${d.dataset}.parquet') LIMIT 50;`);
+  setText("drawerMcpCode", `call_mcp_tool(server='openlux', tool='query_dataset', arguments={'dataset': '${d.dataset}', 'limit': 20})`);
+  document.getElementById("btnDlParquet").href = `/v1/exports/${d.dataset}.parquet`;
+  document.getElementById("btnDlCsv").href = `/v1/exports/${d.dataset}.csv`;
+  document.getElementById("drawerBackdrop").classList.add("open");
+  document.getElementById("drawerPanel").classList.add("open");
 }
 
-function closeDrawerV2() {
-  document.getElementById("drawerBackdropV2")?.classList.remove("open");
-  document.getElementById("drawerPanelV2")?.classList.remove("open");
+function closeDrawer() {
+  document.getElementById("drawerBackdrop")?.classList.remove("open");
+  document.getElementById("drawerPanel")?.classList.remove("open");
 }
 
-function setupDrawerV2() {
-  document.getElementById("drawerBackdropV2")?.addEventListener("click", closeDrawerV2);
-  document.getElementById("drawerCloseBtnV2")?.addEventListener("click", closeDrawerV2);
+function setupDrawer() {
+  document.getElementById("drawerBackdrop")?.addEventListener("click", closeDrawer);
+  document.getElementById("drawerCloseBtn")?.addEventListener("click", closeDrawer);
   window.addEventListener("keydown", e => {
-    if (e.key === "Escape") closeDrawerV2();
+    if (e.key === "Escape") closeDrawer();
   });
 }
 
 // Onglets Code Snippet
-function setupDevSnippetsV2() {
-  const tabs = document.querySelectorAll(".dev-tab-v2");
+function setupDevSnippets() {
+  const tabs = document.querySelectorAll(".dev-tab");
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
       tabs.forEach(t => t.classList.remove("active"));
       tab.classList.add("active");
       const lang = tab.dataset.lang;
-      renderSnippetV2(lang);
+      renderSnippet(lang);
     });
   });
 }
 
-const SNIPPETS_V2 = {
+const SNIPPETS = {
   python: `# Lecture in-memory DuckDB sans lock ni copie
 import duckdb
 
@@ -497,21 +497,21 @@ console.table(data);`,
 }`
 };
 
-function renderSnippetV2(lang) {
-  const pre = document.getElementById("devSnippetCodeV2");
-  if (pre && SNIPPETS_V2[lang]) pre.textContent = SNIPPETS_V2[lang];
+function renderSnippet(lang) {
+  const pre = document.getElementById("devSnippetCode");
+  if (pre && SNIPPETS[lang]) pre.textContent = SNIPPETS[lang];
 }
 
-function copyTextV2(id, label) {
+function copyText(id, label) {
   const el = document.getElementById(id);
   if (!el) return;
   navigator.clipboard.writeText(el.textContent).then(() => {
-    showToastV2(`${label} copié dans le presse-papier !`);
+    showToast(`${label} copié dans le presse-papier !`);
   });
 }
 
-function showToastV2(msg) {
-  const toast = document.getElementById("toastV2");
+function showToast(msg) {
+  const toast = document.getElementById("toast");
   if (!toast) return;
   toast.querySelector(".toast-msg").textContent = msg;
   toast.classList.add("show");

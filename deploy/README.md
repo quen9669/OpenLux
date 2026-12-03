@@ -54,7 +54,7 @@ sudo systemctl status openlux
 sudo systemctl status openlux-scheduler
 ```
 
-L'API est accessible sur `http://VOTRE_IP_VPS:8000/` et le dashboard sur `http://VOTRE_IP_VPS:8000/v2/`.
+L'API est accessible sur `http://VOTRE_IP_VPS:8000/` et le dashboard sur `http://VOTRE_IP_VPS:8000/`.
 
 ---
 

@@ -70,7 +70,7 @@ Retrouvez des guides interactifs prêts à l'emploi dans [`notebooks/`](notebook
 
 ### API REST FastAPI (`openlux serve`)
 - `GET /v1/status` : santé de chaque source, Trust Scores (0-100) et horodatages SLA.
-- `GET /v2/` : site public (catalogue mesuré, supervision) ; `/` y redirige.
+- `GET /` : site public (catalogue mesuré, supervision).
 - `GET /v1/datasets` : Catalogue dynamique des Data Marts Gold (descriptions, licences, schémas).
 - `GET /v1/data/{dataset}` : Requête sécurisée avec paramètres liés `?` (commune, date_from, date_to, lat, lon, radius_km, limit, offset) et enveloppe standard `_meta`.
 - `GET /v1/exports/{dataset}.parquet` : Téléchargement direct du fichier Parquet ZSTD officiel.

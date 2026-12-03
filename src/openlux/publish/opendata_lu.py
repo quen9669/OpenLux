@@ -145,7 +145,7 @@ def generate_dcat_ap_lu(gold_dir: Path = Path("data/gold")) -> dict[str, Any]:
     }
 
 
-def write_site_catalog(gold_dir: Path = Path("data/gold"), site_dir: Path = Path("web_v2")) -> Path:
+def write_site_catalog(gold_dir: Path = Path("data/gold"), site_dir: Path = Path("web")) -> Path:
     """Instantané du catalogue pour le site statique (fonctionne sans API, chiffres réels)."""
     out = site_dir / "data" / "catalog.json"
     out.parent.mkdir(parents=True, exist_ok=True)
