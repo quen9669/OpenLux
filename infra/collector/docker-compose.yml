@@ -53,7 +53,7 @@ services:
     # Accès privé au site : https://openlux.<tailnet>.ts.net -> openlux-collector:8000, sans port publié (R-02).
     # Clé TS_AUTHKEY dans le coffre apps/openlux ; sans elle le service échoue seul, le collecteur n'est pas touché.
     # POURQUOI : la config `serve` est écrite au démarrage pour éviter un fichier monté (Coolify ne monte pas le dépôt).
-    image: tailscale/tailscale:stable   # à épingler par digest au déploiement (R-conteneurs)
+    image: tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4   # épinglé (R-conteneurs) : tag stable au 2026-12-03
     entrypoint: ["sh", "-c", "printf '%s' \"$$SERVE_JSON\" > /tmp/serve.json && exec /usr/local/bin/containerboot"]
     restart: unless-stopped
     environment:
