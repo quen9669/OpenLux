@@ -744,7 +744,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms}%2Cto_timestamp%3C{now_ms+3d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms}%2Cto_timestamp%3C{now_ms+3d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 20
@@ -763,7 +763,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+3d}%2Cto_timestamp%3C{now_ms+7d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+3d}%2Cto_timestamp%3C{now_ms+7d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 20
@@ -782,7 +782,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+7d}%2Cto_timestamp%3C{now_ms+14d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+7d}%2Cto_timestamp%3C{now_ms+14d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 50
@@ -801,7 +801,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+14d}%2Cto_timestamp%3C{now_ms+30d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+14d}%2Cto_timestamp%3C{now_ms+30d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 50
@@ -820,7 +820,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+30d}%2Cto_timestamp%3C{now_ms+60d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+30d}%2Cto_timestamp%3C{now_ms+60d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 50
@@ -839,7 +839,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+60d}%2Cto_timestamp%3C{now_ms+90d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+60d}%2Cto_timestamp%3C{now_ms+90d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 50
@@ -858,7 +858,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+90d}%2Cto_timestamp%3C{now_ms+120d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+90d}%2Cto_timestamp%3C{now_ms+120d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 50
@@ -877,7 +877,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+120d}%2Cto_timestamp%3C{now_ms+180d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+120d}%2Cto_timestamp%3C{now_ms+180d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 50
@@ -896,7 +896,7 @@ data_origin = "community"
 commercial_use_safe = false
 factual_only = true
 [sources.primary]
-url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=55301c0ef2e535ae29e6b6d697f4882d&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+180d}"
+url = "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact?x-algolia-application-id=PY7G9MVXE2&x-algolia-api-key=e8029e6a1598ad5c194cfdb3e51dd6da&query=&hitsPerPage=1000&attributesToRetrieve=objectID,experienceId,from,to,isFree,communes,_geoloc,rawExperience.title,rawExperience.categories,rawExperience.tickets,rawVenues.title,rawExperience.status,rawExperience.formats,rawExperience.audiences&attributesToHighlight=&numericFilters=to_timestamp%3E%3D{now_ms+180d}"
 [sources.quality]
 required_fields = ["event_id", "start_utc", "title"]
 min_rows = 20
