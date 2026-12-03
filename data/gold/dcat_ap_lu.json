@@ -14,7 +14,7 @@
       "title": "Météo horaire (station Findel + 12 cantons)",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_weather_observations.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 6768196,
+      "byteSize": 6771525,
       "license": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -25,7 +25,7 @@
       "title": "Qualité de l'air et pollens (modèle CAMS)",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_air_quality.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 455774,
+      "byteSize": 453566,
       "license": [
         "CC-BY-4.0"
       ]
@@ -65,7 +65,7 @@
       "title": "Événements trafic LU et frontaliers",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_events.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 21252,
+      "byteSize": 21275,
       "license": [
         "CC0-1.0",
         "etalab-2.0",
@@ -77,7 +77,7 @@
       "title": "Chantiers routiers",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_roadworks.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 24848,
+      "byteSize": 24820,
       "license": [
         "CC0-1.0"
       ]
@@ -99,7 +99,7 @@
       "title": "Disponibilités Vel'oh",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_veloh.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 172455,
+      "byteSize": 173598,
       "license": [
         "unspecified"
       ]
@@ -109,7 +109,7 @@
       "title": "Occupation des parkings (Ville)",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_parkings.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 21690,
+      "byteSize": 21773,
       "license": [
         "CC0-1.0"
       ]
@@ -119,7 +119,7 @@
       "title": "Bornes de recharge Chargy",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_chargy_stations.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 82156,
+      "byteSize": 82152,
       "license": [
         "CC0-1.0"
       ]
@@ -250,7 +250,7 @@
       "title": "Trafic mesuré horaire sur autoroutes",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_flow.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 14209,
+      "byteSize": 15511,
       "license": []
     },
     {
@@ -299,7 +299,7 @@
       "title": "Événements unifiés multi-sources",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_events.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 279762,
+      "byteSize": 279798,
       "license": []
     },
     {
@@ -307,7 +307,7 @@
       "title": "Articles de presse sur les grèves",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_strikes_news.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 52978,
+      "byteSize": 52997,
       "license": [
         "unspecified"
       ]
@@ -317,7 +317,7 @@
       "title": "Contexte quotidien par canton",
       "downloadURL": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_luxembourg_daily_context.parquet",
       "mediaType": "application/vnd.apache.parquet",
-      "byteSize": 13067,
+      "byteSize": 13066,
       "license": []
     }
   ]
