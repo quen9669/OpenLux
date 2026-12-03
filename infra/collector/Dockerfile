@@ -11,6 +11,8 @@ RUN uv sync --frozen --no-dev --no-cache
 COPY config config
 COPY dbt_project dbt_project
 COPY data/gold data/gold
+# POURQUOI : site statique servi sur / ; web/data est exclu (.dockerignore), remplacé par le lien vers le volume
+COPY web web
 COPY infra/collector/sync_gold.sh /usr/local/bin/sync_gold.sh
 # POURQUOI : racine en lecture seule, tout ce que le pipeline écrit pointe vers le volume data/.
 # Un volume nommé neuf reprend le contenu et les droits de /app/data (historique Gold du dépôt).
