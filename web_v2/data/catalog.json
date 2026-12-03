@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692200,
+  "row_count": 692202,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
    "to": "2026-12-03 23:00:00"
   },
-  "last_collected_utc": "2026-12-03 03:47:37",
+  "last_collected_utc": "2026-12-03 04:11:24",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -602,13 +602,13 @@
   "dataset": "gold_roadworks",
   "title": "Chantiers routiers",
   "domain": "Mobilité",
-  "row_count": 474,
+  "row_count": 484,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2020-05-28 22:00:00",
    "to": "2027-11-11 14:30:00"
   },
-  "last_collected_utc": "2026-12-02 16:14:11",
+  "last_collected_utc": "2026-12-03 04:15:16",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -812,13 +812,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 32533,
+  "row_count": 32813,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-03 03:39:52"
+   "to": "2026-12-03 04:10:51"
   },
-  "last_collected_utc": "2026-12-03 03:39:53",
+  "last_collected_utc": "2026-12-03 04:11:27",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -917,13 +917,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 6960,
+  "row_count": 7018,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-03 03:39:00"
+   "to": "2026-12-03 04:10:00"
   },
-  "last_collected_utc": "2026-12-03 03:39:53",
+  "last_collected_utc": "2026-12-03 04:11:28",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1021,13 +1021,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 124712,
+  "row_count": 125760,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-03 03:39:53"
+   "to": "2026-12-03 04:15:15"
   },
-  "last_collected_utc": "2026-12-03 03:39:53",
+  "last_collected_utc": "2026-12-03 04:15:15",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1105,13 +1105,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 624,
+  "row_count": 626,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-03 03:39:48"
+   "to": "2026-12-03 04:11:12"
   },
-  "last_collected_utc": "2026-12-03 03:39:53",
+  "last_collected_utc": "2026-12-03 04:11:28",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1494,13 +1494,13 @@
   "dataset": "gold_electricity_spot",
   "title": "Prix spot électricité DE-LU",
   "domain": "Économie",
-  "row_count": 102460,
+  "row_count": 102556,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2018-09-30 22:00:00",
-   "to": "2026-12-02 22:45:00"
+   "to": "2026-12-03 22:45:00"
   },
-  "last_collected_utc": "2026-12-02 21:43:07",
+  "last_collected_utc": "2026-12-03 04:15:17",
   "standards": [],
   "columns": [
    {
@@ -2156,13 +2156,13 @@
   "dataset": "gold_traffic_flow",
   "title": "Trafic mesuré horaire sur autoroutes",
   "domain": "Mobilité",
-  "row_count": 1729,
+  "row_count": 1976,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-03 03:43:37"
+   "to": "2026-12-03 04:15:39"
   },
-  "last_collected_utc": "2026-12-03 03:43:37",
+  "last_collected_utc": "2026-12-03 04:15:39",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -2498,7 +2498,7 @@
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-02 16:14:14",
+  "last_collected_utc": "2026-12-03 04:15:31",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2705,7 +2705,7 @@
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-02 16:14:14",
+  "last_collected_utc": "2026-12-03 04:15:31",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2825,13 +2825,13 @@
   "dataset": "gold_strikes_news",
   "title": "Articles de presse sur les grèves",
   "domain": "Actualité",
-  "row_count": 140,
+  "row_count": 142,
   "time_column": "published_at_utc",
   "coverage": {
    "from": "2012-10-02 07:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-12-03 02:53:18",
+  "last_collected_utc": "2026-12-03 03:54:59",
   "standards": [
    "RSS 2.0"
   ],
