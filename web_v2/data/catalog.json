@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692240,
+  "row_count": 692242,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
    "to": "2026-12-03 23:00:00"
   },
-  "last_collected_utc": "2026-12-03 11:39:54",
+  "last_collected_utc": "2026-12-03 12:12:53",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -144,7 +144,7 @@
    "from": "2026-08-25 00:00:00",
    "to": "2026-12-03 23:00:00"
   },
-  "last_collected_utc": "2026-12-03 01:42:51",
+  "last_collected_utc": "2026-12-03 12:12:54",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -239,13 +239,13 @@
   "dataset": "gold_water_levels",
   "title": "Niveaux d'eau des rivières (15 min)",
   "domain": "Environnement",
-  "row_count": 59283,
+  "row_count": 59458,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-18 17:45:00",
-   "to": "2026-12-03 11:00:00"
+   "to": "2026-12-03 12:00:00"
   },
-  "last_collected_utc": "2026-12-03 11:08:50",
+  "last_collected_utc": "2026-12-03 12:12:58",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -456,13 +456,13 @@
   "dataset": "gold_traffic_events",
   "title": "Événements trafic LU et frontaliers",
   "domain": "Mobilité",
-  "row_count": 375,
+  "row_count": 376,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
    "to": "2026-12-07 06:00:00"
   },
-  "last_collected_utc": "2026-12-03 11:39:55",
+  "last_collected_utc": "2026-12-03 12:13:03",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -812,13 +812,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 36593,
+  "row_count": 36873,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-03 11:39:52"
+   "to": "2026-12-03 12:12:50"
   },
-  "last_collected_utc": "2026-12-03 11:39:58",
+  "last_collected_utc": "2026-12-03 12:13:07",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -917,13 +917,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 7801,
+  "row_count": 7859,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-03 11:38:00"
+   "to": "2026-12-03 12:11:00"
   },
-  "last_collected_utc": "2026-12-03 11:39:59",
+  "last_collected_utc": "2026-12-03 12:13:07",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1021,13 +1021,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 139908,
+  "row_count": 140956,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-03 11:39:59"
+   "to": "2026-12-03 12:13:07"
   },
-  "last_collected_utc": "2026-12-03 11:39:59",
+  "last_collected_utc": "2026-12-03 12:13:07",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1105,13 +1105,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 716,
+  "row_count": 721,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-03 11:39:50"
+   "to": "2026-12-03 12:12:59"
   },
-  "last_collected_utc": "2026-12-03 11:39:59",
+  "last_collected_utc": "2026-12-03 12:13:09",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2156,13 +2156,13 @@
   "dataset": "gold_traffic_flow",
   "title": "Trafic mesuré horaire sur autoroutes",
   "domain": "Mobilité",
-  "row_count": 3705,
+  "row_count": 3952,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-03 11:40:10"
+   "to": "2026-12-03 12:13:14"
   },
-  "last_collected_utc": "2026-12-03 11:40:10",
+  "last_collected_utc": "2026-12-03 12:13:14",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -2831,7 +2831,7 @@
    "from": "2012-10-02 07:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-12-03 11:08:55",
+  "last_collected_utc": "2026-12-03 12:13:09",
   "standards": [
    "RSS 2.0"
   ],
