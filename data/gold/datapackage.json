@@ -14,8 +14,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 692284,
-      "sha256": "51d96a4863ef912eddf6cb1acb1af21b9274631bfe56b16c727340caa95fe22d",
+      "row_count": 692531,
+      "sha256": "c3cede1986d189be5b6f181dca9a59152a68265ed786d7588d9f6be4d04a8720",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -30,7 +30,27 @@
           "path": "https://metapi.ana.lu/api/v1/hvd/observations"
         },
         {
-          "title": "meteo_openmeteo_archive_2020_2025",
+          "title": "meteo_openmeteo_archive_2020",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2021",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2022",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2023",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2024",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2025",
           "path": "https://archive-api.open-meteo.com/v1/archive"
         },
         {
@@ -130,14 +150,42 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 290880,
-      "sha256": "79835d22f236328d19e3248d9ef12a9aa337ee293b4a4cfd4dcd1984b2968e31",
+      "row_count": 3787200,
+      "sha256": "61959bbd99b65aaff983932b7c514a7ab1e0c21f5698928118856af5398fdd80",
       "licenses": [
         "CC-BY-4.0"
       ],
       "sources": [
         {
           "title": "air_quality_openmeteo",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2020",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2021",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2022",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2023",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2024",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2025",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_recent",
           "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
         },
         {
@@ -422,8 +470,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 397,
-      "sha256": "858b46d9c338450f1933773a617e816e093a9789c5b32225e66f832553d30be9",
+      "row_count": 399,
+      "sha256": "b1700a58345b31334ce549e11c6623134b8b2dbd2f569a84ae43aef4f18baff1",
       "licenses": [
         "CC0-1.0",
         "etalab-2.0",
@@ -540,7 +588,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 491,
-      "sha256": "c06221ddd391539401003393af318d742f2ac02ef2f0b54cd071935500786ef0",
+      "sha256": "8ccf1923d0e57ee4643502d981a6a01d43278535bc9e120acc79770123a234ee",
       "licenses": [
         "CC0-1.0"
       ],
@@ -715,8 +763,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 40793,
-      "sha256": "e63195268445b086eca031a8542b9d81bfb0b622f021e21e4ae1daed7d11b91d",
+      "row_count": 41572,
+      "sha256": "dec01a519c4c3295277c68cd58b872ea87773b81c63c479be65068414cdecde5",
       "licenses": [
         "unspecified"
       ],
@@ -814,8 +862,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 8671,
-      "sha256": "31ebf19bfa2e04a106435c010175a2cf36c265c2263f9dd4e1e0ee7df3a392fd",
+      "row_count": 8845,
+      "sha256": "eafc6e514a09632830a37dd6fdf09e47183d691fcc040c59dbd96eb0812ef392",
       "licenses": [
         "CC0-1.0"
       ],
@@ -913,8 +961,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 155609,
-      "sha256": "427a4acc85aa15651175399e0bba956cbaf741f0e54b1c3095892b3ddab9d32e",
+      "row_count": 158747,
+      "sha256": "fd988345eb29cd6a892f682a98c223f8276bd70bfb8ad28f213b14eeaf982d0e",
       "licenses": [
         "CC0-1.0"
       ],
@@ -992,8 +1040,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 818,
-      "sha256": "ed925c9d72944e020a620b8e3033519e245fc9c59e9956c38bd6cd2a3375eb52",
+      "row_count": 823,
+      "sha256": "b09c3620e3977e4f196b26cbf9fdcab7dae64bf0a99bcbea6851a052419da487",
       "licenses": [
         "unspecified"
       ],
@@ -1853,8 +1901,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 5923,
-      "sha256": "db74fe125a0f269243e88d58eda48f43880e6af2e0799801fa422cf11385be9a",
+      "row_count": 6169,
+      "sha256": "f144999d4c5d7d8bb32f219d229902534eb83d4d8f2af4c83ddf4ca0b2079625",
       "licenses": [],
       "sources": [],
       "schema": {
@@ -2151,8 +2199,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 4288,
-      "sha256": "766da24696b4f36b5454dddc7ca7f0e1167b0100d27fc526d7ac82cafd045ce3",
+      "row_count": 4374,
+      "sha256": "679044d93e1bffc53c75ecdcaebc9e2ddeb56668a5b6db66459ee6dc528b146d",
       "licenses": [
         "unspecified"
       ],
@@ -2298,8 +2346,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 3335,
-      "sha256": "714010b3a65d03c60295fe3a68531055844c52d3ffd97429a9a211f46e00bde7",
+      "row_count": 3389,
+      "sha256": "6a5218fe729eb1c5935156f9cf19735d0837e91f364e77162e31bc84b57ba7fa",
       "licenses": [],
       "sources": [],
       "schema": {
@@ -2478,7 +2526,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1020,
-      "sha256": "47ddb4a09c8244e7663cc542f80d3c2158a58f75aeb55f51a81b15b18f344560",
+      "sha256": "c6bc8cdc6e6e0f656e81f0ac3bdfae1a0e3b9e95f8a661fa16e553f9540924e2",
       "licenses": [],
       "sources": [],
       "schema": {

@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692284,
+  "row_count": 692531,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
    "to": "2026-12-03 23:00:00"
   },
-  "last_collected_utc": "2026-12-03 20:22:03",
+  "last_collected_utc": "2026-12-03 21:02:57",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -115,13 +115,58 @@
     "known_limitations": "Une seule station (Findel) ; instantané sans archive : l'historique est construit par accumulation."
    },
    {
-    "source_id": "meteo_openmeteo_archive_2020_2025",
-    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2020-2025",
+    "source_id": "meteo_openmeteo_archive_2020",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2020",
     "url": "https://archive-api.open-meteo.com/v1/archive",
     "license_spdx": "CC-BY-4.0",
     "data_origin": "model",
     "commercial_use_safe": true,
-    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold."
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2021",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2021",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2022",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2022",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2023",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2023",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2024",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2024",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2025",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2025",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
    },
    {
     "source_id": "meteo_openmeteo_archive_recent",
@@ -138,13 +183,13 @@
   "dataset": "gold_air_quality",
   "title": "Qualité de l'air et pollens (modèle CAMS)",
   "domain": "Environnement",
-  "row_count": 290880,
+  "row_count": 3787200,
   "time_column": "observed_at_utc",
   "coverage": {
-   "from": "2026-08-25 00:00:00",
+   "from": "2020-01-01 00:00:00",
    "to": "2026-12-03 23:00:00"
   },
-  "last_collected_utc": "2026-12-03 12:12:54",
+  "last_collected_utc": "2026-12-03 20:55:13",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -223,6 +268,69 @@
     "data_origin": "model",
     "commercial_use_safe": true,
     "known_limitations": "Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2020",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2021",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2021",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2022",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2022",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2023",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2023",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2024",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2024",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2025",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2025",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_recent",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, depuis 2026",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; historique depuis 2020 seulement pour limiter le poids du Gold."
    },
    {
     "source_id": "pollen_openmeteo",
@@ -456,13 +564,13 @@
   "dataset": "gold_traffic_events",
   "title": "Événements trafic LU et frontaliers",
   "domain": "Mobilité",
-  "row_count": 397,
+  "row_count": 399,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
    "to": "2026-12-07 06:00:00"
   },
-  "last_collected_utc": "2026-12-03 20:10:21",
+  "last_collected_utc": "2026-12-03 21:09:51",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -812,13 +920,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 40793,
+  "row_count": 41572,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-03 20:09:50"
+   "to": "2026-12-03 21:09:51"
   },
-  "last_collected_utc": "2026-12-03 20:10:24",
+  "last_collected_utc": "2026-12-03 21:09:54",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -917,13 +1025,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 8671,
+  "row_count": 8845,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-03 20:09:00"
+   "to": "2026-12-03 21:09:00"
   },
-  "last_collected_utc": "2026-12-03 20:10:27",
+  "last_collected_utc": "2026-12-03 21:09:54",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1021,13 +1129,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 155609,
+  "row_count": 158747,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-03 20:10:27"
+   "to": "2026-12-03 21:09:54"
   },
-  "last_collected_utc": "2026-12-03 20:10:27",
+  "last_collected_utc": "2026-12-03 21:09:54",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1105,13 +1213,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 818,
+  "row_count": 823,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-03 20:18:00"
+   "to": "2026-12-03 20:50:33"
   },
-  "last_collected_utc": "2026-12-03 20:18:11",
+  "last_collected_utc": "2026-12-03 20:50:47",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2156,13 +2264,13 @@
   "dataset": "gold_traffic_flow",
   "title": "Trafic mesuré horaire sur autoroutes",
   "domain": "Mobilité",
-  "row_count": 5923,
+  "row_count": 6169,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-03 20:14:12"
+   "to": "2026-12-03 21:14:53"
   },
-  "last_collected_utc": "2026-12-03 20:14:12",
+  "last_collected_utc": "2026-12-03 21:14:53",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -2492,13 +2600,13 @@
   "dataset": "gold_culture_events",
   "title": "Agenda culturel",
   "domain": "Culture",
-  "row_count": 4288,
+  "row_count": 4374,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-03 16:19:59",
+  "last_collected_utc": "2026-12-03 20:50:51",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2699,13 +2807,13 @@
   "dataset": "gold_events",
   "title": "Événements unifiés multi-sources",
   "domain": "Culture",
-  "row_count": 3335,
+  "row_count": 3389,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-03 16:19:59",
+  "last_collected_utc": "2026-12-03 20:50:51",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
