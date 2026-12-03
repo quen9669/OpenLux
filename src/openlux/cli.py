@@ -57,12 +57,17 @@ def _connect_db(path: str = "data/openlux.duckdb", read_only: bool = False):
     return duckdb.connect(path, read_only=read_only)
 
 
-def _is_due(source: SourceConfig, last_iso: str | None) -> bool:
+def _is_due(source: SourceConfig, last_iso: str | None, status: str | None = None) -> bool:
     if not last_iso:
         return True
+    # POURQUOI : un échec (ex. 429 Open-Meteo) ne doit pas attendre toute la cadence (365 j pour un
+    # backfill) : nouvel essai au bout de 60 min au plus
+    cadence = (
+        min(float(source.cadence_minutes), 60.0) if status == "ERROR" else source.cadence_minutes
+    )
     with contextlib.suppress(Exception):
         age = (datetime.now(UTC) - datetime.fromisoformat(last_iso)).total_seconds() / 60.0
-        return age >= float(source.cadence_minutes)
+        return age >= float(cadence)
     return True
 
 
@@ -102,7 +107,9 @@ def run_pipeline(sources_filter: list[str] | None = None, due_only: bool = False
         s: c
         for s, c in sources.items()
         if (sources_filter is None or s in sources_filter)
-        and (not due_only or _is_due(c, health.get(s, {}).get("last_checked_utc")))
+        and (
+            not due_only or _is_due(c, *map(health.get(s, {}).get, ("last_checked_utc", "status")))
+        )
     }
     # POURQUOI : la note de validité vient des tests dbt -> collecter, lancer dbt, puis noter
     results = {sid: _collect(sid, src, health.get(sid, {})) for sid, src in selected.items()}
