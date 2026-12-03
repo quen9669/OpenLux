@@ -7,6 +7,7 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Changed
+- Sidecar Tailscale dans `infra/collector/docker-compose.yml` : site joignable en privé sur `https://openlux.<tailnet>.ts.net`.
 - Le site (anciennement V2) devient l'unique site : dossier `web/`, servi sur `/`, sans mention de version. Le préfixe `/v1` reste celui de l'API.
 
 ### Added
