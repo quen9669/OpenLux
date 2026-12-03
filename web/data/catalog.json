@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692532,
+  "row_count": 692534,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
    "to": "2026-12-03 23:00:00"
   },
-  "last_collected_utc": "2026-12-03 21:25:44",
+  "last_collected_utc": "2026-12-03 21:50:51",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -920,13 +920,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 41712,
+  "row_count": 41852,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-03 21:24:52"
+   "to": "2026-12-03 21:40:50"
   },
-  "last_collected_utc": "2026-12-03 21:25:51",
+  "last_collected_utc": "2026-12-03 21:41:33",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1025,13 +1025,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 8874,
+  "row_count": 8903,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-03 21:24:00"
+   "to": "2026-12-03 21:40:00"
   },
-  "last_collected_utc": "2026-12-03 21:25:51",
+  "last_collected_utc": "2026-12-03 21:41:33",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1129,13 +1129,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 159270,
+  "row_count": 159793,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-03 21:25:52"
+   "to": "2026-12-03 21:41:34"
   },
-  "last_collected_utc": "2026-12-03 21:25:52",
+  "last_collected_utc": "2026-12-03 21:41:34",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2268,9 +2268,9 @@
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-03 21:30:46"
+   "to": "2026-12-03 21:45:58"
   },
-  "last_collected_utc": "2026-12-03 21:30:46",
+  "last_collected_utc": "2026-12-03 21:45:58",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
