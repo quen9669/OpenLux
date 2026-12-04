@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692567,
+  "row_count": 692582,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 00:06:00"
+   "to": "2026-12-04 00:41:00"
   },
-  "last_collected_utc": "2026-12-04 00:06:18",
+  "last_collected_utc": "2026-12-04 00:41:59",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -183,13 +183,13 @@
   "dataset": "gold_air_quality",
   "title": "Qualité de l'air et pollens (modèle CAMS)",
   "domain": "Environnement",
-  "row_count": 3787200,
+  "row_count": 3787260,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-03 23:00:00"
+   "to": "2026-12-04 00:00:00"
   },
-  "last_collected_utc": "2026-12-03 20:55:13",
+  "last_collected_utc": "2026-12-04 00:30:14",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -260,6 +260,15 @@
    }
   ],
   "sources": [
+   {
+    "source_id": "air_quality_openmeteo",
+    "description": "Qualité de l'air horaire modélisée (CAMS) sur les 12 chefs-lieux de canton",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025."
+   },
    {
     "source_id": "air_quality_openmeteo_2020",
     "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020",
@@ -555,13 +564,13 @@
   "dataset": "gold_traffic_events",
   "title": "Événements trafic LU et frontaliers",
   "domain": "Mobilité",
-  "row_count": 400,
+  "row_count": 405,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
    "to": "2026-12-07 06:00:00"
   },
-  "last_collected_utc": "2026-12-03 21:59:06",
+  "last_collected_utc": "2026-12-04 00:30:17",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -911,13 +920,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 42972,
+  "row_count": 43252,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-03 23:56:50"
+   "to": "2026-12-04 00:29:52"
   },
-  "last_collected_utc": "2026-12-03 23:57:50",
+  "last_collected_utc": "2026-12-04 00:30:22",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1016,13 +1025,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 9135,
+  "row_count": 9193,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-03 23:57:00"
+   "to": "2026-12-04 00:29:00"
   },
-  "last_collected_utc": "2026-12-03 23:57:50",
+  "last_collected_utc": "2026-12-04 00:30:22",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1120,13 +1129,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 163977,
+  "row_count": 165023,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-03 23:57:50"
+   "to": "2026-12-04 00:30:23"
   },
-  "last_collected_utc": "2026-12-03 23:57:50",
+  "last_collected_utc": "2026-12-04 00:30:23",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1204,13 +1213,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 847,
+  "row_count": 848,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-03 23:37:31"
+   "to": "2026-12-04 00:41:49"
   },
-  "last_collected_utc": "2026-12-03 23:37:33",
+  "last_collected_utc": "2026-12-04 00:42:00",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2259,9 +2268,9 @@
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-04 00:06:20"
+   "to": "2026-12-04 00:38:16"
   },
-  "last_collected_utc": "2026-12-04 00:06:20",
+  "last_collected_utc": "2026-12-04 00:38:16",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -2930,7 +2939,7 @@
    "from": "2012-10-02 07:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-12-03 23:28:54",
+  "last_collected_utc": "2026-12-04 00:30:23",
   "standards": [
    "RSS 2.0"
   ],
@@ -2984,11 +2993,11 @@
   "dataset": "gold_luxembourg_daily_context",
   "title": "Contexte quotidien par canton",
   "domain": "Synthèse",
-  "row_count": 1020,
+  "row_count": 1032,
   "time_column": "context_date",
   "coverage": {
    "from": "2026-09-10",
-   "to": "2026-12-03"
+   "to": "2026-12-04"
   },
   "last_collected_utc": null,
   "standards": [],
