@@ -5,6 +5,23 @@
    Style : Épuré, statutaire, souverain, digne des ministères et institutions.
    ============================================================================= */
 
+/* POURQUOI : polices auto-hébergées (OFL-1.1, voir fonts/LICENSE.md) : aucune IP visiteur
+   transmise à Google (RGPD) et site utilisable hors ligne. Fichiers variables, sous-ensemble latin. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/inter-latin-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+}
+
 :root {
   /* Luxembourg National Colors */
   --lux-red: #ea141d;
@@ -1134,4 +1151,38 @@ body {
   .hero-title { font-size: 2.1rem; }
   .datamarts-grid { grid-template-columns: 1fr; }
   .drawer-panel { max-width: 100%; }
+}
+
+/* ================= ACCESSIBILITÉ (WCAG 2.1 AA) ================= */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 1000;
+  padding: 0.6rem 1rem;
+  background: var(--lux-blue);
+  color: #fff;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lux-blue);
+  outline-offset: 2px;
+}
+
+main:focus,
+.view-panel:focus,
+.drawer-panel:focus {
+  outline: none;
+}
+
+a.datamart-card {
+  color: inherit;
+  text-decoration: none;
 }

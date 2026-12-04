@@ -70,3 +70,16 @@ def test_cli_publish_options() -> None:
     p = _build_parser()
     assert p.parse_args(["publish"]).dry_run is True
     assert p.parse_args(["publish", "--live"]).dry_run is False
+
+
+def test_derived_table_inherits_parent_sources(tmp_path: Path) -> None:
+    gold = _gold(tmp_path)
+    with duckdb.connect() as con:
+        for t, sid in (("gold_culture_events", "events_rockhal"), ("gold_events", None)):
+            col = f"'{sid}' AS source_id, " if sid else ""
+            con.execute(
+                f"COPY (SELECT {col}'x' AS event_key, TIMESTAMP '2026-12-01' AS start_utc) "
+                f"TO '{(gold / f'{t}.parquet').as_posix()}' (FORMAT PARQUET)"
+            )
+    events = next(d for d in build_catalog(gold) if d["dataset"] == "gold_events")
+    assert [s["source_id"] for s in events["sources"]] == ["events_rockhal"]

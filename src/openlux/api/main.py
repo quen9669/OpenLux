@@ -22,6 +22,7 @@ from fastapi.responses import (
 )
 from starlette.staticfiles import StaticFiles
 
+from openlux.api.web import API_INFO, discovery, install_http_policies
 from openlux.config import load_sources_config
 from openlux.core.gold import get_gold_table_path
 from openlux.core.gold_query import (
@@ -81,7 +82,8 @@ async def lifespan(_app: FastAPI):
         task.cancel()
 
 
-app = FastAPI(title="OpenLux Hub API", version="0.1.0", docs_url="/docs", lifespan=lifespan)
+app = FastAPI(**API_INFO, docs_url="/docs", lifespan=lifespan)
+install_http_policies(app)
 
 
 def _get_path_or_404(dataset: str) -> Path:
@@ -158,13 +160,13 @@ def get_data(
     }
 
 
-@app.get("/v1/exports/{dataset}.parquet")
+@app.api_route("/v1/exports/{dataset}.parquet", methods=["GET", "HEAD"])
 def export_parquet(dataset: str) -> FileResponse:
     p = _get_path_or_404(dataset)
     return FileResponse(p, media_type="application/vnd.apache.parquet", filename=p.name)
 
 
-@app.get("/v1/exports/{dataset}.csv")
+@app.api_route("/v1/exports/{dataset}.csv", methods=["GET", "HEAD"])
 def export_csv(dataset: str) -> StreamingResponse:
     p = _get_path_or_404(dataset)
     return StreamingResponse(
@@ -174,7 +176,7 @@ def export_csv(dataset: str) -> StreamingResponse:
     )
 
 
-@app.get("/v1/exports/{dataset}.geojson")
+@app.api_route("/v1/exports/{dataset}.geojson", methods=["GET", "HEAD"])
 def export_geojson(dataset: str) -> StreamingResponse:
     p = _get_path_or_404(dataset)
     return StreamingResponse(
@@ -183,6 +185,8 @@ def export_geojson(dataset: str) -> StreamingResponse:
         headers={"Content-Disposition": f'attachment; filename="{p.stem}.geojson"'},
     )
 
+
+app.include_router(discovery)
 
 # POURQUOI : monté en dernier, il ne masque ainsi aucune route /v1, /health ni /metrics
 _WEB = Path("web").resolve()  # chemin figé à l'import : indépendant du cwd ensuite
