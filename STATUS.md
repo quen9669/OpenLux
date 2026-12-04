@@ -4,7 +4,7 @@
 
 | Domaine | Source ID | État | Trust Score | Source Active | Lignes | Dernier contrôle (UTC) | Dernière mutation (UTC) | Licence |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- | :--- |
-| *weather* | `meteo_findel_meteolux` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-04T09:37:21.933001+00:00 | 2026-12-04T09:37:21.933001+00:00 | `CC0-1.0` |
+| *weather* | `meteo_findel_meteolux` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-04T09:49:42.826036+00:00 | 2026-12-04T09:49:42.826036+00:00 | `CC0-1.0` |
 | *weather* | `meteo_cantons_openmeteo` | 🟢 `GOOD` | 100.0 | primary | 2304 | 2026-12-04T09:42:52.209542+00:00 | 2026-12-04T09:42:52.209542+00:00 | `CC-BY-4.0` |
 | *air_quality* | `air_quality_openmeteo` | 🟢 `GOOD` | 100.0 | primary | 11520 | 2026-12-04T09:42:52.951165+00:00 | 2026-12-04T00:30:14.054141+00:00 | `CC-BY-4.0` |
 | *air_quality* | `pollen_openmeteo` | 🟢 `GOOD` | 100.0 | primary | 11520 | 2026-12-04T08:01:52.484088+00:00 | 2026-12-04T01:59:46.771881+00:00 | `CC-BY-4.0` |
@@ -12,7 +12,7 @@
 | *bathing_water* | `bathing_status_age` | 🟢 `GOOD` | 100.0 | primary | 15 | 2026-12-04T04:18:51.643183+00:00 | 2026-11-30T16:00:15.484516+00:00 | `CC0-1.0` |
 | *bathing_water* | `bathing_quality_age` | 🟢 `GOOD` | 100.0 | primary | 15 | 2026-12-03T16:03:52.674497+00:00 | 2026-11-30T16:00:15.631785+00:00 | `CC0-1.0` |
 | *traffic* | `traffic_cita_datex2` | 🟢 `GOOD` | 100.0 | primary | 34 | 2026-12-04T09:42:56.206533+00:00 | 2026-12-04T09:42:56.206533+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_vdl_info` | 🟢 `GOOD` | 100.0 | primary | 41 | 2026-12-04T08:47:23.931911+00:00 | 2026-12-04T00:30:17.906282+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_vdl_info` | 🟢 `GOOD` | 100.0 | primary | 41 | 2026-12-04T09:49:43.123298+00:00 | 2026-12-04T00:30:17.906282+00:00 | `CC0-1.0` |
 | *traffic* | `traffic_fr_dir_est` | 🟢 `GOOD` | 100.0 | primary | 9 | 2026-12-04T09:32:05.416883+00:00 | 2026-12-04T09:32:05.416883+00:00 | `etalab-2.0` |
 | *traffic* | `traffic_de_a1` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-04T09:42:56.381282+00:00 | 2026-12-04T09:07:57.330587+00:00 | `unspecified` |
 | *traffic* | `traffic_de_a8` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-04T09:42:56.516150+00:00 | 2026-12-03T21:25:50.627288+00:00 | `unspecified` |
@@ -57,7 +57,7 @@
 | *culture* | `events_vdl_agenda` | 🟢 `GOOD` | 100.0 | primary | 30 | 2026-12-04T04:36:37.504688+00:00 | 2026-12-04T04:36:37.504688+00:00 | `unspecified` |
 | *culture* | `events_rockhal` | 🟢 `GOOD` | 100.0 | primary | 88 | 2026-12-04T04:18:52.005715+00:00 | 2026-12-04T04:18:52.005715+00:00 | `unspecified` |
 | *culture* | `events_opderschmelz` | 🟢 `GOOD` | 100.0 | primary | 27 | 2026-12-04T04:23:15.696450+00:00 | 2026-12-03T16:19:59.781311+00:00 | `unspecified` |
-| *strikes* | `strikes_news` | 🟢 `GOOD` | 100.0 | primary | 46 | 2026-12-04T08:47:26.330874+00:00 | 2026-12-04T07:45:52.536574+00:00 | `unspecified` |
+| *strikes* | `strikes_news` | 🟢 `GOOD` | 100.0 | primary | 80 | 2026-12-04T09:49:43.494022+00:00 | 2026-12-04T09:49:43.494022+00:00 | `unspecified` |
 | *statistics* | `statec_b1100` | 🟢 `GOOD` | 100.0 | primary | 440 | 2026-12-02T21:42:34.150825+00:00 | 2026-12-02T21:42:34.150825+00:00 | `CC-BY-4.0` |
 | *statistics* | `statec_b1115` | 🟢 `GOOD` | 100.0 | primary | 176 | 2026-12-02T21:42:34.819337+00:00 | 2026-12-02T21:42:34.819337+00:00 | `CC-BY-4.0` |
 | *statistics* | `statec_b2112` | 🟢 `GOOD` | 100.0 | primary | 314 | 2026-12-02T21:42:35.472826+00:00 | 2026-12-02T21:42:35.472826+00:00 | `CC-BY-4.0` |

@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692732,
+  "row_count": 692733,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 09:37:00"
+   "to": "2026-12-04 09:49:00"
   },
-  "last_collected_utc": "2026-12-04 09:42:52",
+  "last_collected_utc": "2026-12-04 09:49:42",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2265,10 +2265,10 @@
   "title": "Trafic mesuré horaire sur autoroutes",
   "domain": "Mobilité",
   "row_count": 9123,
-  "time_column": "collected_at_utc",
+  "time_column": "hour_utc",
   "coverage": {
-   "from": "2026-12-02 21:59:10",
-   "to": "2026-12-04 09:43:02"
+   "from": "2026-12-02 21:00:00",
+   "to": "2026-12-04 09:00:00"
   },
   "last_collected_utc": "2026-12-04 09:43:02",
   "standards": [
@@ -2319,9 +2319,89 @@
    {
     "name": "collected_at_utc",
     "type": "TIMESTAMP"
+   },
+   {
+    "name": "source_id",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "commune_lau",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "commune_name",
+    "type": "VARCHAR"
+   },
+   {
+    "name": "canton",
+    "type": "VARCHAR"
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "source_id": "traffic_flow_cita_a1",
+    "description": "Trafic mesuré (vitesse, débit, occupation) sur A1 (Cita, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/trafficstatus_a1",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+   },
+   {
+    "source_id": "traffic_flow_cita_a13",
+    "description": "Trafic mesuré (vitesse, débit, occupation) sur A13 (Cita, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/trafficstatus_a13",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+   },
+   {
+    "source_id": "traffic_flow_cita_a3",
+    "description": "Trafic mesuré (vitesse, débit, occupation) sur A3 (Cita, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/trafficstatus_a3",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+   },
+   {
+    "source_id": "traffic_flow_cita_a4",
+    "description": "Trafic mesuré (vitesse, débit, occupation) sur A4 (Cita, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/trafficstatus_a4",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+   },
+   {
+    "source_id": "traffic_flow_cita_a6",
+    "description": "Trafic mesuré (vitesse, débit, occupation) sur A6 (Cita, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/trafficstatus_a6",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+   },
+   {
+    "source_id": "traffic_flow_cita_a7",
+    "description": "Trafic mesuré (vitesse, débit, occupation) sur A7 (Cita, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/trafficstatus_a7",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+   },
+   {
+    "source_id": "traffic_flow_cita_b40",
+    "description": "Trafic mesuré (vitesse, débit, occupation) sur B40 (Cita, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/trafficstatus_b40",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold."
+   }
+  ]
  },
  {
   "dataset": "gold_udata_inventory",
@@ -2927,7 +3007,116 @@
     "type": "VARCHAR"
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "source_id": "culture_echo_lu",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 0 à 3 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w2",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 3 à 7 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w3",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 7 à 14 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w4",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 14 à 30 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w5",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 30 à 60 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w6",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 60 à 90 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w7",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 90 à 120 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w8",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans 120 à 180 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "culture_echo_lu_w9",
+    "description": "Agenda culturel national echo.lu (événements se terminant dans plus de 180 jours)",
+    "url": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": false,
+    "known_limitations": "Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé."
+   },
+   {
+    "source_id": "events_opderschmelz",
+    "description": "Programme du centre culturel régional Opderschmelz (Dudelange)",
+    "url": "https://opderschmelz.lu/agenda.html",
+    "license_spdx": "unspecified",
+    "data_origin": "official",
+    "commercial_use_safe": false,
+    "known_limitations": "Page agenda HTML (pas de flux structuré) ; heure absente pour les festivals sur plusieurs jours."
+   },
+   {
+    "source_id": "events_rockhal",
+    "description": "Concerts à venir à la Rockhal (Esch-Belval)",
+    "url": "https://rockhal.lu/wp-json/rockhal/shows",
+    "license_spdx": "unspecified",
+    "data_origin": "official",
+    "commercial_use_safe": false,
+    "known_limitations": "API WordPress non documentée."
+   },
+   {
+    "source_id": "events_vdl_agenda",
+    "description": "Agenda des événements de la Ville de Luxembourg (RSS)",
+    "url": "https://www.vdl.lu/fr/agenda/rss.xml",
+    "license_spdx": "unspecified",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Pas de lieu structuré ; pubDate utilisée comme date de l'événement."
+   }
+  ]
  },
  {
   "dataset": "gold_strikes_news",
@@ -2939,7 +3128,7 @@
    "from": "2012-10-02 07:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-12-04 07:45:52",
+  "last_collected_utc": "2026-12-04 09:49:43",
   "standards": [
    "RSS 2.0"
   ],
@@ -3059,6 +3248,223 @@
     "type": "TIMESTAMP"
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "source_id": "air_quality_openmeteo",
+    "description": "Qualité de l'air horaire modélisée (CAMS) sur les 12 chefs-lieux de canton",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2020",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2021",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2021",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2022",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2022",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2023",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2023",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2024",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2024",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_2025",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2025",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "air_quality_openmeteo_recent",
+    "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, depuis 2026",
+    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; historique depuis 2020 seulement pour limiter le poids du Gold."
+   },
+   {
+    "source_id": "holidays_lu",
+    "description": "Jours fériés légaux du Luxembourg (fr/de/lb)",
+    "url": "https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Les jours de congé d'usage (non légaux) ne sont pas inclus."
+   },
+   {
+    "source_id": "meteo_cantons_openmeteo",
+    "description": "Météo horaire modélisée sur les 12 chefs-lieux de canton (Open-Meteo)",
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2020",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2020",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2021",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2021",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2022",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2022",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2023",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2023",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2024",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2024",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_2025",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, 2025",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go)."
+   },
+   {
+    "source_id": "meteo_openmeteo_archive_recent",
+    "description": "Backfill météo horaire modélisée ERA5, 12 chefs-lieux, depuis 2026",
+    "url": "https://archive-api.open-meteo.com/v1/archive",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold."
+   },
+   {
+    "source_id": "roadworks_cita_current",
+    "description": "Chantiers en cours sur le réseau routier national (Ponts et Chaussées, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Commentaires bruts du producteur (certains accents perdus à la source)."
+   },
+   {
+    "source_id": "roadworks_cita_planned",
+    "description": "Chantiers planifiés sur le réseau routier national (Ponts et Chaussées, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Dates prévisionnelles susceptibles d'évoluer."
+   },
+   {
+    "source_id": "roadworks_vdl",
+    "description": "Grands chantiers de voirie de la Ville de Luxembourg",
+    "url": "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Territoire de la Ville uniquement ; position = centroïde de l'emprise."
+   },
+   {
+    "source_id": "roadworks_vdl_permits",
+    "description": "Autorisations de petits chantiers sur la voie publique (Ville de Luxembourg)",
+    "url": "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Territoire de la Ville uniquement."
+   },
+   {
+    "source_id": "school_holidays_lu",
+    "description": "Vacances scolaires luxembourgeoises (OpenHolidays)",
+    "url": "https://openholidaysapi.org/SchoolHolidays",
+    "license_spdx": "unspecified",
+    "data_origin": "community",
+    "commercial_use_safe": true,
+    "known_limitations": "Source communautaire alimentée depuis les calendriers officiels."
+   },
+   {
+    "source_id": "traffic_cita_datex2",
+    "description": "Événements de trafic sur le réseau autoroutier luxembourgeois (CITA, DATEX II)",
+    "url": "https://www.cita.lu/info_trafic/datex/situationrecord",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Autoroutes et voies express uniquement."
+   },
+   {
+    "source_id": "traffic_vdl_info",
+    "description": "Informations trafic de la Ville de Luxembourg (chantiers, déviations, manifestations)",
+    "url": "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/0/query",
+    "license_spdx": "CC0-1.0",
+    "data_origin": "official",
+    "commercial_use_safe": true,
+    "known_limitations": "Territoire de la Ville de Luxembourg uniquement."
+   }
+  ]
  }
 ]

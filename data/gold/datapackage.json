@@ -14,8 +14,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 692732,
-      "sha256": "774a6eba9910064a32158badc7c3704c150657c6094dfd6e63cd5c6964740b15",
+      "row_count": 692733,
+      "sha256": "f7962e8c37e819228c6eb2b394e767b304270ce0686b37c97ec312179f6d3983",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -151,7 +151,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3788400,
-      "sha256": "12e44bf5c7b2ea7126e2004cadb29de5d4d2caa7d5faba080ad10c5b5f9ecd2b",
+      "sha256": "2857a31c5479e1d2f2d72411cd43586d8bcfa499718cf6fe0c2a2f30fbac2f1d",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -588,7 +588,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 497,
-      "sha256": "6eb749d6b1ad2f420c98d33865fa7275b8c10f4180336b74f48c3697dc33ee2e",
+      "sha256": "57ffb17795bd2e15aba200e53ece902d859326fffb79a738867c7ac36e2b1a2e",
       "licenses": [
         "CC0-1.0"
       ],
@@ -962,7 +962,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 181236,
-      "sha256": "b5b60a76497cf18bafea32ecb87adf4e73c3ee481c0452aea178acfc68303146",
+      "sha256": "e6c527011d4be5e4b880ad77b3d5c18654087f6c918875bd6d56be84f21364dd",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1902,9 +1902,40 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 9123,
-      "sha256": "9a932290c162d55fcc54f18a1870a99bdd021a8cbd7b6a3599153536bb66b9ed",
-      "licenses": [],
-      "sources": [],
+      "sha256": "9208e0f20aebf926156f65385afaeea3b6ab55a2c6344e302055602a06e176fd",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "title": "traffic_flow_cita_a1",
+          "path": "https://www.cita.lu/info_trafic/datex/trafficstatus_a1"
+        },
+        {
+          "title": "traffic_flow_cita_a13",
+          "path": "https://www.cita.lu/info_trafic/datex/trafficstatus_a13"
+        },
+        {
+          "title": "traffic_flow_cita_a3",
+          "path": "https://www.cita.lu/info_trafic/datex/trafficstatus_a3"
+        },
+        {
+          "title": "traffic_flow_cita_a4",
+          "path": "https://www.cita.lu/info_trafic/datex/trafficstatus_a4"
+        },
+        {
+          "title": "traffic_flow_cita_a6",
+          "path": "https://www.cita.lu/info_trafic/datex/trafficstatus_a6"
+        },
+        {
+          "title": "traffic_flow_cita_a7",
+          "path": "https://www.cita.lu/info_trafic/datex/trafficstatus_a7"
+        },
+        {
+          "title": "traffic_flow_cita_b40",
+          "path": "https://www.cita.lu/info_trafic/datex/trafficstatus_b40"
+        }
+      ],
       "schema": {
         "fields": [
           {
@@ -1950,6 +1981,22 @@
           {
             "name": "collected_at_utc",
             "type": "datetime"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "commune_lau",
+            "type": "string"
+          },
+          {
+            "name": "commune_name",
+            "type": "string"
+          },
+          {
+            "name": "canton",
+            "type": "string"
           }
         ]
       }
@@ -2347,9 +2394,60 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3390,
-      "sha256": "c7472a21d710f0a38d1b2b0b0d9a8ca070760f20b1e5879f1994a0115a9e33b2",
-      "licenses": [],
-      "sources": [],
+      "sha256": "d38303d32acdb28ef5d86fce2f2f608d664b9068d26172adc8eaa15625556008",
+      "licenses": [
+        "unspecified"
+      ],
+      "sources": [
+        {
+          "title": "culture_echo_lu",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "culture_echo_lu_w2",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "culture_echo_lu_w3",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "culture_echo_lu_w4",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "culture_echo_lu_w5",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "culture_echo_lu_w6",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "culture_echo_lu_w7",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "culture_echo_lu_w8",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "culture_echo_lu_w9",
+          "path": "https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact"
+        },
+        {
+          "title": "events_opderschmelz",
+          "path": "https://opderschmelz.lu/agenda.html"
+        },
+        {
+          "title": "events_rockhal",
+          "path": "https://rockhal.lu/wp-json/rockhal/shows"
+        },
+        {
+          "title": "events_vdl_agenda",
+          "path": "https://www.vdl.lu/fr/agenda/rss.xml"
+        }
+      ],
       "schema": {
         "fields": [
           {
@@ -2471,7 +2569,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 148,
-      "sha256": "0b09c18764dba53d085da0b500c3d2b0ca98ca021dbcf5f3fccfc4048aed4898",
+      "sha256": "15a1b0cfa90f6ab2eb8d1f04ad7baf6f72d0801af98bcab842eb090f36d3274c",
       "licenses": [
         "unspecified"
       ],
@@ -2526,9 +2624,110 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1032,
-      "sha256": "75837890c115567c430d1a24bb8c3708a1b00e6853dc9a80032cb06b66f6421d",
-      "licenses": [],
-      "sources": [],
+      "sha256": "368d51d7e0403b4a079c5f0291f80083685b060850ee180ef9c49798e7e2fc4b",
+      "licenses": [
+        "CC-BY-4.0",
+        "CC0-1.0",
+        "unspecified"
+      ],
+      "sources": [
+        {
+          "title": "air_quality_openmeteo",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2020",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2021",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2022",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2023",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2024",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_2025",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "air_quality_openmeteo_recent",
+          "path": "https://air-quality-api.open-meteo.com/v1/air-quality"
+        },
+        {
+          "title": "holidays_lu",
+          "path": "https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335"
+        },
+        {
+          "title": "meteo_cantons_openmeteo",
+          "path": "https://api.open-meteo.com/v1/forecast"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2020",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2021",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2022",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2023",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2024",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_2025",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "meteo_openmeteo_archive_recent",
+          "path": "https://archive-api.open-meteo.com/v1/archive"
+        },
+        {
+          "title": "roadworks_cita_current",
+          "path": "https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml"
+        },
+        {
+          "title": "roadworks_cita_planned",
+          "path": "https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml"
+        },
+        {
+          "title": "roadworks_vdl",
+          "path": "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query"
+        },
+        {
+          "title": "roadworks_vdl_permits",
+          "path": "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query"
+        },
+        {
+          "title": "school_holidays_lu",
+          "path": "https://openholidaysapi.org/SchoolHolidays"
+        },
+        {
+          "title": "traffic_cita_datex2",
+          "path": "https://www.cita.lu/info_trafic/datex/situationrecord"
+        },
+        {
+          "title": "traffic_vdl_info",
+          "path": "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/0/query"
+        }
+      ],
       "schema": {
         "fields": [
           {
