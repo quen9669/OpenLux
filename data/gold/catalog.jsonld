@@ -89,7 +89,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "6772417",
+            "@value": "6773965",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -167,7 +167,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "9958331",
+            "@value": "9961406",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -242,7 +242,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "91695",
+            "@value": "91535",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -473,7 +473,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "24489",
+            "@value": "24668",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -549,7 +549,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "25411",
+            "@value": "25389",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -690,7 +690,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "247089",
+            "@value": "249837",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -759,7 +759,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "29419",
+            "@value": "29749",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -828,7 +828,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "107139",
+            "@value": "108415",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -895,7 +895,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "32207",
+            "@value": "32725",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -1750,13 +1750,12 @@
       },
       "dct:provenance": {
         "@type": "dct:ProvenanceStatement",
-        "rdfs:label": "Sources : "
+        "rdfs:label": "Sources : traffic_flow_cita_a1 (https://www.cita.lu/info_trafic/datex/trafficstatus_a1), traffic_flow_cita_a13 (https://www.cita.lu/info_trafic/datex/trafficstatus_a13), traffic_flow_cita_a3 (https://www.cita.lu/info_trafic/datex/trafficstatus_a3), traffic_flow_cita_a4 (https://www.cita.lu/info_trafic/datex/trafficstatus_a4), traffic_flow_cita_a6 (https://www.cita.lu/info_trafic/datex/trafficstatus_a6), traffic_flow_cita_a7 (https://www.cita.lu/info_trafic/datex/trafficstatus_a7), traffic_flow_cita_b40 (https://www.cita.lu/info_trafic/datex/trafficstatus_b40)"
       },
       "dcat:distribution": [
         {
-          "dct:rights": {
-            "@type": "dct:RightsStatement",
-            "rdfs:label": "Licence propre à chaque ligne, voir source_id : inconnue"
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
           },
           "dcatap:applicableLegislation": {
             "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -1776,11 +1775,14 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "59692",
+            "@value": "64972",
             "@type": "xsd:nonNegativeInteger"
           }
         }
       ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
+      },
       "dct:modified": {
         "@value": "2026-12-04",
         "@type": "xsd:date"
@@ -2090,13 +2092,13 @@
       },
       "dct:provenance": {
         "@type": "dct:ProvenanceStatement",
-        "rdfs:label": "Sources : "
+        "rdfs:label": "Sources : culture_echo_lu (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w2 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w3 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w4 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w5 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w6 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w7 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w8 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w9 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), events_opderschmelz (https://opderschmelz.lu/agenda.html), events_rockhal (https://rockhal.lu/wp-json/rockhal/shows), events_vdl_agenda (https://www.vdl.lu/fr/agenda/rss.xml)"
       },
       "dcat:distribution": [
         {
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "rdfs:label": "Licence propre à chaque ligne, voir source_id : inconnue"
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
           },
           "@type": "dcat:Distribution",
           "dct:title": "Événements unifiés multi-sources (Parquet)",
@@ -2113,11 +2115,14 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "286954",
+            "@value": "286910",
             "@type": "xsd:nonNegativeInteger"
           }
         }
       ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
       "dct:modified": {
         "@value": "2026-12-04",
         "@type": "xsd:date"
@@ -2177,7 +2182,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "55584",
+            "@value": "55594",
             "@type": "xsd:nonNegativeInteger"
           }
         }
@@ -2220,13 +2225,13 @@
       },
       "dct:provenance": {
         "@type": "dct:ProvenanceStatement",
-        "rdfs:label": "Sources : "
+        "rdfs:label": "Sources : air_quality_openmeteo (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2020 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2021 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2022 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2023 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2024 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2025 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_recent (https://air-quality-api.open-meteo.com/v1/air-quality), holidays_lu (https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335), meteo_cantons_openmeteo (https://api.open-meteo.com/v1/forecast), meteo_openmeteo_archive_2020 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2021 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2022 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2023 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2024 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2025 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_recent (https://archive-api.open-meteo.com/v1/archive), roadworks_cita_current (https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml), roadworks_cita_planned (https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml), roadworks_vdl (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query), roadworks_vdl_permits (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query), school_holidays_lu (https://openholidaysapi.org/SchoolHolidays), traffic_cita_datex2 (https://www.cita.lu/info_trafic/datex/situationrecord), traffic_vdl_info (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/0/query)"
       },
       "dcat:distribution": [
         {
           "dct:rights": {
             "@type": "dct:RightsStatement",
-            "rdfs:label": "Licence propre à chaque ligne, voir source_id : inconnue"
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC-BY-4.0, CC0-1.0, unspecified"
           },
           "@type": "dcat:Distribution",
           "dct:title": "Contexte quotidien par canton (Parquet)",
@@ -2243,11 +2248,14 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "13231",
+            "@value": "13236",
             "@type": "xsd:nonNegativeInteger"
           }
         }
       ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
+      },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-09-10",

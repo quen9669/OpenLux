@@ -3,96 +3,142 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692733,
+  "description": "Observations horaires de MeteoLux à Findel et valeurs modélisées (Open-Meteo, réanalyse ERA5) pour les 12 chefs-lieux de canton depuis 2020.",
+  "themes": [
+   "ENVI"
+  ],
+  "hvd": "meteorological",
+  "frequency": "UPDATE_CONT",
+  "row_count": 692748,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 09:49:00"
+   "to": "2026-12-04 10:26:00"
   },
-  "last_collected_utc": "2026-12-04 09:49:42",
+  "last_collected_utc": "2026-12-04 10:26:34",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
   "columns": [
    {
     "name": "station_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la station ou du point de mesure",
+    "unit": ""
    },
    {
     "name": "data_origin",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nature de la donnée : official, model, community ou press",
+    "unit": ""
    },
    {
     "name": "location_index",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Rang du point dans la requête du modèle (0-11 = chefs-lieux de canton)",
+    "unit": ""
    },
    {
     "name": "temperature_c",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Température de l'air à 2 m",
+    "unit": "°C"
    },
    {
     "name": "humidity_pct",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Humidité relative à 2 m",
+    "unit": "%"
    },
    {
     "name": "pressure_hpa",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Pression ramenée au niveau de la mer",
+    "unit": "hPa"
    },
    {
     "name": "wind_speed_kmh",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Vitesse du vent à 10 m",
+    "unit": "km/h"
    },
    {
     "name": "precipitation_mm",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Précipitations de l'heure",
+    "unit": "mm"
    },
    {
     "name": "weather_code",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Code temps présent WMO 4677",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "grid_lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude du point de grille du modèle",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "grid_lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude du point de grille du modèle",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "station_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la station ou du point de mesure",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "observed_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de l'observation",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -183,11 +229,18 @@
   "dataset": "gold_air_quality",
   "title": "Qualité de l'air et pollens (modèle CAMS)",
   "domain": "Environnement",
-  "row_count": 3788400,
+  "description": "Concentrations horaires modélisées (CAMS Europe) de PM10, PM2.5, NO2, O3, pollens et indice européen EAQI sur les 12 chefs-lieux de canton.",
+  "themes": [
+   "ENVI",
+   "HEAL"
+  ],
+  "hvd": "environment",
+  "frequency": "HOURLY",
+  "row_count": 3788520,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 09:00:00"
+   "to": "2026-12-04 10:00:00"
   },
   "last_collected_utc": "2026-12-04 01:59:46",
   "standards": [
@@ -196,67 +249,99 @@
   "columns": [
    {
     "name": "station_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la station ou du point de mesure",
+    "unit": ""
    },
    {
     "name": "location_index",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Rang du point dans la requête du modèle (0-11 = chefs-lieux de canton)",
+    "unit": ""
    },
    {
     "name": "pollutant",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Polluant ou pollen (pm10, pm2_5, nitrogen_dioxide, ozone, *_pollen, european_aqi)",
+    "unit": ""
    },
    {
     "name": "value",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Valeur horaire, dans l'unité de la colonne unit",
+    "unit": "voir unit (µg/m³, grains/m³, EAQI)"
    },
    {
     "name": "unit",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Unité de la valeur de cette ligne (varie selon la ligne)",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "grid_lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude du point de grille du modèle",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "grid_lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude du point de grille du modèle",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "point_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom du chef-lieu de canton",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "observed_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de l'observation",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -347,6 +432,12 @@
   "dataset": "gold_water_levels",
   "title": "Niveaux d'eau des rivières (15 min)",
   "domain": "Environnement",
+  "description": "Hauteurs d'eau mesurées toutes les 15 minutes aux stations hydrométriques luxembourgeoises.",
+  "themes": [
+   "ENVI"
+  ],
+  "hvd": "environment",
+  "frequency": "HOURLY",
   "row_count": 63069,
   "time_column": "observed_at_utc",
   "coverage": {
@@ -360,47 +451,69 @@
   "columns": [
    {
     "name": "station_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la station ou du point de mesure",
+    "unit": ""
    },
    {
     "name": "water_level",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Niveau d'eau ; altitude (m) ou hauteur à l'échelle (cm) selon la station",
+    "unit": "voir unit (m ou cm)"
    },
    {
     "name": "unit",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Unité de la valeur de cette ligne (varie selon la ligne)",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "observed_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de l'observation",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -419,6 +532,13 @@
   "dataset": "gold_bathing_water",
   "title": "Eaux de baignade",
   "domain": "Environnement",
+  "description": "Sites de baignade surveillés, autorisation de baignade et classe de qualité au sens de la directive 2006/7/CE.",
+  "themes": [
+   "ENVI",
+   "HEAL"
+  ],
+  "hvd": "environment",
+  "frequency": "DAILY",
   "row_count": 15,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -433,51 +553,75 @@
   "columns": [
    {
     "name": "site_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant du site de baignade",
+    "unit": ""
    },
    {
     "name": "site_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom du site",
+    "unit": ""
    },
    {
     "name": "bathing_status",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Statut de baignade (autorisée, interdite…)",
+    "unit": ""
    },
    {
     "name": "quality_class",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Classe de qualité (directive 2006/7/CE)",
+    "unit": ""
    },
    {
     "name": "profile_url",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Lien vers le profil du site",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -496,6 +640,12 @@
   "dataset": "gold_weather_warnings",
   "title": "Vigilances météo MeteoLux",
   "domain": "Environnement",
+  "description": "Avertissements météorologiques officiels de MeteoLux (format CAP 1.2).",
+  "themes": [
+   "ENVI"
+  ],
+  "hvd": "meteorological",
+  "frequency": "HOURLY",
   "row_count": 6,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -509,43 +659,63 @@
   "columns": [
    {
     "name": "alert_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de l'alerte CAP",
+    "unit": ""
    },
    {
     "name": "event",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Phénomène (vent, orage, neige…)",
+    "unit": ""
    },
    {
     "name": "severity",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Niveau de gravité déclaré par la source",
+    "unit": ""
    },
    {
     "name": "awareness_level",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Niveau de vigilance MeteoAlarm (1 vert à 4 rouge)",
+    "unit": ""
    },
    {
     "name": "area",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Zone concernée",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "onset_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Début du phénomène",
+    "unit": "UTC"
    },
    {
     "name": "expires_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Fin de validité",
+    "unit": "UTC"
    },
    {
     "name": "sent_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Émission de l'alerte",
+    "unit": "UTC"
    }
   ],
   "sources": [
@@ -564,6 +734,12 @@
   "dataset": "gold_traffic_events",
   "title": "Événements trafic LU et frontaliers",
   "domain": "Mobilité",
+  "description": "Accidents, bouchons et restrictions publiés par CITA (DATEX II) et sur les autoroutes allemandes frontalières.",
+  "themes": [
+   "TRAN"
+  ],
+  "hvd": "mobility",
+  "frequency": "UPDATE_CONT",
   "row_count": 428,
   "time_column": "start_time_utc",
   "coverage": {
@@ -578,75 +754,111 @@
   "columns": [
    {
     "name": "event_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de l'événement chez l'émetteur",
+    "unit": ""
    },
    {
     "name": "country_code",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code pays ISO 3166-1 alpha-2",
+    "unit": ""
    },
    {
     "name": "road_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Route concernée",
+    "unit": ""
    },
    {
     "name": "situation_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type de situation DATEX II",
+    "unit": ""
    },
    {
     "name": "situation_subtype",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Sous-type de situation",
+    "unit": ""
    },
    {
     "name": "validity_status",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Statut de validité DATEX II",
+    "unit": ""
    },
    {
     "name": "description",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Libellé factuel de l'événement",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "start_time_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Début de validité",
+    "unit": "UTC"
    },
    {
     "name": "end_time_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Fin de validité prévue",
+    "unit": "UTC"
    },
    {
     "name": "record_version_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Version de l'enregistrement chez l'émetteur",
+    "unit": "UTC"
    },
    {
     "name": "first_seen_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Première collecte où l'élément est apparu",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -710,6 +922,12 @@
   "dataset": "gold_roadworks",
   "title": "Chantiers routiers",
   "domain": "Mobilité",
+  "description": "Chantiers routiers en cours et planifiés au Luxembourg.",
+  "themes": [
+   "TRAN"
+  ],
+  "hvd": "mobility",
+  "frequency": "DAILY",
   "row_count": 497,
   "time_column": "start_time_utc",
   "coverage": {
@@ -724,63 +942,93 @@
   "columns": [
    {
     "name": "work_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant du chantier",
+    "unit": ""
    },
    {
     "name": "authority",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Autorité responsable",
+    "unit": ""
    },
    {
     "name": "road_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Route concernée",
+    "unit": ""
    },
    {
     "name": "title",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre (tronqué à 140 caractères pour les sources factual_only)",
+    "unit": ""
    },
    {
     "name": "work_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type de travaux",
+    "unit": ""
    },
    {
     "name": "contractor",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Entreprise exécutante",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "start_time_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Début de validité",
+    "unit": "UTC"
    },
    {
     "name": "end_time_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Fin de validité prévue",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -826,6 +1074,12 @@
   "dataset": "gold_transit_disruptions",
   "title": "Perturbations bus et trains",
   "domain": "Mobilité",
+  "description": "Perturbations publiées par les opérateurs de transport public (Mobiliteit, CFL, SNCB via iRail).",
+  "themes": [
+   "TRAN"
+  ],
+  "hvd": null,
+  "frequency": "UPDATE_CONT",
   "row_count": 111,
   "time_column": "start_time_utc",
   "coverage": {
@@ -839,51 +1093,75 @@
   "columns": [
    {
     "name": "disruption_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la perturbation",
+    "unit": ""
    },
    {
     "name": "operator",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Opérateur",
+    "unit": ""
    },
    {
     "name": "mode",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Mode de transport",
+    "unit": ""
    },
    {
     "name": "title",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre (tronqué à 140 caractères pour les sources factual_only)",
+    "unit": ""
    },
    {
     "name": "severity",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Niveau de gravité déclaré par la source",
+    "unit": ""
    },
    {
     "name": "category",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Catégorie déclarée par la source",
+    "unit": ""
    },
    {
     "name": "detail",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Détail factuel de la perturbation",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "start_time_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Début de validité",
+    "unit": "UTC"
    },
    {
     "name": "end_time_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Fin de validité prévue",
+    "unit": "UTC"
    },
    {
     "name": "published_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Date de publication par l'émetteur",
+    "unit": "UTC"
    }
   ],
   "sources": [
@@ -920,13 +1198,19 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 47592,
+  "description": "Vélos et emplacements disponibles par station Vel'oh, relevés en continu.",
+  "themes": [
+   "TRAN"
+  ],
+  "hvd": null,
+  "frequency": "UPDATE_CONT",
+  "row_count": 47872,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-04 09:42:52"
+   "to": "2026-12-04 10:20:50"
   },
-  "last_collected_utc": "2026-12-04 09:42:57",
+  "last_collected_utc": "2026-12-04 10:20:56",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -934,79 +1218,117 @@
   "columns": [
    {
     "name": "station_number",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Numéro de station JCDecaux",
+    "unit": ""
    },
    {
     "name": "available_bikes",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Vélos disponibles",
+    "unit": "vélo"
    },
    {
     "name": "available_electrical_bikes",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Vélos électriques disponibles",
+    "unit": "vélo"
    },
    {
     "name": "available_mechanical_bikes",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Vélos mécaniques disponibles",
+    "unit": "vélo"
    },
    {
     "name": "available_stands",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Emplacements libres",
+    "unit": "emplacement"
    },
    {
     "name": "disabled_bikes",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Vélos hors service",
+    "unit": "vélo"
    },
    {
     "name": "disabled_stands",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Emplacements hors service",
+    "unit": "emplacement"
    },
    {
     "name": "is_renting",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Station en service",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "station_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la station ou du point de mesure",
+    "unit": ""
    },
    {
     "name": "address",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Adresse postale",
+    "unit": ""
    },
    {
     "name": "capacity",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Capacité totale",
+    "unit": "emplacement"
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "observed_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de l'observation",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1025,92 +1347,137 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 10092,
+  "description": "Places libres et taux d'occupation des parkings publics de la Ville de Luxembourg.",
+  "themes": [
+   "TRAN",
+   "REGI"
+  ],
+  "hvd": null,
+  "frequency": "UPDATE_CONT",
+  "row_count": 10150,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-04 09:42:00"
+   "to": "2026-12-04 10:20:00"
   },
-  "last_collected_utc": "2026-12-04 09:42:57",
+  "last_collected_utc": "2026-12-04 10:20:56",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
   "columns": [
    {
     "name": "parking_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant du parking",
+    "unit": ""
    },
    {
     "name": "parking_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom du parking",
+    "unit": ""
    },
    {
     "name": "available_spaces",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Places libres",
+    "unit": "place"
    },
    {
     "name": "total_capacity",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Capacité totale",
+    "unit": "place"
    },
    {
     "name": "trend",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Tendance : -1 se vide, 0 stable, 1 se remplit",
+    "unit": ""
    },
    {
     "name": "is_open",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Parking ouvert",
+    "unit": ""
    },
    {
     "name": "is_full",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Parking complet",
+    "unit": ""
    },
    {
     "name": "is_out_of_order",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Comptage hors service",
+    "unit": ""
    },
    {
     "name": "pricing_policy",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Politique tarifaire",
+    "unit": ""
    },
    {
     "name": "district",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Quartier",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "observed_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de l'observation",
+    "unit": "UTC"
    },
    {
     "name": "occupancy_pct",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Taux d'occupation",
+    "unit": "%"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1129,72 +1496,107 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 181236,
+  "description": "Bornes de recharge publiques Chargy et état de leurs connecteurs.",
+  "themes": [
+   "TRAN",
+   "ENER"
+  ],
+  "hvd": null,
+  "frequency": "UPDATE_CONT",
+  "row_count": 182282,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-04 09:42:57"
+   "to": "2026-12-04 10:20:56"
   },
-  "last_collected_utc": "2026-12-04 09:42:57",
+  "last_collected_utc": "2026-12-04 10:20:56",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
   "columns": [
    {
     "name": "site_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom du site de recharge",
+    "unit": ""
    },
    {
     "name": "address",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Adresse postale",
+    "unit": ""
    },
    {
     "name": "connectors_total",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Connecteurs installés",
+    "unit": "connecteur"
    },
    {
     "name": "connectors_available",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Connecteurs libres",
+    "unit": "connecteur"
    },
    {
     "name": "connectors_charging",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Connecteurs en charge",
+    "unit": "connecteur"
    },
    {
     "name": "connectors_out_of_service",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Connecteurs hors service",
+    "unit": "connecteur"
    },
    {
     "name": "max_power_kw",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Puissance maximale du site",
+    "unit": "kW"
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1213,72 +1615,106 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 910,
+  "description": "Positions d'aéronefs (ADS-B, OpenSky Network) dans l'emprise du Luxembourg.",
+  "themes": [
+   "TRAN"
+  ],
+  "hvd": null,
+  "frequency": "HOURLY",
+  "row_count": 921,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-04 09:32:04"
+   "to": "2026-12-04 10:05:48"
   },
-  "last_collected_utc": "2026-12-04 09:32:07",
+  "last_collected_utc": "2026-12-04 10:05:52",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
   "columns": [
    {
     "name": "icao24",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Adresse OACI 24 bits du transpondeur",
+    "unit": ""
    },
    {
     "name": "callsign",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Indicatif d'appel",
+    "unit": ""
    },
    {
     "name": "origin_country",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Pays d'immatriculation",
+    "unit": ""
    },
    {
     "name": "baro_altitude_m",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Altitude barométrique",
+    "unit": "m"
    },
    {
     "name": "on_ground",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Aéronef au sol",
+    "unit": ""
    },
    {
     "name": "velocity_ms",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Vitesse sol",
+    "unit": "m/s"
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "observed_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de l'observation",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1297,6 +1733,13 @@
   "dataset": "gold_fuel_prices",
   "title": "Prix mensuels des carburants",
   "domain": "Économie",
+  "description": "Prix maximum officiels des carburants et combustibles au Luxembourg, par mois.",
+  "themes": [
+   "ECON",
+   "ENER"
+  ],
+  "hvd": null,
+  "frequency": "DAILY",
   "row_count": 77,
   "time_column": "reference_month",
   "coverage": {
@@ -1308,27 +1751,39 @@
   "columns": [
    {
     "name": "reference_month",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Mois de référence (AAAA-MM)",
+    "unit": ""
    },
    {
     "name": "energy_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Produit (Diesel_B7, Super_95_E10…)",
+    "unit": ""
    },
    {
     "name": "price_eur",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Prix maximum officiel, dans l'unité de la colonne unit",
+    "unit": "voir unit (EUR/l, EUR/kg, EUR/kWh)"
    },
    {
     "name": "unit",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Unité de la valeur de cette ligne (varie selon la ligne)",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1347,6 +1802,12 @@
   "dataset": "gold_inflation",
   "title": "Indice des prix IPCN (STATEC)",
   "domain": "Économie",
+  "description": "Indice des prix à la consommation national (IPCN) et sa variation annuelle, STATEC.",
+  "themes": [
+   "ECON"
+  ],
+  "hvd": "statistics",
+  "frequency": "DAILY",
   "row_count": 946,
   "time_column": "reference_month",
   "coverage": {
@@ -1360,27 +1821,39 @@
   "columns": [
    {
     "name": "reference_month",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Mois de référence (AAAA-MM)",
+    "unit": ""
    },
    {
     "name": "ipcn_index",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Indice IPCN, base dans base_period_label",
+    "unit": "indice"
    },
    {
     "name": "base_period_label",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Période de base de l'indice",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "annual_change_pct",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Variation sur 12 mois",
+    "unit": "%"
    }
   ],
   "sources": [
@@ -1399,6 +1872,13 @@
   "dataset": "gold_statec_series",
   "title": "Séries statistiques STATEC",
   "domain": "Économie",
+  "description": "Séries chronologiques SDMX de la base LUSTAT du STATEC (population, emploi, prix, comptes…).",
+  "themes": [
+   "ECON",
+   "SOCI"
+  ],
+  "hvd": "statistics",
+  "frequency": "DAILY",
   "row_count": 34867,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -1412,43 +1892,63 @@
   "columns": [
    {
     "name": "dataset_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant du jeu SDMX",
+    "unit": ""
    },
    {
     "name": "dataset_title",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre du jeu SDMX",
+    "unit": ""
    },
    {
     "name": "series_key",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Clé de série SDMX",
+    "unit": ""
    },
    {
     "name": "series_label",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Libellé de la série",
+    "unit": ""
    },
    {
     "name": "dimensions",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Dimensions SDMX de la série (JSON)",
+    "unit": ""
    },
    {
     "name": "freq",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Fréquence SDMX : A annuelle, Q trimestrielle, M mensuelle",
+    "unit": ""
    },
    {
     "name": "time_period",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Période SDMX",
+    "unit": ""
    },
    {
     "name": "obs_value",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Valeur observée ; unité définie par la série (voir dimensions)",
+    "unit": "voir dimensions"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1602,6 +2102,13 @@
   "dataset": "gold_electricity_spot",
   "title": "Prix spot électricité DE-LU",
   "domain": "Économie",
+  "description": "Prix horaires day-ahead de l'électricité dans la zone de marché Allemagne-Luxembourg.",
+  "themes": [
+   "ENER",
+   "ECON"
+  ],
+  "hvd": null,
+  "frequency": "DAILY",
   "row_count": 102652,
   "time_column": "observed_at_utc",
   "coverage": {
@@ -1613,23 +2120,33 @@
   "columns": [
    {
     "name": "price_eur_per_mwh",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Prix day-ahead",
+    "unit": "EUR/MWh"
    },
    {
     "name": "bidding_zone",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Zone de dépôt des offres",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "observed_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de l'observation",
+    "unit": "UTC"
    }
   ],
   "sources": [
@@ -1666,6 +2183,13 @@
   "dataset": "gold_unemployment",
   "title": "Demandeurs d'emploi par commune (ADEM)",
   "domain": "Économie",
+  "description": "Demandeurs d'emploi résidents inscrits à l'ADEM, par commune, sexe et mois.",
+  "themes": [
+   "ECON",
+   "SOCI"
+  ],
+  "hvd": "statistics",
+  "frequency": "DAILY",
   "row_count": 36186,
   "time_column": "reference_month",
   "coverage": {
@@ -1677,35 +2201,51 @@
   "columns": [
    {
     "name": "reference_month",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Mois de référence (AAAA-MM)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    },
    {
     "name": "sex",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Sexe (Hommes, Femmes)",
+    "unit": ""
    },
    {
     "name": "job_seekers",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Demandeurs d'emploi résidents",
+    "unit": "personne"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1724,6 +2264,13 @@
   "dataset": "gold_building_permits",
   "title": "Logements autorisés par canton (STATEC)",
   "domain": "Logement",
+  "description": "Logements autorisés par les permis de bâtir, par canton et type de bâtiment, STATEC.",
+  "themes": [
+   "ECON",
+   "REGI"
+  ],
+  "hvd": "statistics",
+  "frequency": "WEEKLY",
   "row_count": 1040,
   "time_column": "reference_year",
   "coverage": {
@@ -1737,39 +2284,57 @@
   "columns": [
    {
     "name": "canton_code",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code STATEC du canton",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    },
    {
     "name": "building_type_code",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code du type de bâtiment",
+    "unit": ""
    },
    {
     "name": "building_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type de bâtiment",
+    "unit": ""
    },
    {
     "name": "indicator",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Indicateur SDMX",
+    "unit": ""
    },
    {
     "name": "reference_year",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Année de référence",
+    "unit": ""
    },
    {
     "name": "dwellings",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Logements autorisés",
+    "unit": "logement"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1788,6 +2353,13 @@
   "dataset": "gold_housing_prices",
   "title": "Prix annoncés par commune (Observatoire)",
   "domain": "Logement",
+  "description": "Prix annoncés moyens des maisons et appartements par commune, Observatoire de l'Habitat.",
+  "themes": [
+   "ECON",
+   "REGI"
+  ],
+  "hvd": "statistics",
+  "frequency": "WEEKLY",
   "row_count": 3382,
   "time_column": "reference_year",
   "coverage": {
@@ -1799,43 +2371,63 @@
   "columns": [
    {
     "name": "reference_year",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Année de référence",
+    "unit": ""
    },
    {
     "name": "property_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type de bien (HOUSE, APARTMENT)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "offers_count",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Annonces prises en compte",
+    "unit": "annonce"
    },
    {
     "name": "avg_price_eur",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Prix annoncé moyen",
+    "unit": "EUR"
    },
    {
     "name": "avg_price_eur_m2",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Prix annoncé moyen au m²",
+    "unit": "EUR/m²"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -1863,6 +2455,13 @@
   "dataset": "gold_holidays",
   "title": "Jours fériés LU/FR/BE/DE et vacances",
   "domain": "Calendrier",
+  "description": "Jours fériés du Luxembourg et des pays frontaliers, vacances scolaires luxembourgeoises.",
+  "themes": [
+   "SOCI",
+   "EDUC"
+  ],
+  "hvd": null,
+  "frequency": "WEEKLY",
   "row_count": 435,
   "time_column": "holiday_date",
   "coverage": {
@@ -1874,43 +2473,63 @@
   "columns": [
    {
     "name": "country_code",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code pays ISO 3166-1 alpha-2",
+    "unit": ""
    },
    {
     "name": "region_code",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Subdivision ISO 3166-2 concernée",
+    "unit": ""
    },
    {
     "name": "holiday_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type : public ou school",
+    "unit": ""
    },
    {
     "name": "name_fr",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom en français",
+    "unit": ""
    },
    {
     "name": "name_de",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom en allemand",
+    "unit": ""
    },
    {
     "name": "name_lb",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom en luxembourgeois",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "holiday_date",
-    "type": "DATE"
+    "type": "DATE",
+    "description": "Premier jour",
+    "unit": "date"
    },
    {
     "name": "end_date",
-    "type": "DATE"
+    "type": "DATE",
+    "description": "Dernier jour",
+    "unit": "date"
    }
   ],
   "sources": [
@@ -1965,6 +2584,12 @@
   "dataset": "gold_geoportail_features",
   "title": "Objets Geoportail (musées, gares, éoliennes…)",
   "domain": "Territoire",
+  "description": "Objets ponctuels des couches OGC API Features du Geoportail luxembourgeois.",
+  "themes": [
+   "REGI"
+  ],
+  "hvd": "geospatial",
+  "frequency": "WEEKLY",
   "row_count": 525,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -1978,51 +2603,75 @@
   "columns": [
    {
     "name": "collection_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la couche OGC",
+    "unit": ""
    },
    {
     "name": "feature_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de l'objet",
+    "unit": ""
    },
    {
     "name": "name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de l'objet",
+    "unit": ""
    },
    {
     "name": "geometry_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type de géométrie d'origine",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "properties",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Attributs d'origine (JSON)",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -2095,6 +2744,13 @@
   "dataset": "gold_lu_alerts",
   "title": "Alertes LU-Alert (CAP-LU)",
   "domain": "Vie civique",
+  "description": "Alertes à la population publiées par LU-Alert au format CAP-LU.",
+  "themes": [
+   "GOVE",
+   "JUST"
+  ],
+  "hvd": null,
+  "frequency": "HOURLY",
   "row_count": 1,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -2108,63 +2764,93 @@
   "columns": [
    {
     "name": "alert_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de l'alerte CAP",
+    "unit": ""
    },
    {
     "name": "status",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Statut déclaré par la source",
+    "unit": ""
    },
    {
     "name": "msg_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type de message CAP (Alert, Update, Cancel)",
+    "unit": ""
    },
    {
     "name": "category",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Catégorie déclarée par la source",
+    "unit": ""
    },
    {
     "name": "event",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Événement",
+    "unit": ""
    },
    {
     "name": "event_code",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code de l'événement",
+    "unit": ""
    },
    {
     "name": "severity",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Niveau de gravité déclaré par la source",
+    "unit": ""
    },
    {
     "name": "headline",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre de l'alerte",
+    "unit": ""
    },
    {
     "name": "zone_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Zone d'alerte",
+    "unit": ""
    },
    {
     "name": "cell_broadcast_level",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Niveau de diffusion cellulaire",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "sent_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Émission",
+    "unit": "UTC"
    },
    {
     "name": "effective_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Entrée en vigueur",
+    "unit": "UTC"
    },
    {
     "name": "expires_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Expiration",
+    "unit": "UTC"
    }
   ],
   "sources": [
@@ -2183,6 +2869,12 @@
   "dataset": "gold_transit_stops",
   "title": "Arrêts de transport public (GTFS)",
   "domain": "Mobilité",
+  "description": "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel.",
+  "themes": [
+   "TRAN"
+  ],
+  "hvd": "mobility",
+  "frequency": "WEEKLY",
   "row_count": 2805,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -2197,55 +2889,81 @@
   "columns": [
    {
     "name": "stop_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant GTFS de l'arrêt",
+    "unit": ""
    },
    {
     "name": "stop_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de l'arrêt",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "location_type",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Type GTFS : 0 arrêt, 1 station",
+    "unit": ""
    },
    {
     "name": "parent_station",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Station parente GTFS",
+    "unit": ""
    },
    {
     "name": "wheelchair_boarding",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Accessibilité fauteuil GTFS : 0 inconnu, 1 oui, 2 non",
+    "unit": ""
    },
    {
     "name": "platform_code",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Quai",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -2264,13 +2982,19 @@
   "dataset": "gold_traffic_flow",
   "title": "Trafic mesuré horaire sur autoroutes",
   "domain": "Mobilité",
-  "row_count": 9123,
+  "description": "Vitesses, débits et taux d'occupation agrégés par heure aux points de comptage des autoroutes.",
+  "themes": [
+   "TRAN"
+  ],
+  "hvd": "mobility",
+  "frequency": "UPDATE_CONT",
+  "row_count": 9369,
   "time_column": "hour_utc",
   "coverage": {
    "from": "2026-12-02 21:00:00",
-   "to": "2026-12-04 09:00:00"
+   "to": "2026-12-04 10:00:00"
   },
-  "last_collected_utc": "2026-12-04 09:43:02",
+  "last_collected_utc": "2026-12-04 10:20:58",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -2278,63 +3002,93 @@
   "columns": [
    {
     "name": "site_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant du point de comptage",
+    "unit": ""
    },
    {
     "name": "road",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Autoroute",
+    "unit": ""
    },
    {
     "name": "direction",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Sens de circulation",
+    "unit": ""
    },
    {
     "name": "hour_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Heure agrégée",
+    "unit": "UTC"
    },
    {
     "name": "avg_speed_kmh",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Vitesse moyenne",
+    "unit": "km/h"
    },
    {
     "name": "avg_flow_veh_per_h",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Débit moyen",
+    "unit": "véhicule/h"
    },
    {
     "name": "avg_occupancy_pct",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Taux d'occupation moyen",
+    "unit": "%"
    },
    {
     "name": "samples",
-    "type": "BIGINT"
+    "type": "BIGINT",
+    "description": "Mesures agrégées dans l'heure",
+    "unit": "mesure"
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -2407,6 +3161,12 @@
   "dataset": "gold_udata_inventory",
   "title": "Inventaire des jeux de data.public.lu",
   "domain": "Catalogue",
+  "description": "Inventaire des jeux de données publiés sur data.public.lu : éditeur, licence, formats et audience.",
+  "themes": [
+   "GOVE"
+  ],
+  "hvd": null,
+  "frequency": "WEEKLY",
   "row_count": 3224,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -2418,71 +3178,105 @@
   "columns": [
    {
     "name": "dataset_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant udata du jeu",
+    "unit": ""
    },
    {
     "name": "slug",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant lisible du jeu",
+    "unit": ""
    },
    {
     "name": "title",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre (tronqué à 140 caractères pour les sources factual_only)",
+    "unit": ""
    },
    {
     "name": "organization",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Organisation éditrice",
+    "unit": ""
    },
    {
     "name": "license",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Licence déclarée",
+    "unit": ""
    },
    {
     "name": "frequency",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Fréquence déclarée",
+    "unit": ""
    },
    {
     "name": "resources_count",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Ressources publiées",
+    "unit": "ressource"
    },
    {
     "name": "formats",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Formats des ressources",
+    "unit": ""
    },
    {
     "name": "views",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Vues cumulées",
+    "unit": "vue"
    },
    {
     "name": "followers",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Abonnés",
+    "unit": "abonné"
    },
    {
     "name": "reuses",
-    "type": "INTEGER"
+    "type": "INTEGER",
+    "description": "Réutilisations déclarées",
+    "unit": "réutilisation"
    },
    {
     "name": "archived",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Jeu archivé",
+    "unit": ""
    },
    {
     "name": "page_url",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Page du jeu sur data.public.lu",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "created_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Création",
+    "unit": "UTC"
    },
    {
     "name": "last_modified_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Dernière modification",
+    "unit": "UTC"
    }
   ],
   "sources": [
@@ -2528,6 +3322,13 @@
   "dataset": "gold_equipment",
   "title": "Équipements : recyclage, DAE, vélo",
   "domain": "Territoire",
+  "description": "Équipements publics localisés : points de recyclage, défibrillateurs (DAE), pistes et services vélo.",
+  "themes": [
+   "REGI",
+   "HEAL"
+  ],
+  "hvd": null,
+  "frequency": "WEEKLY",
   "row_count": 1024,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -2541,51 +3342,75 @@
   "columns": [
    {
     "name": "item_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de l'équipement",
+    "unit": ""
    },
    {
     "name": "category",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Catégorie déclarée par la source",
+    "unit": ""
    },
    {
     "name": "name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de l'équipement",
+    "unit": ""
    },
    {
     "name": "details",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Détails factuels",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "length_km",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longueur (itinéraires)",
+    "unit": "km"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -2622,6 +3447,12 @@
   "dataset": "gold_petitions",
   "title": "Pétitions à la Chambre des Députés",
   "domain": "Vie civique",
+  "description": "Pétitions publiques déposées à la Chambre des Députés et nombre de signatures.",
+  "themes": [
+   "GOVE"
+  ],
+  "hvd": null,
+  "frequency": "WEEKLY",
   "row_count": 3146,
   "time_column": "filing_date",
   "coverage": {
@@ -2633,35 +3464,51 @@
   "columns": [
    {
     "name": "petition_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Numéro de la pétition",
+    "unit": ""
    },
    {
     "name": "title",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre (tronqué à 140 caractères pour les sources factual_only)",
+    "unit": ""
    },
    {
     "name": "petition_type",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type de pétition",
+    "unit": ""
    },
    {
     "name": "status",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Statut déclaré par la source",
+    "unit": ""
    },
    {
     "name": "signatures",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Signatures recueillies",
+    "unit": "signature"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "filing_date",
-    "type": "DATE"
+    "type": "DATE",
+    "description": "Date de dépôt",
+    "unit": "date"
    }
   ],
   "sources": [
@@ -2680,6 +3527,12 @@
   "dataset": "gold_culture_events",
   "title": "Agenda culturel",
   "domain": "Culture",
+  "description": "Événements culturels annoncés au Luxembourg (champs factuels uniquement).",
+  "themes": [
+   "EDUC"
+  ],
+  "hvd": null,
+  "frequency": "DAILY",
   "row_count": 4394,
   "time_column": "start_utc",
   "coverage": {
@@ -2693,83 +3546,123 @@
   "columns": [
    {
     "name": "event_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de l'événement chez l'émetteur",
+    "unit": ""
    },
    {
     "name": "title",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre (tronqué à 140 caractères pour les sources factual_only)",
+    "unit": ""
    },
    {
     "name": "venue",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Lieu",
+    "unit": ""
    },
    {
     "name": "category",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Catégorie déclarée par la source",
+    "unit": ""
    },
    {
     "name": "is_free",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Entrée gratuite",
+    "unit": ""
    },
    {
     "name": "price_min_eur",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Prix d'entrée minimum",
+    "unit": "EUR"
    },
    {
     "name": "commune_slug",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Commune telle que nommée par la source",
+    "unit": ""
    },
    {
     "name": "url",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Lien vers la fiche d'origine",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "start_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Début",
+    "unit": "UTC"
    },
    {
     "name": "end_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Fin",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    },
    {
     "name": "status",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Statut déclaré par la source",
+    "unit": ""
    },
    {
     "name": "format",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type d'événement (concert, exposition…)",
+    "unit": ""
    },
    {
     "name": "audience",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Public visé",
+    "unit": ""
    }
   ],
   "sources": [
@@ -2887,6 +3780,12 @@
   "dataset": "gold_events",
   "title": "Événements unifiés multi-sources",
   "domain": "Culture",
+  "description": "Événements culturels dédoublonnés entre sources, avec nombre de sources qui les confirment.",
+  "themes": [
+   "EDUC"
+  ],
+  "hvd": null,
+  "frequency": "DAILY",
   "row_count": 3390,
   "time_column": "start_utc",
   "coverage": {
@@ -2900,111 +3799,165 @@
   "columns": [
    {
     "name": "event_key",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Clé de dédoublonnage de l'événement",
+    "unit": ""
    },
    {
     "name": "title",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre (tronqué à 140 caractères pour les sources factual_only)",
+    "unit": ""
    },
    {
     "name": "event_date",
-    "type": "DATE"
+    "type": "DATE",
+    "description": "Date de l'événement",
+    "unit": "date"
    },
    {
     "name": "start_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Début",
+    "unit": "UTC"
    },
    {
     "name": "end_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Fin",
+    "unit": "UTC"
    },
    {
     "name": "session_count",
-    "type": "BIGINT"
+    "type": "BIGINT",
+    "description": "Séances",
+    "unit": "séance"
    },
    {
     "name": "venue",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Lieu",
+    "unit": ""
    },
    {
     "name": "category",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Catégorie déclarée par la source",
+    "unit": ""
    },
    {
     "name": "format",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Type d'événement (concert, exposition…)",
+    "unit": ""
    },
    {
     "name": "audience",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Public visé",
+    "unit": ""
    },
    {
     "name": "status",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Statut déclaré par la source",
+    "unit": ""
    },
    {
     "name": "is_cancelled",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Événement annulé",
+    "unit": ""
    },
    {
     "name": "is_free",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Entrée gratuite",
+    "unit": ""
    },
    {
     "name": "price_min_eur",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Prix d'entrée minimum",
+    "unit": "EUR"
    },
    {
     "name": "url",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Lien vers la fiche d'origine",
+    "unit": ""
    },
    {
     "name": "lat",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Latitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "lon",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Longitude WGS 84",
+    "unit": "degré décimal (EPSG:4326)"
    },
    {
     "name": "primary_source",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Source retenue pour les champs affichés",
+    "unit": ""
    },
    {
     "name": "sources",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Sources qui annoncent l'événement",
+    "unit": ""
    },
    {
     "name": "source_urls",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Liens vers les fiches d'origine",
+    "unit": ""
    },
    {
     "name": "source_count",
-    "type": "BIGINT"
+    "type": "BIGINT",
+    "description": "Nombre de sources",
+    "unit": "source"
    },
    {
     "name": "is_confirmed",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Annoncé par au moins deux sources",
+    "unit": ""
    },
    {
     "name": "first_seen_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Première collecte où l'élément est apparu",
+    "unit": "UTC"
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "commune_lau",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code LAU de la commune (Eurostat)",
+    "unit": ""
    },
    {
     "name": "commune_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom de la commune",
+    "unit": ""
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    }
   ],
   "sources": [
@@ -3122,6 +4075,12 @@
   "dataset": "gold_strikes_news",
   "title": "Articles de presse sur les grèves",
   "domain": "Actualité",
+  "description": "Titres et liens d'articles de presse sur les grèves au Luxembourg et chez les voisins (sans texte éditorial).",
+  "themes": [
+   "SOCI"
+  ],
+  "hvd": null,
+  "frequency": "HOURLY",
   "row_count": 148,
   "time_column": "published_at_utc",
   "coverage": {
@@ -3135,35 +4094,51 @@
   "columns": [
    {
     "name": "article_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de l'article",
+    "unit": ""
    },
    {
     "name": "title",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Titre (tronqué à 140 caractères pour les sources factual_only)",
+    "unit": ""
    },
    {
     "name": "country_code",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Code pays ISO 3166-1 alpha-2",
+    "unit": ""
    },
    {
     "name": "publisher",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Média",
+    "unit": ""
    },
    {
     "name": "url",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Lien vers la fiche d'origine",
+    "unit": ""
    },
    {
     "name": "collected_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Horodatage de la collecte par OpenLux",
+    "unit": "UTC"
    },
    {
     "name": "source_id",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
    },
    {
     "name": "published_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Date de publication par l'émetteur",
+    "unit": "UTC"
    }
   ],
   "sources": [
@@ -3182,6 +4157,12 @@
   "dataset": "gold_luxembourg_daily_context",
   "title": "Contexte quotidien par canton",
   "domain": "Synthèse",
+  "description": "Synthèse journalière par canton : météo, qualité de l'air, jours fériés, vacances et trafic.",
+  "themes": [
+   "REGI"
+  ],
+  "hvd": null,
+  "frequency": "UPDATE_CONT",
   "row_count": 1032,
   "time_column": "context_date",
   "coverage": {
@@ -3193,59 +4174,87 @@
   "columns": [
    {
     "name": "context_date",
-    "type": "DATE"
+    "type": "DATE",
+    "description": "Jour",
+    "unit": "date"
    },
    {
     "name": "canton",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Canton luxembourgeois (12 cantons)",
+    "unit": ""
    },
    {
     "name": "avg_temperature_c",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Température moyenne",
+    "unit": "°C"
    },
    {
     "name": "min_temperature_c",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Température minimale",
+    "unit": "°C"
    },
    {
     "name": "max_temperature_c",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Température maximale",
+    "unit": "°C"
    },
    {
     "name": "total_precipitation_mm",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Précipitations du jour",
+    "unit": "mm"
    },
    {
     "name": "max_wind_speed_kmh",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Vent maximal",
+    "unit": "km/h"
    },
    {
     "name": "max_european_aqi",
-    "type": "DOUBLE"
+    "type": "DOUBLE",
+    "description": "Indice EAQI maximal",
+    "unit": "EAQI"
    },
    {
     "name": "is_public_holiday",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Jour férié",
+    "unit": ""
    },
    {
     "name": "holiday_name",
-    "type": "VARCHAR"
+    "type": "VARCHAR",
+    "description": "Nom du jour férié",
+    "unit": ""
    },
    {
     "name": "is_school_holiday",
-    "type": "BOOLEAN"
+    "type": "BOOLEAN",
+    "description": "Vacances scolaires",
+    "unit": ""
    },
    {
     "name": "new_traffic_events",
-    "type": "BIGINT"
+    "type": "BIGINT",
+    "description": "Nouveaux événements trafic",
+    "unit": "événement"
    },
    {
     "name": "active_roadworks",
-    "type": "BIGINT"
+    "type": "BIGINT",
+    "description": "Chantiers actifs",
+    "unit": "chantier"
    },
    {
     "name": "computed_at_utc",
-    "type": "TIMESTAMP"
+    "type": "TIMESTAMP",
+    "description": "Calcul de la synthèse",
+    "unit": "UTC"
    }
   ],
   "sources": [
