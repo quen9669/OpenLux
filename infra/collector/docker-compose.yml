@@ -75,9 +75,32 @@ services:
     mem_limit: 128m
     depends_on: [openlux-collector]
 
+  tailscale-3d:
+    # Refonte 3D en parallèle : https://openlux-3d.<tailnet>.ts.net -> /3d du même collecteur, même API (R-02 : aucun port publié).
+    # POURQUOI : le site 3D appelle /v1, /docs, /feed.xml et /metrics en chemins absolus : on les relaie tels quels.
+    image: tailscale/tailscale:v1.104.7@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4
+    entrypoint: ["sh", "-c", "printf '%s' \"$$SERVE_JSON\" > /tmp/serve.json && exec /usr/local/bin/containerboot"]
+    restart: unless-stopped
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_HOSTNAME: openlux-3d
+      TS_USERSPACE: "true"
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_SERVE_CONFIG: /tmp/serve.json
+      SERVE_JSON: '{"TCP":{"443":{"HTTPS":true}},"Web":{"$${TS_CERT_DOMAIN}:443":{"Handlers":{"/":{"Proxy":"http://openlux-collector:8000/3d/"},"/v1":{"Proxy":"http://openlux-collector:8000/v1"},"/docs":{"Proxy":"http://openlux-collector:8000/docs"},"/openapi.json":{"Proxy":"http://openlux-collector:8000/openapi.json"},"/feed.xml":{"Proxy":"http://openlux-collector:8000/feed.xml"},"/metrics":{"Proxy":"http://openlux-collector:8000/metrics"}}}}}'
+    volumes: [openlux-tailscale-3d:/var/lib/tailscale]
+    networks: [net]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    depends_on: [openlux-collector]
+
 volumes:
   openlux-data: {}
   openlux-tailscale: {}
+  openlux-tailscale-3d: {}
   openlux-sync: {}
 
 networks:

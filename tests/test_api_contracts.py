@@ -40,6 +40,7 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
 def test_root_serves_site(client: TestClient) -> None:
     res = client.get("/")
     assert res.status_code == 200 and "OpenLux" in res.text
+    assert client.get("/3d/").text != res.text  # site 3D servi à part, sans remplacer /
 
 
 def test_datasets_catalog_is_measured(client: TestClient) -> None:
