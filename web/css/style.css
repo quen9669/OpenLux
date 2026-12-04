@@ -5,6 +5,23 @@
    Style : Épuré, statutaire, souverain, digne des ministères et institutions.
    ============================================================================= */
 
+/* POURQUOI : polices auto-hébergées (OFL-1.1, voir fonts/LICENSE.md) : aucune IP visiteur
+   transmise à Google (RGPD) et site utilisable hors ligne. Fichiers variables, sous-ensemble latin. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('../fonts/inter-latin-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+}
+
 :root {
   /* Luxembourg National Colors */
   --lux-red: #ea141d;
