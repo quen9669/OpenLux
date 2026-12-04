@@ -7,9 +7,16 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import duckdb
+import pytest
 
 from openlux.config import EndpointConfig, QualityConfig, SourceConfig
-from openlux.core.checks import dbt_validity_by_source, missing_required, run_checks, volume_drop
+from openlux.core.checks import (
+    data_age_days,
+    dbt_validity_by_source,
+    missing_required,
+    run_checks,
+    volume_drop,
+)
 from openlux.core.quality import calculate_trust_score
 
 
@@ -94,3 +101,46 @@ def test_full_page_flags_truncation() -> None:
     ok = CollectorResult("s", "SUCCESS", "primary", "h", 999, b"[]", None, "t", "t")
     run_checks(ok, QualityConfig(max_rows=999), [], {})
     assert ok.status == "SUCCESS"
+
+
+def test_data_age_days_handles_periods_and_ignores_future() -> None:
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TABLE gold_t AS SELECT * FROM (VALUES "
+        "('a', current_timestamp::TIMESTAMP - INTERVAL 2 DAY), "
+        "('a', current_timestamp::TIMESTAMP + INTERVAL 3 DAY), ('b', NULL)) t(source_id, ts)"
+    )
+    con.execute("CREATE TABLE gold_m AS SELECT 'a' AS source_id, '2020-03' AS ref, 2020 AS yr")
+    assert 1.9 < data_age_days(con, "gold_t.ts", "a") < 2.1  # la ligne future est ignorée
+    assert data_age_days(con, "gold_t.ts", "b") is None
+    assert data_age_days(con, "gold_m.ref", "a") > 365 * 5
+    assert data_age_days(con, "gold_m.yr", "a") > 365 * 5
+    assert data_age_days(con, "gold_absente.ts", "a") is None
+    with pytest.raises(ValueError):
+        data_age_days(con, "gold_t.ts; DROP TABLE x", "a")
+
+
+def test_run_checks_flags_stale_data_and_silent_feeds() -> None:
+    from openlux.core.collector import CollectorResult
+
+    con = duckdb.connect()
+    con.execute(
+        "CREATE TABLE gold_t AS SELECT 's' AS source_id, "
+        "current_timestamp::TIMESTAMP - INTERVAL 40 DAY AS ts"
+    )
+    q = QualityConfig(max_data_age_days=10, freshness_column="gold_t.ts")
+
+    def mk(st: str, rows: int = 1) -> CollectorResult:
+        return CollectorResult("s", st, "primary", "h", rows, b"[]", None, "t", "t")
+
+    stale = mk("UNCHANGED")
+    assert "figées" in run_checks(stale, q, [], {}, con)[2][0] and stale.status == "ATTENTION"
+    silent = mk("SUCCESS", rows=0)
+    assert "Flux muet" in run_checks(silent, q, [], {}, con)[2][0]
+    ok_q = QualityConfig(max_data_age_days=60, freshness_column="gold_t.ts")
+    quiet = mk("SUCCESS", rows=0)  # 0 ligne mais flux actif récemment : légitime
+    assert run_checks(quiet, ok_q, [], {}, con)[2] == [] and quiet.status == "SUCCESS"
+    unk_q = QualityConfig(max_data_age_days=10, freshness_column="gold_t.nope")
+    assert "inconnu" in run_checks(mk("SUCCESS"), unk_q, [], {}, con)[2][0]
+    failed = mk("ERROR")
+    assert run_checks(failed, q, [], {}, con)[2] == [] and failed.status == "ERROR"

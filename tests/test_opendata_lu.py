@@ -120,3 +120,15 @@ def test_derived_table_inherits_parent_sources(tmp_path: Path) -> None:
             )
     events = next(d for d in build_catalog(gold) if d["dataset"] == "gold_events")
     assert [s["source_id"] for s in events["sources"]] == ["events_rockhal"]
+
+
+def test_dcat_licence_for_mixed_sources() -> None:
+    from openlux.publish.dcat import _rights
+
+    def mk(*lic: str) -> dict:
+        return {"sources": [{"license_spdx": x} for x in lic]}
+
+    mixed = _rights(mk("CC0-1.0", "CC-BY-4.0"))
+    assert mixed["dct:license"]["@id"].endswith("licence/CC_BY_4_0") and "dct:rights" in mixed
+    assert "dct:license" not in _rights(mk("CC-BY-4.0", "unspecified"))
+    assert "dct:license" not in _rights(mk("ODbL-1.0", "CC0-1.0"))

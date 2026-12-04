@@ -1,5 +1,5 @@
 -- Chaque table Gold respecte sa clé métier (GOLD_KEYS, core/gold.py) : 0 ligne attendue
-SELECT 'gold_weather_observations' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_weather_observations') }} GROUP BY station_id, observed_at_utc HAVING COUNT(*) > 1
+SELECT 'gold_weather_observations' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_weather_observations') }} GROUP BY COALESCE(CAST(location_index AS VARCHAR), station_id), observed_at_utc HAVING COUNT(*) > 1
 UNION ALL
 SELECT 'gold_air_quality' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_air_quality') }} GROUP BY station_id, observed_at_utc, pollutant HAVING COUNT(*) > 1
 UNION ALL

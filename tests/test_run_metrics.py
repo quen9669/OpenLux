@@ -79,7 +79,8 @@ def test_metrics_expose_totals_cause_and_gold(tmp_path) -> None:
         ("ERROR", 0, 0, 80),
     )
     con.execute(
-        "COPY (SELECT 'k' AS station_id, 1 AS observed_at_utc UNION ALL SELECT 'k', 1) "
+        "COPY (SELECT 'k' AS station_id, NULL::INT AS location_index, 1 AS observed_at_utc "
+        "UNION ALL SELECT 'k', NULL, 1) "
         f"TO '{tmp_path / 'gold_weather_observations.parquet'}' (FORMAT PARQUET)"
     )
     src = {"src_a": next(iter(load_sources_config().values()))}

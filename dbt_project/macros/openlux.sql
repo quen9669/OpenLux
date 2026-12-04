@@ -58,3 +58,7 @@
     FROM _base b
     LEFT JOIN _near n ON b.lat = n.lat AND b.lon = n.lon
 {% endmacro %}
+
+
+{# Clé de rapprochement des noms de commune : minuscules, sans accents ni ponctuation. #}
+{% macro name_key(col) %}REGEXP_REPLACE(LOWER(STRIP_ACCENTS({{ col }})), '[^a-z]', '', 'g'){% endmacro %}

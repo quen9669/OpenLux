@@ -6,6 +6,19 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Fixed (audit qualité du 04/12/2026)
+- Météo : Luxembourg et Capellen ne s'écrasent plus (clé Gold = point demandé) et l'archive ne double plus la prévision.
+- Fusion Gold déterministe : à égalité de collecte, la ligne recalculée l'emporte (cause des `source_id` vides de `gold_traffic_flow`).
+- Prix logement et chômage : toutes les communes rattachées à un LAU via le référentiel des alias (communes fusionnées, graphies) ; permis de bâtir sur les 12 cantons (`area_scope`).
+
+### Added (audit qualité du 04/12/2026)
+- Alertes « données figées » et « flux muet » (`max_data_age_days`, `freshness_column`) sur 24 sources.
+- `gold_statec_series` : colonnes `unit` et `period_start`.
+- DCAT : `dct:license` CC-BY 4.0 pour les tables CC0 + CC-BY, URI en https (`OPENLUX_PUBLIC_URL`).
+
+### Changed
+- Collecteur : `mem_limit` 3g (pic mesuré à 2 GiB).
+
 ### Added
 - Tests dbt de plausibilité (warn) : tests génériques `in_range` et `not_above`, saut de hauteur d'eau, `source_id` non nul ; 8 événements echo.lu dont la fin précède le début sont signalés.
 - Catalogue DCAT-AP 3.0 + HVD : `/catalog.jsonld` (31 `dcat:Dataset`, distributions Parquet/CSV/GeoJSON, `dcat:DataService`, thèmes et vocabulaires UE), `/datapackage.json`, `/v1/datasets/{id}` ; métadonnées éditoriales déclaratives dans `config/catalog.toml`.

@@ -13,6 +13,8 @@ services:
     environment:
       JCDECAUX_API_KEY: ${JCDECAUX_API_KEY:-}   # absente : backup GBFS public
       HEALTHCHECKS_URL: ${HEALTHCHECKS_URL:-}   # ping Healthchecks.io après chaque run (coffre)
+      # POURQUOI : derrière Tailscale serve la requête arrive en http ; les URI DCAT doivent être en https
+      OPENLUX_PUBLIC_URL: ${OPENLUX_PUBLIC_URL:-https://openlux.tailcbbd58.ts.net}
     volumes: [openlux-data:/app/data]
     networks: [net, obs-net]
     user: "10001:10001"
@@ -20,7 +22,8 @@ services:
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 2g
+    # POURQUOI : pic mesuré à 2 GiB (plafond) avec 1 OOM sur 7 jours (audit du 2026-12-04)
+    mem_limit: 3g
     healthcheck:
       # /health répond 503 si "arrete" ; datapackage.json n'est réécrit que par un run réussi
       test: ["CMD-SHELL", "python -c \"import urllib.request as u;u.urlopen('http://localhost:8000/health')\""]
