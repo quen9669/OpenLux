@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenLux Hub — Portail Spatial 3D &amp; Données Ouvertes du Luxembourg</title>
+  <meta name="description" content="Portail indépendant de données ouvertes du Luxembourg unifiant des sources publiques vérifiées : tables Gold Parquet ZSTD, Zero-PII RGPD, DCAT-AP 3.0, HVD UE 2023/138, 100 communes &amp; 12 cantons.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenLux Hub — Portail Spatial 3D &amp; Données Ouvertes du Luxembourg">
+  <meta property="og:description" content="Tables Gold Parquet ZSTD issues de sources publiques vérifiées du Luxembourg : Zero-PII, licences SPDX explicites, DCAT-AP 3.0, HVD UE 2023/138, API REST &amp; FastMCP.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/atom+xml" title="OpenLux : nouveautés" href="/feed.xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Aller au contenu principal</a>
+
+  <div class="lux-hairline" aria-hidden="true">
+    <span class="lux-hairline-red"></span>
+    <span class="lux-hairline-white"></span>
+    <span class="lux-hairline-blue"></span>
+  </div>
+
+  <canvas id="antigravityCanvas" class="antigravity-canvas" aria-hidden="true"></canvas>
+
+  <!-- HEADER SPATIAL FLOTTANT -->
+  <header class="spatial-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand-trigger" href="#accueil" onclick="navigateTo('accueil');return false;" aria-label="OpenLux Hub, retour à l'aperçu">
+        <span class="brand-emblem" aria-hidden="true">
+          <span class="flag-stripe flag-red"></span>
+          <span class="flag-stripe flag-white"></span>
+          <span class="flag-stripe flag-blue"></span>
+          <span class="brand-shield">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 2L4 5.5v5.2c0 5.05 3.41 9.77 8 10.95 4.59-1.18 8-5.9 8-10.95V5.5L12 2zm-1.4 13.4l-3.2-3.2 1.15-1.15 2.05 2.04 4.85-4.85 1.15 1.16-6 6z"/>
+            </svg>
+          </span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">OpenLux <span class="brand-accent">Hub</span></span>
+          <span class="brand-sub">Luxembourg · Open Data</span>
+        </span>
+      </a>
+
+      <nav class="nav-pills" role="tablist" aria-label="Navigation principale">
+        <button type="button" class="nav-pill active" id="tab-accueil" data-view="accueil" role="tab" aria-controls="view-accueil" aria-selected="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Aperçu</span>
+        </button>
+        <button type="button" class="nav-pill" id="tab-donnees" data-view="donnees" role="tab" aria-controls="view-donnees" aria-selected="false" tabindex="-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span>Catalogue</span>
+          <span class="nav-count" id="navDatasetCount">–</span>
+        </button>
+        <button type="button" class="nav-pill" id="tab-confiance" data-view="confiance" role="tab" aria-controls="view-confiance" aria-selected="false" tabindex="-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Confiance</span>
+        </button>
+        <button type="button" class="nav-pill" id="tab-monitoring" data-view="monitoring" role="tab" aria-controls="view-monitoring" aria-selected="false" tabindex="-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Supervision</span>
+          <span class="nav-dot" id="navHealthDot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="nav-pill" id="tab-api" data-view="api" role="tab" aria-controls="view-api" aria-selected="false" tabindex="-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>API</span>
+        </button>
+        <button type="button" class="nav-pill" id="tab-decisions" data-view="decisions" role="tab" aria-controls="view-decisions" aria-selected="false" tabindex="-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Architecture</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="cmdPaletteBtn" aria-label="Ouvrir la recherche globale (Ctrl+K ou Cmd+K)" title="Recherche globale (⌘K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="cmd-label">Rechercher</span>
+          <kbd class="cmd-kbd">⌘K</kbd>
+        </button>
+        <div id="headerStatusBadge" class="header-status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Chargement…</span>
+        </div>
+        <button type="button" class="btn-icon" id="motionToggleBtn" title="Mettre en pause ou relancer l'animation 3D" aria-label="Basculer l'animation du champ 3D" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>
+        </button>
+        <button type="button" class="btn-icon" id="themeToggleBtn" title="Basculer le thème clair ou sombre" aria-label="Basculer le thème clair ou sombre">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-stage" id="mainContent" tabindex="-1">
+
+    <!-- ================= VUE 1 : APERÇU SPATIAL 3D ================= -->
+    <section class="view-panel active" id="view-accueil" role="tabpanel" aria-labelledby="tab-accueil" tabindex="-1">
+
+      <!-- Hero Antigravity -->
+      <div class="hero-spatial">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>PORTAIL OPEN DATA INDÉPENDANT · NORMES UE (DCAT-AP 3.0 &amp; HVD)</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Les données du <span class="headline-lux">Grand&#8209;Duché</span>,<br>
+          prêtes pour la <span class="headline-ai">production&nbsp;IA&nbsp;&amp;&nbsp;3D</span>.
+        </h1>
+
+        <div class="kinetic-ticker" id="kineticTicker" aria-live="polite">
+          <span>Parquet ZSTD · DCAT-AP 3.0 · HVD UE 2023/138 · 100 communes &amp; 12 cantons · Zero-PII</span>
+        </div>
+
+        <p class="hero-subcopy">
+          OpenLux Hub est un portail indépendant et non commercial qui unifie des sources publiques vérifiées du Luxembourg.
+          Chaque table Gold est livrée en <strong>Parquet ZSTD</strong>, nettoyée en amont (<strong>Zero-PII RGPD</strong>), documentée colonne par colonne avec son unité, alignée sur le règlement européen <strong>HVD 2023/138</strong> et interrogeable en lecture seule via <strong>DuckDB</strong>, <strong>REST</strong> ou <strong>FastMCP</strong> — vérifiable de façon autonome, sans inscription ni contact préalable.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary btn-magnetic" onclick="navigateTo('donnees')">
+            <span>Explorer le catalogue</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <button type="button" class="btn btn-gov btn-magnetic" onclick="navigateTo('confiance')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Centre de Confiance DPO / CISO</span>
+          </button>
+          <button type="button" class="btn btn-secondary btn-magnetic" onclick="navigateTo('api')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>API, DCAT-AP &amp; FastMCP</span>
+          </button>
+        </div>
+
+        <div class="standards-ribbon" aria-label="Garanties techniques et réglementaires">
+          <span class="std-chip"><span class="std-dot gov" aria-hidden="true"></span>RGPD Zero-PII · 0 Cookie</span>
+          <span class="std-chip"><span class="std-dot blue" aria-hidden="true"></span>DCAT-AP 3.0 · HVD UE 2023/138</span>
+          <span class="std-chip"><span class="std-dot" aria-hidden="true"></span>WGS84 · EPSG:4326</span>
+          <span class="std-chip"><span class="std-dot gov" aria-hidden="true"></span>Factual-Only EU AI Act</span>
+          <span class="std-chip"><span class="std-dot blue" aria-hidden="true"></span>Parquet ZSTD &amp; ETag</span>
+        </div>
+      </div>
+
+      <!-- Jumeau Numérique 3D du Luxembourg -->
+      <section class="twin-stage-wrap" aria-label="Jumeau numérique 3D du Luxembourg">
+        <div class="twin-toolbar">
+          <div class="twin-mode-group" role="group" aria-label="Modes du jumeau numérique 3D">
+            <button type="button" class="twin-mode-btn active" data-twin-mode="territory">Territoire · 100 Communes</button>
+            <button type="button" class="twin-mode-btn" data-twin-mode="streams">Flux Temps Réel 3D</button>
+            <button type="button" class="twin-mode-btn" data-twin-mode="medallion">Couches Medallion 3D</button>
+            <button type="button" class="twin-mode-btn" data-twin-mode="hvd">HVD · Haute Valeur UE</button>
+          </div>
+          <div class="twin-zoom-group" aria-label="Contrôles de caméra 3D">
+            <button type="button" class="btn-icon btn-sm" id="twinZoomOut" title="Zoom arrière" aria-label="Zoom arrière sur la scène 3D">&minus;</button>
+            <button type="button" class="btn-icon btn-sm" id="twinZoomIn" title="Zoom avant" aria-label="Zoom avant sur la scène 3D">+</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="twinReset">Réinitialiser</button>
+          </div>
+        </div>
+
+        <div class="twin-stage-grid">
+          <div class="twin-canvas-box">
+            <canvas id="lux3dCanvas" aria-label="Modèle 3D interactif des 100 communes et 12 cantons du Luxembourg"></canvas>
+            <div class="twin-caption-bar">
+              <span id="twinModeCaption">Maillage géodésique WGS84 (EPSG:4326) · 100 communes LAU &amp; 12 chefs-lieux de canton. Glissez pour orbiter, cliquez un canton pour l'inspecter.</span>
+            </div>
+            <div class="twin-tooltip" id="twinTooltip" role="status" aria-live="polite"></div>
+          </div>
+
+          <aside class="twin-inspector" aria-label="Inspecteur territorial par canton">
+            <div class="insp-header">
+              <span class="insp-eyebrow">INSPECTEUR CANTONAL WGS84</span>
+              <h2 class="insp-title" id="inspCantonName">Luxembourg</h2>
+              <p class="insp-meta" id="inspCantonMeta">Chef-lieu Luxembourg · Canton central</p>
+            </div>
+
+            <div class="insp-metrics-pair">
+              <div class="insp-mini-card">
+                <span class="insp-mini-lbl">Communes LAU</span>
+                <strong class="mono" id="inspCommuneCount">11</strong>
+              </div>
+              <div class="insp-mini-card">
+                <span class="insp-mini-lbl">Centroïde WGS84</span>
+                <strong class="mono" id="inspCoords">49.6116, 6.1319</strong>
+              </div>
+            </div>
+
+            <div class="insp-live-box">
+              <div class="insp-live-head">
+                <span>Signaux &amp; couverture locale</span>
+                <span class="insp-live-badge" id="inspLiveStatus">En attente…</span>
+              </div>
+              <div class="insp-live-body" id="inspLiveBody">
+                Sélectionnez un canton dans la scène 3D ou ci-dessous pour afficher les communes rattachées et les datasets territoriaux correspondants.
+              </div>
+            </div>
+
+            <div class="insp-communes-wrap">
+              <div class="insp-subhead">Communes rattachées</div>
+              <div class="insp-commune-list" id="inspCommuneList"></div>
+            </div>
+
+            <div class="insp-cantons-wrap">
+              <div class="insp-subhead">12 Cantons du Grand-Duché</div>
+              <div class="canton-pills-grid" id="cantonPillsGrid"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 4 KPIs Mesurés -->
+      <section class="kpi-bento-grid" aria-label="Indicateurs mesurés du catalogue">
+        <article class="kpi-card">
+          <div class="kpi-value mono" id="statTables">–</div>
+          <h2 class="kpi-label">Tables Gold</h2>
+          <p class="kpi-detail" id="statRows">Chargement des volumes Parquet ZSTD…</p>
+        </article>
+        <article class="kpi-card kpi-blue">
+          <div class="kpi-value mono" id="statHvd">–</div>
+          <h2 class="kpi-label">Jeux HVD</h2>
+          <p class="kpi-detail">Règlement d'exécution UE 2023/138, 5 catégories</p>
+        </article>
+        <article class="kpi-card kpi-gov">
+          <div class="kpi-value mono" id="statCommercial">–</div>
+          <h2 class="kpi-label">Prêts Usage Commercial</h2>
+          <p class="kpi-detail">Licence SPDX explicite + <code>commercial_use_safe</code></p>
+        </article>
+        <article class="kpi-card kpi-red">
+          <div class="kpi-value mono">0</div>
+          <h2 class="kpi-label">Données Personnelles (PII)</h2>
+          <p class="kpi-detail"><span id="statSources">–</span> sources publiques vérifiées (SHA-256)</p>
+        </article>
+      </section>
+
+      <!-- Parcours Rapide par Profil Entreprise -->
+      <section class="section-block" aria-labelledby="personaHeading">
+        <div class="section-head">
+          <span class="section-eyebrow">VÉRIFICATION AUTONOME B2B</span>
+          <h2 class="section-title" id="personaHeading">Parcours rapide par profil entreprise</h2>
+          <p class="section-desc">Accédez directement aux preuves techniques, registres de conformité et filtres adaptés à votre rôle, sans inscription ni échange commercial.</p>
+        </div>
+
+        <div class="persona-grid">
+          <button type="button" class="persona-card" onclick="openPersonaFlow('dpo')">
+            <span class="persona-tag gov">DPO · RGPD</span>
+            <h3 class="persona-title">Conformité &amp; Vie Privée</h3>
+            <p class="persona-text">0 cookie, 0 CDN tiers, Uvicorn <code>access_log=False</code>, sanitizer Zero-PII en amont et retrait garanti sous 48 h.</p>
+            <span class="persona-cta">Vérifier les garanties DPO &rarr;</span>
+          </button>
+
+          <button type="button" class="persona-card" onclick="openPersonaFlow('ciso')">
+            <span class="persona-tag blue">CISO · AppSec</span>
+            <h3 class="persona-title">Surface d'attaque minimale</h3>
+            <p class="persona-text">API lecture seule <code>GET/HEAD/OPTIONS</code>, DuckDB <code>:memory:</code>, whitelist Gold anti-SQLi, <code>cap_drop: ALL</code>, 7 deps Python.</p>
+            <span class="persona-cta">Auditer la posture sécurité &rarr;</span>
+          </button>
+
+          <button type="button" class="persona-card" onclick="openPersonaFlow('legal')">
+            <span class="persona-tag">Juridique · Achats</span>
+            <h3 class="persona-title">Licences &amp; Réutilisation</h3>
+            <p class="persona-text">Licence SPDX tracée par <code>source_id</code>, filtre 1-clic « Usage commercial vérifié », transparence <code>dct:license</code> vs <code>dct:rights</code>.</p>
+            <span class="persona-cta">Filtrer les jeux commerciaux &rarr;</span>
+          </button>
+
+          <button type="button" class="persona-card" onclick="openPersonaFlow('data')">
+            <span class="persona-tag blue">Data Science · IA</span>
+            <h3 class="persona-title">Production &amp; Agents</h3>
+            <p class="persona-text">Parquet ZSTD, dictionnaire de 405 colonnes + unités, API REST + ETag/304, GeoJSON, notebooks Jupyter &amp; serveur FastMCP.</p>
+            <span class="persona-cta">Ouvrir le Playground &amp; SDK &rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Constellation des domaines Gold -->
+      <section class="section-block" aria-labelledby="domainsHeading">
+        <div class="section-head">
+          <span class="section-eyebrow">CARTOGRAPHIE SECTORIELLE</span>
+          <h2 class="section-title" id="domainsHeading">Constellation des domaines Gold</h2>
+          <p class="section-desc">Cliquez sur un domaine pour ouvrir directement les tables Parquet associées dans le catalogue.</p>
+        </div>
+        <div class="domain-bento-grid" id="domainBentoGrid">
+          <!-- Peuplé dynamiquement depuis le catalogue mesuré -->
+        </div>
+      </section>
+
+      <!-- Pipeline Medallion 3D Isométrique -->
+      <section class="section-block medallion-section" aria-labelledby="medallionHeading">
+        <div class="section-head">
+          <span class="section-eyebrow">TRAÇABILITÉ DÉTERMINISTE &amp; REJEU OFFLINE</span>
+          <h2 class="section-title" id="medallionHeading">Pipeline Medallion 3D de bout en bout (8 étapes)</h2>
+          <p class="section-desc">Chaque ligne publiée est reproductible hors-ligne par <code>uv run openlux rebuild</code> depuis les archives Bronze et la transformation SQL dbt.</p>
+        </div>
+
+        <div class="medallion-split">
+          <div class="iso-stack" id="isoStack" aria-label="Pile isométrique des 3 couches Bronze, Silver et Gold">
+            <div class="iso-layer iso-gold" data-layer="gold">
+              <span class="iso-badge">GOLD</span>
+              <strong>Parquet ZSTD atomique (<code>os.replace</code>)</strong>
+              <span>Fusion incrémentale <code>GOLD_KEYS</code> · DCAT-AP 3.0 · DuckDB <code>:memory:</code></span>
+            </div>
+            <div class="iso-layer iso-silver" data-layer="silver">
+              <span class="iso-badge">SILVER · dbt</span>
+              <strong>Modèles SQL &amp; tests d'intégrité</strong>
+              <span>100 communes LAU · WGS84 EPSG:4326 · test anti-PII bloquant</span>
+            </div>
+            <div class="iso-layer iso-bronze" data-layer="bronze">
+              <span class="iso-badge">BRONZE</span>
+              <strong>Archives immuables <code>.json.gz</code></strong>
+              <span>Sanitizer Zero-PII amont · Factual-Only &le; 140 car. · hash SHA-256</span>
+            </div>
+          </div>
+
+          <div class="pipeline-rail-wrap">
+            <div class="pipeline-steps-rail" id="pipelineStepsRail" role="tablist" aria-label="Étapes du pipeline de données">
+              <button type="button" class="pipe-step-btn active" data-step="0" role="tab" aria-selected="true" aria-controls="pipelineStepCard">1. Ingestion HTTP</button>
+              <button type="button" class="pipe-step-btn" data-step="1" role="tab" aria-selected="false" aria-controls="pipelineStepCard" tabindex="-1">2. Sanitizer Zero-PII</button>
+              <button type="button" class="pipe-step-btn" data-step="2" role="tab" aria-selected="false" aria-controls="pipelineStepCard" tabindex="-1">3. Bronze .gz</button>
+              <button type="button" class="pipe-step-btn" data-step="3" role="tab" aria-selected="false" aria-controls="pipelineStepCard" tabindex="-1">4. Hash SHA-256</button>
+              <button type="button" class="pipe-step-btn" data-step="4" role="tab" aria-selected="false" aria-controls="pipelineStepCard" tabindex="-1">5. Staging dbt</button>
+              <button type="button" class="pipe-step-btn" data-step="5" role="tab" aria-selected="false" aria-controls="pipelineStepCard" tabindex="-1">6. Tests &amp; Anti-PII</button>
+              <button type="button" class="pipe-step-btn" data-step="6" role="tab" aria-selected="false" aria-controls="pipelineStepCard" tabindex="-1">7. Parquet os.replace</button>
+              <button type="button" class="pipe-step-btn" data-step="7" role="tab" aria-selected="false" aria-controls="pipelineStepCard" tabindex="-1">8. REST / FastMCP / EU</button>
+            </div>
+            <div class="pipeline-step-card" id="pipelineStepCard" role="tabpanel" aria-live="polite">
+              <div class="pipe-card-top">
+                <span class="pipe-step-num">Étape 1 / 8</span>
+                <span class="pipe-step-layer">Couche Ingestion</span>
+              </div>
+              <h3>Ingestion atomique par flux HTTP</h3>
+              <p>Chaque entrée <code>[[sources]]</code> de <code>config/sources.toml</code> déclenche un flux HTTP atomique (JSON, XML DATEX II, CAP 1.2, GTFS, SDMX, XLSX, GML ou RSS), sans clé obligatoire : si un secret manque, la source bascule sur le backup ou passe en <code>NOT_TESTED</code>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= VUE 2 : CATALOGUE DE DONNÉES ================= -->
+    <section class="view-panel" id="view-donnees" role="tabpanel" aria-labelledby="tab-donnees" tabindex="-1">
+      <div class="view-header">
+        <span class="section-eyebrow">DATA MARTS GOLD CERTIFIÉS · DCAT-AP 3.0 &amp; HVD</span>
+        <h2 class="view-title">Catalogue des tables Gold</h2>
+        <p class="view-subtitle">
+          Chaque fiche indique ses sources réelles (URL, licence SPDX, nature <code>official</code>, <code>model</code>, <code>community</code> ou <code>press</code>), sa couverture temporelle mesurée, son thème UE, sa catégorie HVD et son dictionnaire de colonnes.
+        </p>
+      </div>
+
+      <div class="catalog-glass-toolbar">
+        <div class="catalog-search-row">
+          <div class="catalog-search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" class="catalog-search-input" id="catalogSearchInput" aria-label="Rechercher dans le catalogue" placeholder="Rechercher par tables, domaines, sources ou colonnes (ex: CITA, STATEC, MeteoLux, temperature_c, HVD)…">
+          </div>
+          <div class="quick-toggles-group">
+            <button type="button" class="toggle-chip" id="toggleHvdOnly" aria-pressed="false">
+              <span class="chip-badge hvd">HVD</span>
+              <span>HVD UE 2023/138</span>
+            </button>
+            <button type="button" class="toggle-chip" id="toggleCommercialOnly" aria-pressed="false">
+              <span class="chip-badge comm">&#10003;</span>
+              <span>Usage commercial vérifié</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-filters-row">
+          <div class="filter-pills-row" id="domainFilters" role="group" aria-label="Filtrer par domaine">
+            <button type="button" class="filter-btn-pill active" aria-pressed="true" onclick="setDomainFilter('all', this)">Tous les domaines</button>
+          </div>
+        </div>
+
+        <div class="catalog-selects-row">
+          <div class="select-field">
+            <label for="themeFilter">Thème UE (DCAT)</label>
+            <select id="themeFilter" class="glass-select">
+              <option value="all">Tous les thèmes UE</option>
+              <option value="ENVI">ENVI — Environnement</option>
+              <option value="TRAN">TRAN — Transports</option>
+              <option value="ECON">ECON — Économie &amp; Finances</option>
+              <option value="REGI">REGI — Régions &amp; Villes</option>
+              <option value="SOCI">SOCI — Population &amp; Société</option>
+              <option value="GOVE">GOVE — Gouvernement &amp; Secteur public</option>
+              <option value="ENER">ENER — Énergie</option>
+              <option value="HEAL">HEAL — Santé</option>
+              <option value="EDUC">EDUC — Éducation &amp; Culture</option>
+              <option value="JUST">JUST — Justice &amp; Sécurité civile</option>
+            </select>
+          </div>
+
+          <div class="select-field">
+            <label for="freqFilter">Fréquence (DCAT)</label>
+            <select id="freqFilter" class="glass-select">
+              <option value="all">Toutes les fréquences</option>
+              <option value="CONTINUOUS">Temps réel / Continu (&le; 15 min)</option>
+              <option value="HOURLY">Horaire</option>
+              <option value="DAILY">Quotidienne</option>
+              <option value="MONTHLY">Mensuelle</option>
+              <option value="ANNUAL">Annuelle</option>
+              <option value="IRREGULAR">Irrégulière</option>
+            </select>
+          </div>
+
+          <div class="select-field">
+            <label for="originFilter">Nature (<code>data_origin</code>)</label>
+            <select id="originFilter" class="glass-select">
+              <option value="all">Toutes origines</option>
+              <option value="official">official — Producteur public</option>
+              <option value="model">model — Modèle numérique (ERA5 / CAMS)</option>
+              <option value="community">community — Communautaire / Collaboratif</option>
+              <option value="press">press — Titres factuels presse</option>
+            </select>
+          </div>
+
+          <div class="select-field">
+            <label for="sortCatalog">Trier par</label>
+            <select id="sortCatalog" class="glass-select">
+              <option value="rows_desc">Volume décroissant (lignes)</option>
+              <option value="alpha">Nom alphabétique (A &rarr; Z)</option>
+              <option value="hvd_first">Jeux HVD UE en premier</option>
+              <option value="recent">Collecte la plus récente</option>
+            </select>
+          </div>
+
+          <div class="catalog-actions-end">
+            <a class="btn btn-secondary btn-sm" id="btnRequestDataset" href="https://github.com/quen9669/OpenLux/issues/new" target="_blank" rel="noopener">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Demander un jeu</span>
+            </a>
+            <span class="mono catalog-count-pill" id="catalogCount">Chargement…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="datamarts-grid" id="datamartsGrid">
+        <!-- Rendu dynamique JS -->
+      </div>
+    </section>
+
+    <!-- ================= VUE 3 : CENTRE DE CONFIANCE ENTREPRISE ================= -->
+    <section class="view-panel" id="view-confiance" role="tabpanel" aria-labelledby="tab-confiance" tabindex="-1">
+      <div class="view-header">
+        <span class="section-eyebrow gov">CONFORMITÉ AUTONOME · DPO, CISO, JURIDIQUE &amp; EU AI ACT</span>
+        <h2 class="view-title">Centre de Confiance Entreprise</h2>
+        <p class="view-subtitle">
+          Toutes les garanties RGPD, AppSec, licences SPDX et limites connues sont exposées en clair et vérifiables dans le code source ouvert, sans formulaire ni contact préalable.
+        </p>
+      </div>
+
+      <!-- 3 KPIs Trust mesurés -->
+      <div class="trust-kpi-grid">
+        <article class="kpi-card kpi-gov">
+          <div class="kpi-value mono" id="trustCommercialCount">–</div>
+          <h3 class="kpi-label">Jeux Prêts Usage Commercial</h3>
+          <p class="kpi-detail">Tables dont toutes les sources ont une licence explicite et <code>commercial_use_safe = true</code></p>
+        </article>
+        <article class="kpi-card kpi-blue">
+          <div class="kpi-value mono" id="trustHvdCount">–</div>
+          <h3 class="kpi-label">Jeux HVD UE 2023/138</h3>
+          <p class="kpi-detail">Catégories Haute Valeur déclarées en JSON-LD (<code>http://data.europa.eu/bna/</code>)</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-value mono" id="trustColumnDictCount">–</div>
+          <h3 class="kpi-label">Colonnes Documentées</h3>
+          <p class="kpi-detail">Dictionnaire centralisé dans <code>config/catalog.toml</code> avec description et unité physique</p>
+        </article>
+      </div>
+
+      <!-- Blocs DPO & CISO côte à côte -->
+      <div class="trust-pillars-grid">
+        <!-- DPO & RGPD -->
+        <article class="trust-card" id="trustDpoSection">
+          <div class="trust-card-head">
+            <span class="trust-badge gov">DPO · RGPD &amp; Vie Privée</span>
+            <h3>Zero-PII, Zéro Cookie &amp; Transparence</h3>
+          </div>
+          <ul class="trust-checklist">
+            <li><strong>0 cookie, 0 traceur :</strong> aucun outil de mesure d'audience ni pixel tiers. Seul le choix de thème est stocké localement dans <code>localStorage</code>.</li>
+            <li><strong>Polices auto-hébergées (OFL-1.1) :</strong> <code>Inter</code> et <code>JetBrains Mono</code> sont servies depuis <code>web/fonts/</code> — aucun appel vers Google Fonts ni CDN externe, aucune IP transmise à des tiers.</li>
+            <li><strong>Journaux sans IP visiteur :</strong> l'API Uvicorn tourne avec <code>access_log=False</code> (aucune adresse IP client enregistrée dans les logs applicatifs).</li>
+            <li><strong>Sanitizer amont + test dbt bloquant :</strong> suppression récursive des e-mails et téléphones avant l'écriture Bronze, doublée d'un test dbt bloquant toute publication Gold contenant une PII.</li>
+            <li><strong>Limites honnêtes (identifiants indirects) :</strong> certaines données publiques peuvent se rapporter indirectement à une personne (indicatif d'aéronef <code>callsign</code> ADS-B, nom d'un lieu ou d'un organisateur culturel).</li>
+            <li><strong>Droits RGPD &amp; CNPD :</strong> accès, rectification et effacement garantis via <a href="legal.html#contact">la page Contact</a> ; recours possible auprès de la <a href="https://cnpd.public.lu" target="_blank" rel="noopener">CNPD (cnpd.public.lu)</a>.</li>
+          </ul>
+
+          <div class="takedown-box">
+            <h4>Garantie de retrait sous 48 heures (<a href="legal.html#retrait">procédure complète</a>)</h4>
+            <ol>
+              <li>Accusé de réception sous 48 heures ouvrées sur simple mention du jeu, du <code>source_id</code> ou de la ligne.</li>
+              <li>Désactivation de la source et purge des lignes concernées dans les tables publiées sous le même délai.</li>
+              <li>Consignation publique et anonyme du retrait dans le journal des décisions du dépôt.</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- CISO & AppSec -->
+        <article class="trust-card" id="trustCisoSection">
+          <div class="trust-card-head">
+            <span class="trust-badge blue">CISO · AppSec &amp; Durcissement</span>
+            <h3>Architecture Lecture Seule &amp; Chaîne Minimale</h3>
+          </div>
+          <ul class="trust-checklist">
+            <li><strong>CORS strictement lecture seule :</strong> méthodes autorisées limitées à <code>GET</code>, <code>HEAD</code> et <code>OPTIONS</code> ; aucune route d'écriture exposée.</li>
+            <li><strong>DuckDB <code>:memory:</code> &amp; anti-SQLi :</strong> validation systématique du nom de table contre la whitelist du registre Gold (<code>get_gold_table_path</code>), puis paramètres SQL liés par <code>?</code> (zéro f-string SQL sur entrée utilisateur).</li>
+            <li><strong>Atomicité disque <code>os.replace()</code> :</strong> écriture temporaire dans <code>data/gold/.tmp/</code> puis bascule POSIX atomique pour éviter toute lecture partielle ou corruption.</li>
+            <li><strong>Cache HTTP &amp; validation ETag :</strong> ETag faible calculé sur taille + <code>mtime_ns</code> et réponses <code>304 Not Modified</code> ; routes live (<code>/health</code>, <code>/v1/status</code>) en <code>Cache-Control: no-cache</code>.</li>
+            <li><strong>Surface de dépendances ultra-réduite :</strong> 7 dépendances Python runtime (<code>httpx</code>, <code>pydantic</code>, <code>duckdb</code>, <code>dbt-duckdb</code>, <code>beautifulsoup4</code>, <code>fastapi</code>, <code>fastmcp</code>), 0 dépendance npm, 0 bundler JS.</li>
+            <li><strong>Durcissement conteneur &amp; tests offline :</strong> exécution sans privilèges (<code>cap_drop: ALL</code> sur le collecteur VPS Coolify) et <strong>112+ tests offline déterministes</strong> (<code>httpx.MockTransport</code>, fixtures anonymisées).</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Matrice SPDX & Usage Commercial -->
+      <section class="trust-card license-matrix-card" aria-labelledby="licenseMatrixTitle">
+        <div class="trust-card-head">
+          <span class="trust-badge">Juridique · SPDX &amp; DCAT-AP 3.0</span>
+          <h3 id="licenseMatrixTitle">Matrice des licences SPDX &amp; maturité commerciale</h3>
+        </div>
+        <p class="trust-note">
+          Conformément à l'ADR-008, lorsqu'une table Gold consolide des sources partageant une licence unique connue, son graphe DCAT-AP déclare <code>dct:license</code>. Lorsqu'une table agrège des licences hétérogènes ou contient une source <code>unspecified</code>, sa distribution expose <code>dct:rights</code> listant chaque licence par <code>source_id</code>.
+          Consulter le registre détaillé : <a href="https://github.com/quen9669/OpenLux/blob/main/docs/LICENCES_A_QUALIFIER.md" target="_blank" rel="noopener">docs/LICENCES_A_QUALIFIER.md &nearr;</a>
+        </p>
+
+        <div class="license-bar-wrap" aria-label="Répartition proportionnelle des licences">
+          <div class="license-bar" id="trustLicenseBar"></div>
+          <div class="license-legend" id="trustLicenseLegend"></div>
+        </div>
+
+        <div class="license-split-grid">
+          <div class="table-scroll-wrap">
+            <table class="trust-table">
+              <thead>
+                <tr>
+                  <th>Licence SPDX / Statut</th>
+                  <th>Sources</th>
+                  <th>Tables Gold</th>
+                  <th>Usage commercial</th>
+                </tr>
+              </thead>
+              <tbody id="trustLicenseTableBody">
+                <!-- Peuplé dynamiquement -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mixed-licenses-panel">
+            <h4>Sources à qualifier / usage mixte (<code>dct:rights</code>)</h4>
+            <p class="small-muted">Sources publiques dont la licence explicite reste à qualifier ou réservée à un usage non commercial (<code>commercial_use_safe = false</code>) :</p>
+            <div id="trustMixedList" class="mixed-list">
+              <!-- Peuplé dynamiquement -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bac à sable interactif Zero-PII & Factual-Only -->
+      <section class="trust-card sandbox-card" aria-labelledby="sandboxTitle">
+        <div class="trust-card-head">
+          <span class="trust-badge gov">Simulateur Client · 100 % Local</span>
+          <h3 id="sandboxTitle">Bac à sable Zero-PII &amp; Factual-Only (<code>core/sanitizer.py</code>)</h3>
+        </div>
+        <p class="trust-note">
+          Testez directement dans votre navigateur les règles exactes du sanitizer OpenLux : masquage récursif des e-mails et téléphones (LU/FR/BE/DE), préservation des dates ISO (<code>YYYY-MM-DD</code>), blocage des champs éditoriaux (<code>body</code>, <code>description</code>, <code>summary</code>, <code>content</code>) et troncature de <code>title</code> à &le; 140 caractères.
+        </p>
+
+        <div class="sandbox-controls">
+          <div class="sandbox-presets" role="group" aria-label="Exemples prédéfinis">
+            <button type="button" class="btn btn-secondary btn-sm" data-san-preset="chantier">Exemple Chantier (PII)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-san-preset="editorial">Exemple Presse (Factual-Only)</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-san-preset="isodate">Exemple Dates ISO &amp; Téléphone</button>
+          </div>
+          <label class="sandbox-toggle">
+            <input type="checkbox" id="sanFactualToggle" checked>
+            <span>Appliquer <code>factual_only = true</code> (blocage éditorial + troncature 140 car.)</span>
+          </label>
+          <span class="mono sandbox-stats-badge" id="sanitizerStatsBadge">Prêt</span>
+        </div>
+
+        <div class="sandbox-io-grid">
+          <div class="sandbox-pane">
+            <label for="sanitizerInput" class="sandbox-pane-label">Entrée JSON brute simulée</label>
+            <textarea id="sanitizerInput" class="sandbox-textarea mono" rows="9" spellcheck="false" aria-label="Entrée JSON brute à assainir">{
+  "title": "Travaux A1 échangeur Kirchberg — contact chef de chantier jean.dupont@exemple.lu ou +352 621 123 456",
+  "description": "Article éditorial complet protégé par le droit d'auteur qui ne doit jamais être stocké en couche Bronze.",
+  "start_date": "2026-12-04",
+  "venue": "Kirchberg, Luxembourg"
+}</textarea>
+          </div>
+          <div class="sandbox-pane">
+            <div class="sandbox-pane-label">Sortie assainie avant écriture Bronze</div>
+            <pre id="sanitizerOutput" class="sandbox-pre mono" tabindex="0" aria-live="polite"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accès direct aux engagements juridiques -->
+      <section class="legal-cards-strip" aria-label="Pages légales et procédures">
+        <a class="legal-mini-card" href="legal.html#mentions">
+          <strong>Mentions légales</strong>
+          <span>Éditeur indépendant, hébergeur, code source et responsabilité</span>
+        </a>
+        <a class="legal-mini-card" href="legal.html#confidentialite">
+          <strong>Confidentialité</strong>
+          <span>0 cookie, logs API sans IP, droits RGPD &amp; CNPD</span>
+        </a>
+        <a class="legal-mini-card" href="legal.html#retrait">
+          <strong>Retrait sous 48 h</strong>
+          <span>Procédure de signalement pour producteurs et personnes concernées</span>
+        </a>
+        <a class="legal-mini-card" href="legal.html#accessibilite">
+          <strong>Accessibilité</strong>
+          <span>Objectif WCAG 2.1 AA / EN 301 549 &amp; déclaration transparente</span>
+        </a>
+        <a class="legal-mini-card" href="legal.html#contact">
+          <strong>Contact</strong>
+          <span>E-mail dédié et signalement public sur GitHub Issues</span>
+        </a>
+      </section>
+    </section>
+
+    <!-- ================= VUE 4 : SUPERVISION MLOPS ================= -->
+    <section class="view-panel" id="view-monitoring" role="tabpanel" aria-labelledby="tab-monitoring" tabindex="-1">
+      <div class="view-header view-header-split">
+        <div>
+          <span class="section-eyebrow gov">OBSERVABILITÉ MLOPS &amp; SANTÉ DES FLUX</span>
+          <h2 class="view-title">Supervision des Flux &amp; Qualité</h2>
+          <p class="view-subtitle">
+            Surveillance en temps réel des 45+ flux atomiques : cadences d'exécution, empreintes SHA-256, séparation fraîcheur (<code>last_checked_utc</code>) vs mutation (<code>last_changed_utc</code>), Trust Score et anomalies.
+          </p>
+        </div>
+        <div class="view-header-actions">
+          <a href="/metrics" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="Exporter au format Prometheus">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            <span>Prometheus (/metrics)</span>
+          </a>
+          <a href="/v1/status" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="Flux JSON brut">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>JSON (/v1/status)</span>
+          </a>
+          <button type="button" class="btn btn-primary btn-sm" id="btnRefreshMonitoring" onclick="refreshMonitoring()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Rafraîchir</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-bento-grid">
+        <article class="kpi-card kpi-gov">
+          <div class="kpi-value" id="monKpiGlobalStatus">–</div>
+          <h3 class="kpi-label">Santé Globale</h3>
+          <p class="kpi-detail" id="monKpiGlobalDetail">Connexion à l'API de supervision…</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-value mono" id="monKpiTotalRows">–</div>
+          <h3 class="kpi-label">Lignes Collectées</h3>
+          <p class="kpi-detail">Volume consolidé sur les flux actifs</p>
+        </article>
+        <article class="kpi-card kpi-blue">
+          <div class="kpi-value mono" id="monKpiAvgScore">–</div>
+          <h3 class="kpi-label">Trust Score Moyen</h3>
+          <p class="kpi-detail">Fraîcheur, complétude, validité dbt &amp; source</p>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-value mono" id="monKpiActiveFlows">–</div>
+          <h3 class="kpi-label">Flux Nominaux</h3>
+          <p class="kpi-detail" id="monKpiAttentionErrors">–</p>
+        </article>
+      </div>
+
+      <!-- Barre de santé globale -->
+      <div class="health-bar-card">
+        <div class="health-track" id="monHealthTrack" aria-label="Répartition de santé des flux"></div>
+        <div class="health-legend" id="monHealthLegend"></div>
+      </div>
+
+      <!-- Filtres & Recherche Monitoring -->
+      <div class="catalog-glass-toolbar">
+        <div class="catalog-search-row">
+          <div class="catalog-search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="search" class="catalog-search-input" id="monSearchInput" aria-label="Filtrer les flux de supervision" placeholder="Filtrer par flux, domaine, adaptateur (ex: meteo, datex2, cita, http_json)…" oninput="handleMonitoringSearch(this.value)">
+          </div>
+          <span class="mono catalog-count-pill" id="monFilterCount">–</span>
+        </div>
+
+        <div class="filter-pills-row" id="monStatusFilters" role="group" aria-label="Filtrer par statut de flux">
+          <button type="button" class="filter-btn-pill active" data-status="all" onclick="handleMonitoringStatusFilter('all')">Tous les flux</button>
+          <button type="button" class="filter-btn-pill" data-status="GOOD" onclick="handleMonitoringStatusFilter('GOOD')">Nominaux (GOOD / UNCHANGED)</button>
+          <button type="button" class="filter-btn-pill" data-status="ATTENTION" onclick="handleMonitoringStatusFilter('ATTENTION')">Dégradés (ATTENTION)</button>
+          <button type="button" class="filter-btn-pill" data-status="ERROR" onclick="handleMonitoringStatusFilter('ERROR')">En erreur (ERROR)</button>
+          <button type="button" class="filter-btn-pill" data-status="DUE" onclick="handleMonitoringStatusFilter('DUE')">Échus / Prêts</button>
+        </div>
+      </div>
+
+      <div class="monitoring-table-container">
+        <table class="monitoring-table" id="monitoringTable">
+          <thead>
+            <tr>
+              <th>Flux &amp; Domaine</th>
+              <th>Statut &amp; Dernier Run</th>
+              <th>Qualité &amp; Validation</th>
+              <th>Mode &amp; Endpoint</th>
+              <th>Volume &amp; Empreinte SHA-256</th>
+              <th>Cadence &amp; Prochain Run</th>
+            </tr>
+          </thead>
+          <tbody id="monitoringTableBody">
+            <!-- Rendu dynamique JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= VUE 5 : API, DCAT-AP & FASTMCP ================= -->
+    <section class="view-panel" id="view-api" role="tabpanel" aria-labelledby="tab-api" tabindex="-1">
+      <div class="view-header">
+        <span class="section-eyebrow blue">INTEROPÉRABILITÉ UE, PLAYGROUND REST &amp; AGENTS IA</span>
+        <h2 class="view-title">API REST, DCAT-AP 3.0 &amp; FastMCP</h2>
+        <p class="view-subtitle">
+          Accès direct en lecture seule aux tables Gold (Parquet ZSTD, CSV streamé, GeoJSON RFC 7946), moissonnage sémantique européen et serveur MCP pour agents IA.
+        </p>
+      </div>
+
+      <!-- Bandeau Standards Moissonnables UE -->
+      <section class="standards-strip-card" aria-label="Endpoints de moissonnage et métadonnées normalisées">
+        <div class="standards-strip-head">
+          <h3>Endpoints moissonnables &amp; découverte sémantique</h3>
+          <span class="mono small-muted">CORS ouvert (GET, HEAD, OPTIONS) · ETag / 304</span>
+        </div>
+        <div class="harvest-links-grid">
+          <a href="catalog.jsonld" target="_blank" rel="noopener" class="harvest-link-card">
+            <span class="harvest-fmt">JSON-LD</span>
+            <strong>catalog.jsonld</strong>
+            <span>Catalogue DCAT-AP 3.0 + HVD UE 2023/138</span>
+          </a>
+          <a href="datapackage.json" target="_blank" rel="noopener" class="harvest-link-card">
+            <span class="harvest-fmt">Frictionless</span>
+            <strong>datapackage.json</strong>
+            <span>Data Package avec schémas &amp; unités</span>
+          </a>
+          <a href="feed.xml" target="_blank" rel="noopener" class="harvest-link-card">
+            <span class="harvest-fmt">Atom 1.0</span>
+            <strong>feed.xml</strong>
+            <span>Flux de nouveautés des collectes</span>
+          </a>
+          <a href="openapi.json" target="_blank" rel="noopener" class="harvest-link-card">
+            <span class="harvest-fmt">OpenAPI 3.1</span>
+            <strong>openapi.json</strong>
+            <span>Spécification machine des routes REST</span>
+          </a>
+          <a href="sitemap.xml" target="_blank" rel="noopener" class="harvest-link-card">
+            <span class="harvest-fmt">XML</span>
+            <strong>sitemap.xml</strong>
+            <span>Permaliens de toutes les tables Gold</span>
+          </a>
+          <a href="robots.txt" target="_blank" rel="noopener" class="harvest-link-card">
+            <span class="harvest-fmt">TXT</span>
+            <strong>robots.txt</strong>
+            <span>Directives d'indexation du portail</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Playground REST Interactif -->
+      <section class="trust-card playground-card" aria-labelledby="playgroundTitle">
+        <div class="trust-card-head">
+          <span class="trust-badge blue">Testeur REST en direct</span>
+          <h3 id="playgroundTitle">Playground interactif <code>/v1/data/{dataset}</code></h3>
+        </div>
+
+        <div class="playground-form">
+          <div class="pg-field">
+            <label for="pgDataset">Table Gold</label>
+            <select id="pgDataset" class="glass-select"></select>
+          </div>
+          <div class="pg-field">
+            <label for="pgCommune">Commune (optionnel)</label>
+            <input type="text" id="pgCommune" class="glass-input" placeholder="ex: Luxembourg, Esch-sur-Alzette">
+          </div>
+          <div class="pg-field">
+            <label for="pgLat">Latitude WGS84</label>
+            <input type="number" step="0.0001" id="pgLat" class="glass-input mono" placeholder="49.6116">
+          </div>
+          <div class="pg-field">
+            <label for="pgLon">Longitude WGS84</label>
+            <input type="number" step="0.0001" id="pgLon" class="glass-input mono" placeholder="6.1319">
+          </div>
+          <div class="pg-field">
+            <label for="pgRadius">Rayon (km)</label>
+            <input type="number" min="1" max="100" id="pgRadius" class="glass-input mono" placeholder="10">
+          </div>
+          <div class="pg-field">
+            <label for="pgLimit">Limite</label>
+            <input type="number" min="1" max="100" id="pgLimit" class="glass-input mono" value="5">
+          </div>
+          <div class="pg-field pg-action">
+            <button type="button" class="btn btn-primary" id="pgRunBtn">Exécuter GET</button>
+          </div>
+        </div>
+
+        <div class="pg-url-bar">
+          <code id="pgUrlPreview" class="mono">/v1/data/gold_weather_observations?limit=5</code>
+          <span class="mono pg-latency-badge" id="pgLatencyBadge">Prêt</span>
+        </div>
+
+        <div class="pg-output-grid">
+          <div class="pg-headers-pane">
+            <div class="sandbox-pane-label">En-têtes HTTP &amp; Résumé</div>
+            <div id="pgResultSummary" class="pg-summary-box">Cliquez sur « Exécuter GET » pour interroger l'API locale (ou basculer automatiquement sur un aperçu statique hors-ligne).</div>
+            <div id="pgHeadersBox" class="pg-headers-box mono" tabindex="0"></div>
+          </div>
+          <div class="pg-json-pane">
+            <div class="sandbox-pane-label">Réponse JSON (<code>_meta</code> + <code>data</code>)</div>
+            <pre id="pgOutputCode" class="sandbox-pre mono" tabindex="0"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Score Formula -->
+      <section class="trust-card" aria-labelledby="trustFormulaTitle">
+        <div class="trust-card-head">
+          <span class="trust-badge gov">Méthodologie ADR-003</span>
+          <h3 id="trustFormulaTitle">Calcul mathématique du Trust Score (0 à 100)</h3>
+        </div>
+        <div class="formula-box mono">
+          Trust Score = 0,35 &times; fraîcheur + 0,25 &times; complétude + 0,20 &times; validité dbt + 0,20 &times; source (primaire 100, backup 80) — échec de collecte &rArr; ERROR
+        </div>
+        <div class="weight-bar" aria-label="Pondération du Trust Score">
+          <span class="wb-seg wb-fresh" style="width:35%">Fraîcheur 35 %</span>
+          <span class="wb-seg wb-comp" style="width:25%">Complétude 25 %</span>
+          <span class="wb-seg wb-dbt" style="width:20%">Validité dbt 20 %</span>
+          <span class="wb-seg wb-src" style="width:20%">Source 20 %</span>
+        </div>
+        <div class="formula-pillars-grid">
+          <div class="formula-pillar">
+            <h4>1. Fraîcheur (35 %)</h4>
+            <p>Mesurée sur <code>last_checked_utc</code> par rapport au SLA configuré. Une source dont le hash SHA-256 reste <code>UNCHANGED</code> conserve 100 sans fausse alerte.</p>
+          </div>
+          <div class="formula-pillar">
+            <h4>2. Complétude (25 %)</h4>
+            <p>Ratio entre les lignes collectées et le seuil minimal <code>min_rows</code> déclaré dans <code>config/sources.toml</code>. Aucune donnée n'est interpolée ou inventée.</p>
+          </div>
+          <div class="formula-pillar">
+            <h4>3. Validité dbt &amp; Source (40 %)</h4>
+            <p>Taux de réussite des tests <code>dbt test</code> (unicité, non-nullité, bornes WGS84, anti-PII) et facteur source (100 primaire, 80 backup).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Snippets multi-langages -->
+      <section class="trust-card" aria-labelledby="snippetsTitle">
+        <div class="snippets-head">
+          <h3 id="snippetsTitle">Exemples d'intégration prêts à l'emploi</h3>
+          <div class="dev-tabs-row" role="tablist" aria-label="Langage de l'exemple">
+            <button type="button" class="btn btn-secondary btn-sm dev-tab active" data-lang="python" role="tab" aria-selected="true" aria-controls="devSnippetCode">Python DuckDB</button>
+            <button type="button" class="btn btn-secondary btn-sm dev-tab" data-lang="polars" role="tab" aria-selected="false" aria-controls="devSnippetCode" tabindex="-1">Polars</button>
+            <button type="button" class="btn btn-secondary btn-sm dev-tab" data-lang="curl" role="tab" aria-selected="false" aria-controls="devSnippetCode" tabindex="-1">cURL REST</button>
+            <button type="button" class="btn btn-secondary btn-sm dev-tab" data-lang="js" role="tab" aria-selected="false" aria-controls="devSnippetCode" tabindex="-1">JavaScript</button>
+            <button type="button" class="btn btn-secondary btn-sm dev-tab" data-lang="mcp" role="tab" aria-selected="false" aria-controls="devSnippetCode" tabindex="-1">FastMCP (IA)</button>
+          </div>
+        </div>
+
+        <div class="code-window">
+          <div class="code-window-bar">
+            <span class="mono" id="devSnippetTitle">Python · DuckDB in-memory</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('devSnippetCode', 'Snippet')">Copier</button>
+          </div>
+          <pre class="mono code-window-pre" id="devSnippetCode" role="tabpanel" tabindex="0"># Lecture in-memory DuckDB sans lock ni copie
+import duckdb
+
+con = duckdb.connect()
+df = con.execute("""
+    SELECT context_date, canton, avg_temperature_c, new_traffic_events
+    FROM read_parquet('data/gold/gold_luxembourg_daily_context.parquet')
+    ORDER BY context_date DESC
+    LIMIT 10;
+""").df()
+print(df)</pre>
+        </div>
+      </section>
+
+      <!-- Réutilisations -->
+      <section class="trust-card" aria-labelledby="reusesTitle">
+        <div class="trust-card-head">
+          <span class="trust-badge">Écosystème &amp; Communauté</span>
+          <h3 id="reusesTitle">Réutilisations &amp; Notebooks Jupyter</h3>
+        </div>
+        <p class="trust-note">Notebooks exécutables directement sur les tables Parquet Gold, et flux Atom pour suivre les mises à jour.</p>
+        <div class="reuses-grid">
+          <a href="https://github.com/quen9669/OpenLux/blob/main/notebooks/01_quickstart_api_csv.ipynb" target="_blank" rel="noopener" class="reuse-card">
+            <strong>01 · Prise en main API &amp; CSV</strong>
+            <span>Requêtes DuckDB sur les Parquet sans serveur, appels REST et export CSV.</span>
+          </a>
+          <a href="https://github.com/quen9669/OpenLux/blob/main/notebooks/02_analyse_contexte_lu.ipynb" target="_blank" rel="noopener" class="reuse-card">
+            <strong>02 · Contexte quotidien par canton</strong>
+            <span>Météo, qualité de l'air et jours fériés croisés sur les 12 cantons.</span>
+          </a>
+        </div>
+        <div class="reuse-actions">
+          <a class="btn btn-secondary btn-sm" href="feed.xml" type="application/atom+xml">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 19.01V19M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/></svg>
+            <span>Flux Atom des nouveautés</span>
+          </a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/quen9669/OpenLux/issues/new?title=%5BR%C3%A9utilisation%5D%20&amp;body=Lien%20vers%20votre%20projet%20%3A%0AJeux%20utilis%C3%A9s%20%3A%0A" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Faire connaître une réutilisation</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Swagger UI à la demande (jamais embarqué au chargement) -->
+      <section class="trust-card" aria-labelledby="swaggerTitle">
+        <div class="swagger-header-row">
+          <div>
+            <h3 id="swaggerTitle">Console Interactive Swagger UI (OpenAPI 3.1)</h3>
+            <p class="trust-note">Chargement à la demande afin de préserver les performances initiales et le zéro appel inutile.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleSwaggerBtn" aria-expanded="false" aria-controls="swaggerContainer">
+            Charger Swagger UI (/docs)
+          </button>
+        </div>
+        <div id="swaggerContainer" class="swagger-container" hidden></div>
+      </section>
+    </section>
+
+    <!-- ================= VUE 6 : ARCHITECTURE & DESIGN SYSTEM ================= -->
+    <section class="view-panel" id="view-decisions" role="tabpanel" aria-labelledby="tab-decisions" tabindex="-1">
+      <div class="view-header">
+        <span class="section-eyebrow gov">TRANSPARENCE TECHNIQUE &amp; ACCESSIBILITÉ</span>
+        <h2 class="view-title">Architecture, ADRs &amp; Design System</h2>
+        <p class="view-subtitle">
+          Journal complet des 8 décisions d'architecture (<code>docs/adr/</code>) et spécification des tokens visuels conformes WCAG 2.1 AA / EN 301 549.
+        </p>
+      </div>
+
+      <div class="arch-subtabs" role="tablist" aria-label="Sous-sections Architecture">
+        <button type="button" class="filter-btn-pill active" data-arch-sub="adr" role="tab" aria-selected="true" aria-controls="archSubAdr">Décisions d'Architecture (ADR-001 à 008)</button>
+        <button type="button" class="filter-btn-pill" data-arch-sub="tokens" role="tab" aria-selected="false" aria-controls="archSubTokens" tabindex="-1">Design System &amp; Accessibilité</button>
+      </div>
+
+      <!-- Sous-vue 1 : 8 ADRs -->
+      <div id="archSubAdr" role="tabpanel">
+        <article class="decision-card">
+          <div class="decision-card-header">
+            <h3 class="decision-topic">ADR-001 · DuckDB + Parquet ZSTD vs PostgreSQL / Apache Iceberg</h3>
+            <span class="decision-badge-cat">Stockage &amp; Moteur</span>
+          </div>
+          <p class="decision-content">Toutes les tables Gold sont stockées en fichiers Parquet ZSTD avec écriture temporaire dans <code>data/gold/.tmp/</code> puis bascule atomique <code>os.replace()</code>. FastAPI et FastMCP ouvrent des connexions DuckDB <code>:memory:</code> éphémères.</p>
+          <p class="decision-why"><strong>Pourquoi :</strong> Zéro verrou concurrent, zéro serveur SQL à administrer, streaming CSV/GeoJSON à la volée sans copie disque.</p>
+        </article>
+
+        <article class="decision-card">
+          <div class="decision-card-header">
+            <h3 class="decision-topic">ADR-002 · Approche Config-Driven (<code>sources.toml</code>) &amp; 7 dépendances runtime</h3>
+            <span class="decision-badge-cat">Minimalisme</span>
+          </div>
+          <p class="decision-content">Une entrée <code>[[sources]]</code> = 1 flux HTTP atomique. Cœur limité à 7 dépendances Python runtime (<code>httpx</code>, <code>pydantic</code>, <code>duckdb</code>, <code>dbt-duckdb</code>, <code>beautifulsoup4</code>, <code>fastapi</code>, <code>fastmcp</code>) et bibliothèque standard Python 3.12 (<code>tomllib</code>).</p>
+          <p class="decision-why"><strong>Pourquoi :</strong> Pas d'orchestrateur lourd (Airflow/Dagster/Kafka) ; extension déclarative sans duplication réseau.</p>
+        </article>
+
+        <article class="decision-card">
+          <div class="decision-card-header">
+            <h3 class="decision-topic">ADR-003 · Méthodologie du Trust Score &amp; Observabilité MLOps</h3>
+            <span class="decision-badge-cat">Qualité</span>
+          </div>
+          <p class="decision-content">Score déterministe de 0 à 100 pondérant fraîcheur (35 %), complétude (25 %), validité dbt (20 %) et source (20 %), en distinguant <code>last_checked_utc</code> de <code>last_changed_utc</code> (hash SHA-256).</p>
+          <p class="decision-why"><strong>Pourquoi :</strong> Évite les fausses alertes sur les sources stables et expose aux agents IA les <code>known_limitations</code>.</p>
+        </article>
+
+        <article class="decision-card">
+          <div class="decision-card-header">
+            <h3 class="decision-topic">ADR-004 · Stratégie Zero-PII, Factual-Only &amp; Licences SPDX</h3>
+            <span class="decision-badge-cat">RGPD &amp; Droit</span>
+          </div>
+          <p class="decision-content">Sanitizer récursif amont supprimant e-mails et téléphones avant toute écriture Bronze, liste blanche factuelle et troncature des titres à &le; 140 caractères pour <code>factual_only = true</code>, plus test dbt bloquant sur Gold.</p>
+          <p class="decision-why"><strong>Pourquoi :</strong> Prévention technique RGPD dès l'ingestion et respect du droit d'auteur éditorial.</p>
+        </article>
+
+        <article class="decision-card">
+          <div class="decision-card-header">
+            <h3 class="decision-topic">ADR-005 · Extension Grande Région &amp; Séries Historiques</h3>
+            <span class="decision-badge-cat">Couverture</span>
+          </div>
+          <p class="decision-content">Intégration des flux transfrontaliers (trafic Autobahn DE A1/A8/A64, rail SNCB/iRail BE, jours fériés FR/BE/DE, prix spot électricité DE-LU) et séries pluriannuelles (IPCN depuis 1948, ADEM depuis 2012, logements depuis 2010).</p>
+          <p class="decision-why"><strong>Pourquoi :</strong> Contextualiser la mobilité, le marché du travail et l'énergie du Luxembourg à l'échelle de la Grande Région.</p>
+        </article>
+
+        <article class="decision-card">
+          <div class="decision-card-header">
+            <h3 class="decision-topic">ADR-006 · Refonte V3 — Uniquement des données réelles, zéro substitut</h3>
+            <span class="decision-badge-cat">Intégrité</span>
+          </div>
+          <p class="decision-content">Suppression de toute valeur codée en dur ou fixture de secours : une source en échec écrit 0 ligne et passe en <code>ERROR</code>. Fusion incrémentale des tables Gold par clé métier (<code>GOLD_KEYS</code>) avec rétention continue sans suppression, rattachement aux 100 communes LAU et déclaration explicite de <code>data_origin</code>.</p>
+          <p class="decision-why"><strong>Pourquoi :</strong> Chaque ligne publiée est traçable vers une URL publique vérifiée, sans jamais confondre modèle et mesure.</p>
+        </article>
+
+        <article class="decision-card">
+          <div class="decision-card-header">
+            <h3 class="decision-topic">ADR-007 · Collecteur VPS Durci (Coolify) &amp; Synchronisation Gold</h3>
+            <span class="decision-badge-cat">Infrastructure</span>
+          </div>
+          <p class="decision-content">Le service <code>openlux-collector</code> exécute <code>openlux run --due</code> toutes les 5 minutes dans un conteneur durci (<code>cap_drop: ALL</code>, volume nommé <code>openlux-data</code>, secrets via OpenBao, aucun port exposé) et pousse Gold toutes les 30 minutes via <code>gold-sync</code>.</p>
+          <p class="decision-why"><strong>Pourquoi :</strong> Assurer la continuité temps réel des relevés que les crons GitHub Actions (~4×/jour) perdaient.</p>
+        </article>
+
+        <article class="decision-card">
+          <div class="decision-card-header">
+            <h3 class="decision-topic">ADR-008 · Catalogue DCAT-AP 3.0, HVD UE, Confidentialité &amp; Tests Offline</h3>
+            <span class="decision-badge-cat">Interopérabilité UE</span>
+          </div>
+          <p class="decision-content">Génération JSON-LD native DCAT-AP 3.0 + HVD (<code>config/catalog.toml</code> + <code>publish/dcat.py</code>, zéro <code>rdflib</code>), traçabilité lignage <code>GOLD_LINEAGE</code>, logs Uvicorn avec <code>access_log=False</code>, polices auto-hébergées (<code>OFL-1.1</code>) et couverture de <strong>112+ tests offline déterministes</strong>.</p>
+          <p class="decision-why"><strong>Pourquoi :</strong> Moissonnage européen conforme <code>data.europa.eu</code>, zéro fuite d'IP vers des CDN ou journaux, et vérifiabilité intégrale sans réseau.</p>
+        </article>
+      </div>
+
+      <!-- Sous-vue 2 : Design System & Tokens -->
+      <div id="archSubTokens" role="tabpanel" hidden>
+        <div class="trust-card" style="margin-bottom:1.5rem;">
+          <h3>1. Palette Spatiale Luxembourg &amp; Gouvernance</h3>
+          <div class="swatches-grid">
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#EA141D;"></div>
+              <div class="swatch-meta"><strong>Rouge Luxembourg</strong><span class="mono">#EA141D · --lux-red</span></div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#FFFFFF;border-bottom:1px solid var(--border-subtle);"></div>
+              <div class="swatch-meta"><strong>Blanc Spatial</strong><span class="mono">#FFFFFF · --lux-white</span></div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#00A1DE;"></div>
+              <div class="swatch-meta"><strong>Bleu Ciel Luxembourg</strong><span class="mono">#00A1DE · --lux-blue</span></div>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-color" style="background:#10B981;"></div>
+              <div class="swatch-meta"><strong>Vert Confiance</strong><span class="mono">#10B981 · --gov-green</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card" style="margin-bottom:1.5rem;">
+          <h3>2. Composants, Badges &amp; Typographie Auto-hébergée (OFL-1.1)</h3>
+          <div class="tokens-showcase-row">
+            <button type="button" class="btn btn-primary">Action Primaire</button>
+            <button type="button" class="btn btn-gov">Garantie Confiance</button>
+            <button type="button" class="btn btn-secondary">Secondaire</button>
+            <span class="badge-hvd">HVD · UE 2023/138</span>
+            <span class="badge-commercial">Usage commercial vérifié</span>
+            <span class="mon-status-pill good">GOOD</span>
+            <span class="mon-status-pill attention">ATTENTION</span>
+            <span class="mon-status-pill error">ERROR</span>
+          </div>
+          <div class="type-specimens">
+            <div class="specimen-box">
+              <span class="small-muted">Inter Variable (UI &amp; Corps · OFL-1.1 local)</span>
+              <p class="specimen-inter">Grand-Duché de Luxembourg · 100 communes &amp; 12 cantons</p>
+            </div>
+            <div class="specimen-box">
+              <span class="small-muted">JetBrains Mono Variable (Données &amp; Code · OFL-1.1 local)</span>
+              <p class="specimen-mono mono">49.6116° N, 6.1319° E · Parquet ZSTD · SHA-256</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-card">
+          <h3>3. Déclaration d'accessibilité WCAG 2.1 AA / EN 301 549</h3>
+          <p class="trust-note">
+            OpenLux Hub vise la conformité au niveau AA des règles WCAG 2.1 (norme européenne EN 301 549) : lien d'évitement, motif WAI-ARIA Tabs (navigation clavier flèches/Début/Fin), tiroir modal avec piège à focus et attribut <code>inert</code> sur l'arrière-plan, respect de <code>prefers-reduced-motion</code> et bouton de pause 3D, contrastes vérifiés en modes clair et sombre.
+            Statut déclaré en toute transparence (voir <a href="legal.html#accessibilite">legal.html#accessibilite</a>) : <strong>non audité, partiellement conforme</strong>. Toutes les données restent accessibles directement sans interface graphique via l'API REST et les exports Parquet/CSV/GeoJSON.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= TIROIR SPATIAL D'INSPECTION ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" inert></div>
+  <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1" inert>
+    <div class="drawer-header">
+      <div class="drawer-head-info">
+        <div class="drawer-badges-row">
+          <span class="dm-domain-tag" id="drawerDomain">Domaine</span>
+          <span class="badge-hvd" id="drawerHvdBadge" hidden>HVD UE</span>
+          <span class="badge-commercial" id="drawerCommercialBadge" hidden>Usage commercial</span>
+          <code class="mono drawer-id-code" id="drawerDatasetId">dataset_id</code>
+        </div>
+        <h2 id="drawerTitle" class="drawer-title">Nom du jeu</h2>
+      </div>
+      <button type="button" class="btn-icon" id="drawerCloseBtn" title="Fermer (Échap)" aria-label="Fermer la fiche du jeu de données">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist" aria-label="Sections de la fiche du jeu">
+      <button type="button" class="drawer-tab active" data-dtab="overview" role="tab" aria-selected="true" aria-controls="dtab-overview">Vue d'ensemble</button>
+      <button type="button" class="drawer-tab" data-dtab="dictionary" role="tab" aria-selected="false" aria-controls="dtab-dictionary" tabindex="-1">Dictionnaire</button>
+      <button type="button" class="drawer-tab" data-dtab="preview" role="tab" aria-selected="false" aria-controls="dtab-preview" tabindex="-1">Aperçu données</button>
+      <button type="button" class="drawer-tab" data-dtab="share" role="tab" aria-selected="false" aria-controls="dtab-share" tabindex="-1">Code &amp; Citation</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab 1 : Vue d'ensemble -->
+      <div class="drawer-tab-panel active" id="dtab-overview" role="tabpanel">
+        <div class="drawer-metrics-grid">
+          <div class="drawer-metric-box">
+            <span class="dm-box-lbl">Total Lignes</span>
+            <strong class="mono" id="drawerRows">–</strong>
+          </div>
+          <div class="drawer-metric-box">
+            <span class="dm-box-lbl">Trust Score</span>
+            <strong class="mono" id="drawerTrust">–</strong>
+          </div>
+          <div class="drawer-metric-box">
+            <span class="dm-box-lbl">Licence SPDX</span>
+            <strong class="mono" id="drawerLicense">–</strong>
+          </div>
+          <div class="drawer-metric-box">
+            <span class="dm-box-lbl">Fréquence DCAT</span>
+            <strong id="drawerFreq">–</strong>
+          </div>
+          <div class="drawer-metric-box">
+            <span class="dm-box-lbl">Thèmes UE</span>
+            <strong class="mono" id="drawerThemes">–</strong>
+          </div>
+          <div class="drawer-metric-box">
+            <span class="dm-box-lbl">Catégorie HVD</span>
+            <strong id="drawerHvdDetail">–</strong>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Téléchargements &amp; Métadonnées</h3>
+          <div class="drawer-dl-row">
+            <a id="btnDlParquet" href="#" class="btn btn-primary btn-sm" download>Parquet ZSTD</a>
+            <a id="btnDlCsv" href="#" class="btn btn-secondary btn-sm" download>CSV streamé</a>
+            <a id="btnDlGeojson" href="#" class="btn btn-secondary btn-sm" download>GeoJSON</a>
+            <a id="btnDlMetaJson" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Métadonnées JSON</a>
+          </div>
+        </div>
+
+        <div class="drawer-two-col">
+          <div class="drawer-info-box">
+            <span class="dm-box-lbl">Couverture temporelle &amp; fraîcheur</span>
+            <strong id="drawerCadence">–</strong>
+            <p id="drawerSla" class="small-muted">–</p>
+          </div>
+          <div class="drawer-info-box">
+            <span class="dm-box-lbl">Dernière collecte (UTC)</span>
+            <strong class="mono" id="drawerLastRefresh">–</strong>
+            <p id="drawerStatus" class="small-muted">–</p>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h3 class="drawer-section-title">Description factuelle</h3>
+          <p id="drawerDesc" class="drawer-desc-text">–</p>
+        </div>
+
+        <div class="drawer-section">
+          <div class="drawer-section-head">
+            <h3 class="drawer-section-title">Sources, licences &amp; limites connues</h3>
+            <span class="mono small-muted" id="drawerSourceCount">–</span>
+          </div>
+          <div id="drawerSources" class="drawer-sources-list"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2 : Dictionnaire de colonnes -->
+      <div class="drawer-tab-panel" id="dtab-dictionary" role="tabpanel" hidden>
+        <div class="drawer-dict-bar">
+          <span class="mono small-muted" id="drawerColCount">–</span>
+          <input type="search" id="drawerColSearch" class="glass-input" aria-label="Filtrer les colonnes du dictionnaire" placeholder="Filtrer par nom de colonne, type ou unité…">
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="dict-table">
+            <thead>
+              <tr>
+                <th>Colonne</th>
+                <th>Type DuckDB</th>
+                <th>Description &amp; Rôle</th>
+                <th>Unité</th>
+              </tr>
+            </thead>
+            <tbody id="drawerSchemaBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3 : Aperçu données -->
+      <div class="drawer-tab-panel" id="dtab-preview" role="tabpanel" hidden>
+        <div class="drawer-preview-bar">
+          <input type="text" id="drawerPreviewCommune" class="glass-input" aria-label="Filtrer l'aperçu par commune" placeholder="Filtrer par commune (optionnel)">
+          <select id="drawerPreviewLimit" class="glass-select" aria-label="Nombre de lignes d'aperçu">
+            <option value="10">10 lignes</option>
+            <option value="25">25 lignes</option>
+            <option value="50">50 lignes</option>
+          </select>
+          <div id="drawerPreviewViewMode" class="preview-mode-group" role="group" aria-label="Format d'aperçu">
+            <button type="button" class="filter-btn-pill active" data-preview-mode="table">Tableau</button>
+            <button type="button" class="filter-btn-pill" data-preview-mode="json">JSON</button>
+          </div>
+        </div>
+        <div class="mono small-muted" id="drawerPreviewMeta">Sélectionnez cet onglet pour charger un échantillon mesuré.</div>
+        <div id="drawerPreviewTableWrap" class="table-scroll-wrap"></div>
+      </div>
+
+      <!-- Tab 4 : Code & Citation -->
+      <div class="drawer-tab-panel" id="dtab-share" role="tabpanel" hidden>
+        <div class="drawer-section">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span>DuckDB SQL (Parquet local)</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('drawerSqlCode', 'Requête SQL')">Copier</button>
+            </div>
+            <pre class="mono code-window-pre" id="drawerSqlCode" tabindex="0"></pre>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span>Python HTTP (Parquet / JSON)</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('drawerHttpPyCode', 'Code Python')">Copier</button>
+            </div>
+            <pre class="mono code-window-pre" id="drawerHttpPyCode" tabindex="0"></pre>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span>cURL avec validation ETag</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('drawerCurlEtagCode', 'Commande cURL')">Copier</button>
+            </div>
+            <pre class="mono code-window-pre" id="drawerCurlEtagCode" tabindex="0"></pre>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span>FastMCP (Agent IA)</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('drawerMcpCode', 'Appel FastMCP')">Copier</button>
+            </div>
+            <pre class="mono code-window-pre" id="drawerMcpCode" tabindex="0"></pre>
+          </div>
+        </div>
+
+        <div class="drawer-share-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCopyLink">Copier le permalien</button>
+          <a id="btnReportIssue" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Signaler une erreur (GitHub)</a>
+        </div>
+
+        <div class="drawer-section">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span>Citation APA</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('drawerCiteApa', 'Citation APA')">Copier</button>
+            </div>
+            <pre class="mono code-window-pre" id="drawerCiteApa" tabindex="0"></pre>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span>Citation BibTeX</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyText('drawerCiteBib', 'Citation BibTeX')">Copier</button>
+            </div>
+            <pre class="mono code-window-pre" id="drawerCiteBib" tabindex="0"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PALETTE DE COMMANDES (⌘K / Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Palette de commandes et recherche rapide">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="cmdInput" class="cmd-input" placeholder="Rechercher un jeu Gold, une colonne, un canton, une action (⌘K)…" autocomplete="off" aria-label="Rechercher dans OpenLux Hub">
+        <button type="button" class="btn btn-ghost btn-sm" id="cmdCloseBtn" aria-label="Fermer la palette de commandes">Échap</button>
+      </div>
+      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Résultats de recherche"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <span class="toast-msg">Copié !</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>OpenLux Hub</strong> — Portail indépendant et non commercial de données ouvertes du Luxembourg.
+        <p class="footer-meta">Données factuelles Zero-PII · 0 cookie · Source et licence SPDX indiquées par ligne · Reproductible hors-ligne</p>
+      </div>
+      <nav class="footer-links" aria-label="Liens légaux et standards">
+        <a href="legal.html#mentions">Mentions légales</a>
+        <a href="legal.html#confidentialite">Confidentialité</a>
+        <a href="legal.html#retrait">Retrait sous 48 h</a>
+        <a href="legal.html#accessibilite">Accessibilité</a>
+        <a href="legal.html#contact">Contact</a>
+        <a href="catalog.jsonld">DCAT-AP (JSON-LD)</a>
+        <a href="datapackage.json">Frictionless</a>
+        <a href="feed.xml">Flux Atom</a>
+        <a href="docs">OpenAPI</a>
+        <a href="https://data.public.lu" target="_blank" rel="noopener">data.public.lu &nearr;</a>
+        <a href="https://github.com/quen9669/OpenLux" target="_blank" rel="noopener">GitHub &nearr;</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="application/ld+json" id="schemaOrg">{}</script>
+  <script src="js/lux-geo.js"></script>
+  <script src="js/antigravity-field.js"></script>
+  <script src="js/luxembourg-3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

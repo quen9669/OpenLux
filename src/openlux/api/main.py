@@ -200,5 +200,8 @@ app.include_router(discovery)
 
 # POURQUOI : monté en dernier, il ne masque ainsi aucune route /v1, /health ni /metrics
 _WEB = Path("web").resolve()  # chemin figé à l'import : indépendant du cwd ensuite
+# POURQUOI : refonte 3D servie en parallèle sur /3d (2e nom Tailscale openlux-3d), même API /v1
+if Path("web3d").exists():
+    app.mount("/3d", StaticFiles(directory=Path("web3d").resolve(), html=True), name="web3d")
 if _WEB.exists():
     app.mount("/", StaticFiles(directory=_WEB, html=True), name="web")

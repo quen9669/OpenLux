@@ -6,6 +6,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added
+- Site 3D (refonte Antigravity) en parallèle du site actuel : `/3d/` et `https://openlux-3d.<tailnet>.ts.net`, branché sur l'API `/v1`.
+
 ### Fixed (audit qualité du 04/12/2026)
 - Météo : Luxembourg et Capellen ne s'écrasent plus (clé Gold = point demandé) et l'archive ne double plus la prévision.
 - Fusion Gold déterministe : à égalité de collecte, la ligne recalculée l'emporte (cause des `source_id` vides de `gold_traffic_flow`).
