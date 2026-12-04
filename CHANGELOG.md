@@ -20,6 +20,7 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 - Collecteur : `mem_limit` 3g (pic mesuré à 2 GiB).
 
 ### Added
+- Tests dbt de plausibilité (warn) : tests génériques `in_range` et `not_above`, saut de hauteur d'eau, `source_id` non nul ; 8 événements echo.lu dont la fin précède le début sont signalés.
 - Catalogue DCAT-AP 3.0 + HVD : `/catalog.jsonld` (31 `dcat:Dataset`, distributions Parquet/CSV/GeoJSON, `dcat:DataService`, thèmes et vocabulaires UE), `/datapackage.json`, `/v1/datasets/{id}` ; métadonnées éditoriales déclaratives dans `config/catalog.toml`.
 - Dictionnaire des colonnes (description + unité) pour les 31 tables Gold, affiché dans le tiroir du site et publié dans le Data Package.
 - Page `legal.html` (mentions légales, confidentialité, retrait sous 48 h, accessibilité, contact) liée en pied de page.
