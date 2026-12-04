@@ -49,10 +49,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   setupTabs();
   setupDrawer();
   setupDevSnippets();
+  window.addEventListener("hashchange", route);
+  route();
   await refreshFromApi();
   await refreshMonitoring();
   renderDomainFilters();
   renderCatalog();
+  renderSchemaOrg();
+  route(); // le catalogue est chargé : un permalien #dataset/<id> peut maintenant ouvrir sa fiche
 });
 
 // Thème Dark / Light
@@ -69,17 +73,97 @@ function initTheme() {
   }
 }
 
-// Navigation par Onglets
+// Navigation par Onglets (motif WAI-ARIA Tabs) et permaliens : #<vue> ou #dataset/<id_table>
+const VIEWS = ["accueil", "monitoring", "donnees", "api", "decisions", "charte"];
+const BASE_TITLE = document.title;
+
+function datasetPermalink(d) {
+  return location.origin + location.pathname + "#dataset/" + d.dataset;
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith("dataset/")) {
+    showView("donnees");
+    openDrawer(h.slice(8));
+    return;
+  }
+  if (isDrawerOpen()) closeDrawer();
+  if (VIEWS.includes(h)) showView(h);
+}
+
+function showView(view) {
+  const tab = document.getElementById(`tab-${view}`);
+  if (!tab || tab.getAttribute("aria-selected") === "true") return;
+  selectTab(document.querySelectorAll(".nav-tab"), tab);
+  document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === `view-${view}`));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Un seul onglet sélectionné et atteignable au clavier (tabindex « itinérant »)
+function selectTab(tabs, tab) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+  });
+}
+
+// Flèches gauche/droite, Début/Fin : déplacent le focus et activent l'onglet
+function arrowKeys(tabs) {
+  tabs.forEach((t, i) => t.addEventListener("keydown", e => {
+    const n = tabs.length;
+    const j = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    tabs[j].focus();
+    tabs[j].click();
+  }));
+}
+
 function setupTabs() {
-  document.querySelectorAll(".nav-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-      const view = tab.dataset.view;
-      document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
-      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
-      tab.classList.add("active");
-      document.getElementById(`view-${view}`)?.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+  const tabs = [...document.querySelectorAll(".nav-tab")];
+  tabs.forEach(tab => tab.addEventListener("click", () => {
+    location.hash = tab.dataset.view;
+    showView(tab.dataset.view);
+  }));
+  arrowKeys(tabs);
+}
+
+// Balisage schema.org (DataCatalog + Dataset) pour Google Dataset Search : chiffres mesurés
+function renderSchemaOrg() {
+  const el = document.getElementById("schemaOrg");
+  if (!el || !state.datasets.length) return;
+  const api = location.origin + "/v1/exports/";
+  el.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "DataCatalog",
+    name: "OpenLux Hub",
+    description: "Tables Gold issues de sources publiques du Luxembourg, avec provenance et licence par jeu.",
+    url: location.origin + location.pathname,
+    inLanguage: "fr",
+    dataset: state.datasets.map(d => {
+      const srcs = d.sources || [];
+      const lic = [...new Set(srcs.map(s => s.license_spdx))].filter(l => l && l !== "unspecified");
+      return {
+        "@type": "Dataset",
+        name: d.title,
+        identifier: d.dataset,
+        url: datasetPermalink(d),
+        description: `${d.title} (${d.domain}). Table ${d.dataset} : ${(d.row_count || 0).toLocaleString("fr-FR")} lignes, sources ${sourceLabel(d)}.`,
+        keywords: [d.domain, "Luxembourg", ...(d.standards || [])],
+        spatialCoverage: { "@type": "Place", name: "Luxembourg" },
+        temporalCoverage: d.coverage ? `${String(d.coverage.from).slice(0, 10)}/${String(d.coverage.to).slice(0, 10)}` : undefined,
+        isAccessibleForFree: true,
+        license: lic.length ? lic.map(l => `https://spdx.org/licenses/${l}.html`) : undefined,
+        isBasedOn: srcs.map(s => s.url),
+        variableMeasured: (d.columns || []).map(c => c.name),
+        distribution: [["parquet", "application/vnd.apache.parquet"], ["csv", "text/csv"]].map(([ext, mime]) => (
+          { "@type": "DataDownload", encodingFormat: mime, contentUrl: `${api}${d.dataset}.${ext}` }
+        )),
+      };
+    }),
   });
 }
 
@@ -105,8 +189,8 @@ function renderDomainFilters() {
   const box = document.getElementById("domainFilters");
   if (!box) return;
   const domains = [...new Set(state.datasets.map(d => d.domain))];
-  box.innerHTML = `<button class="filter-btn-pill active" onclick="setDomainFilter('all', this)">Tous les domaines</button>` +
-    domains.map(dm => `<button class="filter-btn-pill" onclick="setDomainFilter('${escapeHtml(dm)}', this)">${escapeHtml(dm)}</button>`).join("");
+  box.innerHTML = `<button class="filter-btn-pill active" aria-pressed="true" onclick="setDomainFilter('all', this)">Tous les domaines</button>` +
+    domains.map(dm => `<button class="filter-btn-pill" aria-pressed="false" onclick="setDomainFilter('${escapeHtml(dm)}', this)">${escapeHtml(dm)}</button>`).join("");
 }
 
 // Formatage du temps relatif
@@ -360,7 +444,7 @@ function renderCatalog() {
     const origins = [...new Set((d.sources || []).map(s => s.data_origin))].join(" / ");
     const lic = [...new Set((d.sources || []).map(s => s.license_spdx))].join(", ");
     return `
-    <div class="datamart-card" onclick="openDrawer('${escapeHtml(d.dataset)}')">
+    <a class="datamart-card" href="#dataset/${encodeURIComponent(d.dataset)}">
       <div>
         <div class="dm-card-top">
           <span class="dm-domain-tag">${escapeHtml(d.domain)}</span>
@@ -374,15 +458,17 @@ function renderCatalog() {
         <span class="mono" style="color:var(--text-primary);font-weight:600;">${(d.row_count || 0).toLocaleString("fr-FR")} lignes</span>
         <span class="mono" style="color:var(--lux-blue);font-weight:600;">${escapeHtml(lic)}</span>
       </div>
-    </div>`;
+    </a>`;
   }).join("");
 }
 
 // Filtres du Catalogue
 function setDomainFilter(dom, btn) {
   state.selectedDomain = dom;
-  document.querySelectorAll(".filter-btn-pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
+  document.querySelectorAll("#domainFilters .filter-btn-pill").forEach(p => {
+    p.classList.toggle("active", p === btn);
+    p.setAttribute("aria-pressed", p === btn);
+  });
   renderCatalog();
 }
 
@@ -391,10 +477,18 @@ function handleSearch(val) {
   renderCatalog();
 }
 
-// Tiroir d'Inspection (Drawer)
+// Tiroir d'Inspection (Drawer) : boîte de dialogue modale, focus piégé puis restauré
+let drawerOpener = null;
+
+function isDrawerOpen() {
+  return document.getElementById("drawerPanel")?.classList.contains("open");
+}
+
 function openDrawer(datasetName) {
   const d = state.datasets.find(item => item.dataset === datasetName);
   if (!d) return;
+  if (location.hash !== `#dataset/${encodeURIComponent(d.dataset)}`) location.hash = `dataset/${encodeURIComponent(d.dataset)}`;
+  document.title = `${d.title} · ${BASE_TITLE}`;
   const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const first = (d.sources || [])[0] || {};
   setText("drawerTitle", d.title);
@@ -434,13 +528,32 @@ function openDrawer(datasetName) {
   setText("drawerMcpCode", `call_mcp_tool(server='openlux', tool='query_dataset', arguments={'dataset': '${d.dataset}', 'limit': 20})`);
   document.getElementById("btnDlParquet").href = `/v1/exports/${d.dataset}.parquet`;
   document.getElementById("btnDlCsv").href = `/v1/exports/${d.dataset}.csv`;
-  document.getElementById("drawerBackdrop").classList.add("open");
-  document.getElementById("drawerPanel").classList.add("open");
+  if (isDrawerOpen()) return;
+  drawerOpener = document.activeElement;
+  for (const id of ["drawerBackdrop", "drawerPanel"]) {
+    const el = document.getElementById(id);
+    el.classList.add("open");
+    el.inert = false;
+  }
+  // POURQUOI : le reste de la page devient inerte (ni focus ni lecteur d'écran) tant que la fiche est ouverte
+  for (const el of document.querySelectorAll("body > header, body > main, .skip-link")) el.inert = true;
+  document.getElementById("drawerCloseBtn")?.focus();
 }
 
 function closeDrawer() {
-  document.getElementById("drawerBackdrop")?.classList.remove("open");
-  document.getElementById("drawerPanel")?.classList.remove("open");
+  if (!isDrawerOpen()) return;
+  for (const id of ["drawerBackdrop", "drawerPanel"]) {
+    const el = document.getElementById(id);
+    el.classList.remove("open");
+    el.inert = true;
+  }
+  for (const el of document.querySelectorAll("body > header, body > main, .skip-link")) el.inert = false;
+  document.title = BASE_TITLE;
+  if (location.hash.startsWith("#dataset/")) history.replaceState(null, "", location.pathname + location.search + "#donnees");
+  // Retour au déclencheur ; s'il a été re-rendu entre-temps, à la carte du même jeu
+  const back = drawerOpener?.isConnected ? drawerOpener : document.querySelector(`.datamart-card[href="${drawerOpener?.getAttribute?.("href")}"]`);
+  back?.focus();
+  drawerOpener = null;
 }
 
 function setupDrawer() {
@@ -449,19 +562,27 @@ function setupDrawer() {
   window.addEventListener("keydown", e => {
     if (e.key === "Escape") closeDrawer();
   });
+  // Piège à focus : Tab et Maj+Tab bouclent à l'intérieur de la fiche
+  document.getElementById("drawerPanel")?.addEventListener("keydown", e => {
+    if (e.key !== "Tab") return;
+    const f = [...e.currentTarget.querySelectorAll("a[href], button, pre[tabindex], [tabindex='0']")].filter(el => el.offsetParent !== null);
+    if (!f.length) return;
+    const [first, last] = [f[0], f[f.length - 1]];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 }
 
 // Onglets Code Snippet
 function setupDevSnippets() {
-  const tabs = document.querySelectorAll(".dev-tab");
+  const tabs = [...document.querySelectorAll(".dev-tab")];
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
-      tabs.forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      const lang = tab.dataset.lang;
-      renderSnippet(lang);
+      selectTab(tabs, tab);
+      renderSnippet(tab.dataset.lang);
     });
   });
+  arrowKeys(tabs);
 }
 
 const SNIPPETS = {

@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenLux Hub — Référentiel Souverain de Données du Luxembourg</title>
   <meta name="description" content="Données ouvertes du Grand-Duché de Luxembourg issues de sources publiques vérifiées : tables Gold Parquet, Zero-PII, Factual-Only.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenLux Hub — données ouvertes du Luxembourg">
+  <meta property="og:description" content="Tables Gold Parquet issues de sources publiques vérifiées, Zero-PII, avec provenance et licence par jeu.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Aller au contenu principal</a>
 
   <!-- BANNIÈRE TRICOLORE LUXEMBOURG -->
   <div class="lux-stripe-top">
@@ -20,7 +25,7 @@
   <!-- HEADER INSTITUTIONNEL -->
   <header class="header">
     <div class="header-container">
-      <div class="logo-area" onclick="document.querySelector('.nav-tab[data-view=accueil]').click()">
+      <a class="logo-area" href="#accueil" aria-label="OpenLux Hub, accueil">
         <!-- Drapeau du Luxembourg avec Bouclier Vert de Gouvernance -->
         <div class="logo-badge-emblem" title="Drapeau officiel du Luxembourg surmonté du bouclier de gouvernance">
           <div class="flag-stripe flag-red"></div>
@@ -40,31 +45,31 @@
           </div>
           <span class="logo-subtitle">Portail Souverain de Données du Grand-Duché</span>
         </div>
-      </div>
+      </a>
 
       <!-- Navigation par Onglets -->
-      <nav class="nav-tabs">
-        <button class="nav-tab active" data-view="accueil">
+      <nav class="nav-tabs" role="tablist" aria-label="Sections du portail">
+        <button class="nav-tab active" data-view="accueil" role="tab" id="tab-accueil" aria-controls="view-accueil" aria-selected="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           Accueil & Gouvernance
         </button>
-        <button class="nav-tab" data-view="monitoring">
+        <button class="nav-tab" data-view="monitoring" role="tab" id="tab-monitoring" aria-controls="view-monitoring" aria-selected="false" tabindex="-1">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           Supervision des Flux & Qualité
         </button>
-        <button class="nav-tab" data-view="donnees">
+        <button class="nav-tab" data-view="donnees" role="tab" id="tab-donnees" aria-controls="view-donnees" aria-selected="false" tabindex="-1">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
           Catalogue de Données
         </button>
-        <button class="nav-tab" data-view="api">
+        <button class="nav-tab" data-view="api" role="tab" id="tab-api" aria-controls="view-api" aria-selected="false" tabindex="-1">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           API & Guide Technique
         </button>
-        <button class="nav-tab" data-view="decisions">
+        <button class="nav-tab" data-view="decisions" role="tab" id="tab-decisions" aria-controls="view-decisions" aria-selected="false" tabindex="-1">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Architecture & Décisions (A à Z)
         </button>
-        <button class="nav-tab" data-view="charte">
+        <button class="nav-tab" data-view="charte" role="tab" id="tab-charte" aria-controls="view-charte" aria-selected="false" tabindex="-1">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           Charte & Tokens
         </button>
@@ -76,7 +81,7 @@
           <span style="width:8px;height:8px;border-radius:50%;background:var(--gov-green);display:inline-block;"></span>
           <span style="color:var(--text-muted);font-weight:700;">Statut en cours de chargement…</span>
         </div>
-        <button class="btn btn-icon" id="themeToggleBtn" title="Basculer le thème">
+        <button class="btn btn-icon" id="themeToggleBtn" title="Basculer le thème" aria-label="Basculer le thème clair ou sombre">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
         </button>
       </div>
@@ -84,10 +89,10 @@
   </header>
 
   <!-- CONTENEUR PRINCIPAL -->
-  <main class="container">
+  <main class="container" id="mainContent" tabindex="-1">
 
     <!-- ================= VUE 1 : ACCUEIL & GOUVERNANCE ================= -->
-    <section class="view-panel active" id="view-accueil">
+    <section class="view-panel active" id="view-accueil" role="tabpanel" aria-labelledby="tab-accueil" tabindex="-1">
       <!-- Bandeau Logothèque de Confiance & Standards -->
       <div class="trust-strip">
         <div class="trust-item gov">
@@ -100,7 +105,7 @@
         </div>
         <div class="trust-item">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <span>Profil National DCAT-AP-LU</span>
+          <span>DCAT-AP 3.0 · HVD (catalogue en préparation)</span>
         </div>
         <div class="trust-item gov">
           <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
@@ -265,7 +270,7 @@
     </section>
 
     <!-- ================= VUE MONITORING : CENTRE DE CONTRÔLE DES FLUX & QUALITÉ ================= -->
-    <section class="view-panel" id="view-monitoring">
+    <section class="view-panel" id="view-monitoring" role="tabpanel" aria-labelledby="tab-monitoring" tabindex="-1">
       <div style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
         <div>
           <span style="font-size:0.75rem;font-weight:700;color:var(--gov-green);text-transform:uppercase;letter-spacing:0.06em;">OBSERVABILITÉ MLOps & SANTÉ DES FLUX</span>
@@ -350,7 +355,7 @@
     </section>
 
     <!-- ================= VUE 2 : CATALOGUE DE DONNÉES ENRICHI ================= -->
-    <section class="view-panel" id="view-donnees">
+    <section class="view-panel" id="view-donnees" role="tabpanel" aria-labelledby="tab-donnees" tabindex="-1">
       <div style="margin-bottom:1.5rem;">
         <span style="font-size:0.75rem;font-weight:700;color:var(--lux-blue);text-transform:uppercase;letter-spacing:0.06em;">DATA MARTs GOLD CERTIFIÉS</span>
         <h2 style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;margin-top:0.25rem;">Catalogue des tables Gold</h2>
@@ -379,7 +384,7 @@
     </section>
 
     <!-- ================= VUE 3 : API & GUIDE TECHNIQUE (DOCUMENTATION ENRICHE) ================= -->
-    <section class="view-panel" id="view-api">
+    <section class="view-panel" id="view-api" role="tabpanel" aria-labelledby="tab-api" tabindex="-1">
       <div style="margin-bottom:1.75rem;">
         <span style="font-size:0.75rem;font-weight:700;color:var(--lux-blue);text-transform:uppercase;letter-spacing:0.06em;">DOCUMENTATION COMPLÈTE EN LIGNE</span>
         <h2 style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;margin-top:0.25rem;">API REST, FastMCP & Moteur de Qualité</h2>
@@ -431,11 +436,11 @@
       <div style="background-color:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:2rem;margin-bottom:2rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
           <h3 style="font-size:1.15rem;font-weight:700;">Exemples d'Interrogation Prêts à l'Emploi</h3>
-          <div style="display:flex;gap:0.4rem;">
-            <button class="btn btn-secondary btn-sm dev-tab active" data-lang="python">Python DuckDB</button>
-            <button class="btn btn-secondary btn-sm dev-tab" data-lang="curl">cURL REST</button>
-            <button class="btn btn-secondary btn-sm dev-tab" data-lang="js">JavaScript</button>
-            <button class="btn btn-secondary btn-sm dev-tab" data-lang="mcp">Agent IA (FastMCP)</button>
+          <div role="tablist" aria-label="Langage de l'exemple" style="display:flex;gap:0.4rem;">
+            <button class="btn btn-secondary btn-sm dev-tab active" data-lang="python" role="tab" aria-selected="true" aria-controls="devSnippetCode">Python DuckDB</button>
+            <button class="btn btn-secondary btn-sm dev-tab" data-lang="curl" role="tab" aria-selected="false" aria-controls="devSnippetCode" tabindex="-1">cURL REST</button>
+            <button class="btn btn-secondary btn-sm dev-tab" data-lang="js" role="tab" aria-selected="false" aria-controls="devSnippetCode" tabindex="-1">JavaScript</button>
+            <button class="btn btn-secondary btn-sm dev-tab" data-lang="mcp" role="tab" aria-selected="false" aria-controls="devSnippetCode" tabindex="-1">Agent IA (FastMCP)</button>
           </div>
         </div>
 
@@ -444,7 +449,7 @@
             <span>Console</span>
             <button class="btn btn-ghost btn-sm" onclick="copyText('devSnippetCode', 'Code')">Copier le snippet</button>
           </div>
-          <pre class="mono" id="devSnippetCode" style="padding:1rem;color:var(--lux-blue);font-size:0.85rem;overflow-x:auto;white-space:pre-wrap;"># Lecture in-memory DuckDB sans lock ni copie
+          <pre class="mono" id="devSnippetCode" role="tabpanel" tabindex="0" style="padding:1rem;color:var(--lux-blue);font-size:0.85rem;overflow-x:auto;white-space:pre-wrap;"># Lecture in-memory DuckDB sans lock ni copie
 import duckdb
 
 con = duckdb.connect()
@@ -471,7 +476,7 @@ print(df)</pre>
     </section>
 
     <!-- ================= VUE 4 : ARCHITECTURE & DÉCISIONS (DE A À Z) ================= -->
-    <section class="view-panel" id="view-decisions">
+    <section class="view-panel" id="view-decisions" role="tabpanel" aria-labelledby="tab-decisions" tabindex="-1">
       <div style="margin-bottom:2rem;">
         <span style="font-size:0.75rem;font-weight:700;color:var(--gov-green);text-transform:uppercase;letter-spacing:0.06em;">TRANSPARENCE PUBLIQUE ABSOLUE</span>
         <h2 style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;margin-top:0.25rem;">Architecture Technique & Décisions de A à Z</h2>
@@ -566,7 +571,7 @@ print(df)</pre>
     </section>
 
     <!-- ================= VUE 5 : CHARTE & FIGMA SPEC ================= -->
-    <section class="view-panel" id="view-charte">
+    <section class="view-panel" id="view-charte" role="tabpanel" aria-labelledby="tab-charte" tabindex="-1">
       <div style="margin-bottom:1.75rem;">
         <span style="font-size:0.75rem;font-weight:700;color:var(--lux-blue);text-transform:uppercase;letter-spacing:0.06em;">DESIGN SYSTEM SOUVERAIN</span>
         <h2 style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;margin-top:0.25rem;">Charte Graphique : Luxembourg & Gouvernance</h2>
@@ -633,14 +638,14 @@ print(df)</pre>
   </main>
 
   <!-- ================= TIROIR D'INSPECTION ================= -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer-panel" id="drawerPanel" aria-labelledby="drawerTitle">
+  <div class="drawer-backdrop" id="drawerBackdrop" inert></div>
+  <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1" inert>
     <div class="drawer-header">
       <div>
         <span class="dm-domain-tag" id="drawerDomain">Mobilité</span>
         <h2 id="drawerTitle" style="font-size:1.35rem;margin-top:0.35rem;font-weight:800;">gold_weather_observations</h2>
       </div>
-      <button class="btn btn-icon" id="drawerCloseBtn" title="Fermer (Échap)">
+      <button class="btn btn-icon" id="drawerCloseBtn" title="Fermer (Échap)" aria-label="Fermer la fiche">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
@@ -755,7 +760,7 @@ print(df)</pre>
   </aside>
 
   <!-- TOAST NOTIFICATION -->
-  <div class="toast" id="toast">
+  <div class="toast" id="toast" role="status" aria-live="polite">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:var(--gov-green)">
       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
       <polyline points="22 4 12 14.01 9 11.01"></polyline>
@@ -778,6 +783,7 @@ print(df)</pre>
     </div>
   </footer>
 
+  <script type="application/ld+json" id="schemaOrg">{}</script>
   <script src="js/app.js"></script>
 </body>
 </html>

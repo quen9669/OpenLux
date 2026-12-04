@@ -7,25 +7,22 @@ from __future__ import annotations
 
 import asyncio
 import os
-import re
 import time
 from contextlib import asynccontextmanager
-from email.utils import formatdate
 from pathlib import Path
 from typing import Any
 
 import duckdb
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import (
     FileResponse,
     JSONResponse,
     PlainTextResponse,
-    Response,
     StreamingResponse,
 )
 from starlette.staticfiles import StaticFiles
 
+from openlux.api.web import API_INFO, discovery, install_http_policies
 from openlux.config import load_sources_config
 from openlux.core.gold import get_gold_table_path
 from openlux.core.gold_query import (
@@ -85,55 +82,8 @@ async def lifespan(_app: FastAPI):
         task.cancel()
 
 
-app = FastAPI(
-    title="OpenLux Hub API",
-    version="0.1.0",
-    summary="Données ouvertes du Luxembourg : tables Gold en lecture seule.",
-    description=(
-        "Tables Gold mesurées (Parquet ZSTD) issues de sources publiques, Zero-PII. "
-        "Catalogue : `/v1/datasets` ; lignes filtrées : `/v1/data/{dataset}` ; exports "
-        "Parquet, CSV, GeoJSON : `/v1/exports/{dataset}.{format}`. Lecture seule, CORS ouvert, "
-        "en-têtes ETag/Last-Modified ; la licence de chaque jeu est celle de ses sources."
-    ),
-    docs_url="/docs",
-    lifespan=lifespan,
-)
-_GOLD_URL = re.compile(r"/v1/(?:data|exports)/([^/]+?)(?:\.(?:parquet|csv|geojson))?")
-_LIVE = ("/health", "/metrics", "/v1/status", "/vitrine.json")
-
-
-def _gold_validators(url_path: str) -> dict[str, str]:
-    """ETag faible et Last-Modified d'une table Gold, d'après son fichier Parquet."""
-    m = _GOLD_URL.fullmatch(url_path)
-    if not (m and (p := get_gold_table_path(m[1]))):
-        return {}
-    st = p.stat()  # POURQUOI : taille + mtime, sans relire le Parquet (hash trop coûteux par appel)
-    tag = f'W/"{st.st_size:x}-{st.st_mtime_ns:x}"'
-    return {"ETag": tag, "Last-Modified": formatdate(st.st_mtime, usegmt=True)}
-
-
-@app.middleware("http")
-async def _http_cache(request: Request, call_next: Any) -> Response:
-    v = _gold_validators(request.url.path)
-    if v and v["ETag"] in request.headers.get("if-none-match", ""):
-        return Response(status_code=304, headers=v)
-    res = await call_next(request)
-    # POURQUOI : l'état de santé n'est jamais servi en cache, même en 503
-    if request.url.path in _LIVE:
-        res.headers["Cache-Control"] = "no-cache"
-    elif res.status_code == 200:
-        res.headers.update(v)
-        res.headers.setdefault("Cache-Control", "public, max-age=300")
-    return res
-
-
-# POURQUOI : ajouté en dernier = couche externe : préflights et réponses 304 portent aussi CORS
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["GET", "HEAD", "OPTIONS"],
-    expose_headers=["ETag", "Last-Modified", "Content-Disposition"],
-)
+app = FastAPI(**API_INFO, docs_url="/docs", lifespan=lifespan)
+install_http_policies(app)
 
 
 def _get_path_or_404(dataset: str) -> Path:
@@ -235,6 +185,8 @@ def export_geojson(dataset: str) -> StreamingResponse:
         headers={"Content-Disposition": f'attachment; filename="{p.stem}.geojson"'},
     )
 
+
+app.include_router(discovery)
 
 # POURQUOI : monté en dernier, il ne masque ainsi aucune route /v1, /health ni /metrics
 _WEB = Path("web").resolve()  # chemin figé à l'import : indépendant du cwd ensuite

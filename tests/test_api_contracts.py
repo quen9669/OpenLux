@@ -118,3 +118,12 @@ def test_cors_read_only_and_http_cache(client: TestClient) -> None:
     )
     assert pre.status_code == 400  # écriture refusée : lecture seule
     assert client.get("/health").headers["cache-control"] == "no-cache"
+
+
+def test_discovery_files(client: TestClient) -> None:
+    sm = client.get("/sitemap.xml").text
+    assert "http://testserver/#dataset/gold_mobility_parkings" in sm
+    assert "Sitemap: http://testserver/sitemap.xml" in client.get("/robots.txt").text
+    assert client.get("/favicon.svg").status_code == 200
+    page = client.get("/").text
+    assert "fonts.googleapis" not in page and 'class="skip-link"' in page
