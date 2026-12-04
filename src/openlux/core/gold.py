@@ -15,7 +15,10 @@ import duckdb
 # POURQUOI : clé métier de chaque table Gold ; à la fusion avec l'historique Parquet on garde la
 # version la plus récente (collected_at_utc) de chaque clé, sans jamais supprimer une clé passée.
 GOLD_KEYS: dict[str, str] = {
-    "gold_weather_observations": "station_id, observed_at_utc",
+    # POURQUOI : clé = point demandé (chef-lieu) et non la maille, partagée par Luxembourg et Mamer
+    "gold_weather_observations": (
+        "COALESCE(CAST(location_index AS VARCHAR), station_id), observed_at_utc"
+    ),
     "gold_air_quality": "station_id, observed_at_utc, pollutant",
     "gold_water_levels": "station_name, observed_at_utc",
     "gold_bathing_water": "site_id",
@@ -83,17 +86,19 @@ def _export_one(
     key = GOLD_KEYS.get(tbl, ", ".join(cols))
     order = "computed_at_utc" if "computed_at_utc" in cols else "collected_at_utc"
     order = order if order in cols else cols[0]
-    src = f"SELECT * FROM {tbl}"
+    # POURQUOI : à collected_at_utc égal, la ligne recalculée par dbt l'emporte sur l'historique,
+    # sinon une colonne ajoutée au modèle (ex. source_id) peut rester NULL au hasard du tri
+    src = f"SELECT *, 1 AS _fresh FROM {tbl}"
     if f.exists() and f.stat().st_size > 0:
-        src = f"SELECT * FROM read_parquet('{f.as_posix()}') UNION ALL BY NAME {src}"
+        src = f"SELECT *, 0 AS _fresh FROM read_parquet('{f.as_posix()}') UNION ALL BY NAME {src}"
     rep = (
         f" REPLACE (MIN(first_seen_utc) OVER (PARTITION BY {key}) AS first_seen_utc)"
         if "first_seen_utc" in cols
         else ""
     )
     q = (
-        f"SELECT *{rep} FROM ({src}) QUALIFY ROW_NUMBER() OVER "
-        f"(PARTITION BY {key} ORDER BY {order} DESC NULLS LAST) = 1 ORDER BY {key}"
+        f"SELECT * EXCLUDE (_fresh){rep} FROM ({src}) QUALIFY ROW_NUMBER() OVER "
+        f"(PARTITION BY {key} ORDER BY {order} DESC NULLS LAST, _fresh DESC) = 1 ORDER BY {key}"
     )
     con.execute(f"COPY ({q}) TO '{t.as_posix()}' (FORMAT PARQUET, CODEC 'ZSTD')")
     return (t, f)

@@ -22,6 +22,8 @@ url = "https://metapi.ana.lu/api/v1/hvd/observations"
 [sources.backup]
 url = "https://data.public.lu/fr/datasets/r/0e03052d-0506-481d-8fd8-98d670103204"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_weather_observations.observed_at_utc"
 required_fields = ["station_id", "observed_at", "temperature_c"]
 min_rows = 1
 
@@ -39,6 +41,8 @@ data_origin = "model"
 [sources.primary]
 url = "https://api.open-meteo.com/v1/forecast?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=temperature_2m,relative_humidity_2m,pressure_msl,wind_speed_10m,precipitation,weather_code&past_days=7&forecast_days=1"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_weather_observations.observed_at_utc"
 required_fields = ["station_id", "observed_at", "temperature_c"]
 min_rows = 1000
 
@@ -56,6 +60,8 @@ data_origin = "model"
 [sources.primary]
 url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=pm10,pm2_5,nitrogen_dioxide,ozone,european_aqi&past_days=7&forecast_days=1"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_air_quality.observed_at_utc"
 required_fields = ["station_id", "observed_at", "pollutant", "value"]
 min_rows = 1000
 
@@ -73,6 +79,8 @@ data_origin = "model"
 [sources.primary]
 url = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=49.61358,49.49309,49.63016,49.74921,50.06544,49.87246,49.77627,49.93862,49.98085,49.80034,49.67539,49.54787&longitude=6.12644,5.97888,6.00558,6.09748,6.05412,6.14802,5.88557,6.19842,5.9372,6.41226,6.41364,6.36027&hourly=birch_pollen,grass_pollen,alder_pollen,mugwort_pollen,ragweed_pollen&past_days=7&forecast_days=1"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_air_quality.observed_at_utc"
 min_rows = 1000
 required_fields = ["station_id", "observed_at", "pollutant", "value"]
 
@@ -92,6 +100,8 @@ url = "https://inondations.public.lu/dam-assets/ctie/datas/Water-Levels-LocalTim
 [sources.backup]
 url = "https://data.public.lu/fr/datasets/r/94fecbb1-4fce-4bee-8f2d-fc03b9fa314f"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_water_levels.observed_at_utc"
 required_fields = ["station_name", "observed_at", "water_level"]
 min_rows = 1000
 
@@ -198,6 +208,8 @@ url = "https://verkehr.autobahn.de/o/autobahn/A1/services/warning"
 [sources.backup]
 url = "https://verkehr.autobahn.de/o/autobahn/A1/services/closure"
 [sources.quality]
+max_data_age_days = 3
+freshness_column = "gold_traffic_events.collected_at_utc"
 required_fields = ["event_id", "start_time_utc"]
 
 [[sources]]
@@ -217,6 +229,8 @@ url = "https://verkehr.autobahn.de/o/autobahn/A8/services/warning"
 [sources.backup]
 url = "https://verkehr.autobahn.de/o/autobahn/A8/services/closure"
 [sources.quality]
+max_data_age_days = 3
+freshness_column = "gold_traffic_events.collected_at_utc"
 required_fields = ["event_id", "start_time_utc"]
 
 [[sources]]
@@ -236,6 +250,8 @@ url = "https://verkehr.autobahn.de/o/autobahn/A64/services/warning"
 [sources.backup]
 url = "https://verkehr.autobahn.de/o/autobahn/A64/services/closure"
 [sources.quality]
+max_data_age_days = 7
+freshness_column = "gold_traffic_events.collected_at_utc"
 required_fields = ["event_id", "start_time_utc"]
 
 [[sources]]
@@ -252,6 +268,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-situation-exchange"
 [sources.quality]
+max_data_age_days = 3
+freshness_column = "gold_transit_disruptions.collected_at_utc"
 required_fields = ["disruption_id", "title"]
 
 [[sources]]
@@ -305,6 +323,8 @@ auth_env_var = "JCDECAUX_API_KEY"
 url = "https://api.cyclocity.fr/contracts/luxembourg/gbfs/v2/station_status.json"
 parser = "veloh_gbfs_status"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_mobility_veloh.observed_at_utc"
 required_fields = ["station_number", "available_bikes"]
 min_rows = 50
 
@@ -322,6 +342,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://feed.vdl.lu/circulation/parking/feed.json"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_mobility_parkings.observed_at_utc"
 required_fields = ["parking_id", "observed_at", "available_spaces"]
 min_rows = 10
 
@@ -339,6 +361,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://my.chargy.lu/b2bev-external-services/resources/kml?API-KEY=486ac6e4-93b8-4369-9c6a-28f7c4e1a81f"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_chargy_stations.collected_at_utc"
 required_fields = ["site_name", "lat", "lon"]
 min_rows = 100
 
@@ -359,6 +383,8 @@ url = "https://opensky-network.org/api/states/all?lamin=49.4&lomin=5.7&lamax=50.
 
 # ───────────────────────────── CHANTIERS ─────────────────────────────
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_aviation.observed_at_utc"
 required_fields = ["icao24", "observed_at", "lat", "lon"]
 
 [[sources]]
@@ -441,6 +467,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://data.public.lu/fr/datasets/r/d3a17cf8-5afc-4bf5-8222-9519e343d29d"
 [sources.quality]
+max_data_age_days = 70
+freshness_column = "gold_fuel_prices.reference_month"
 required_fields = ["energy_type", "reference_month", "price_eur"]
 min_rows = 7
 
@@ -459,6 +487,8 @@ data_origin = "official"
 url = "https://lustat.statec.lu/rest/data/LU1,DSD_PRIX_CONSO@DF_E5100,1.0/all?dimensionAtObservation=AllDimensions"
 headers = { Accept = "application/vnd.sdmx.data+csv;version=2.0.0;labels=name" }
 [sources.quality]
+max_data_age_days = 75
+freshness_column = "gold_inflation.reference_month"
 required_fields = ["time_period", "obs_value"]
 min_rows = 100
 
@@ -476,6 +506,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://api.energy-charts.info/price?bzn=DE-LU&start={last_year}-01-01&end={today}"
 [sources.quality]
+max_data_age_days = 2
+freshness_column = "gold_electricity_spot.observed_at_utc"
 required_fields = ["observed_at", "price_eur_per_mwh"]
 min_rows = 96
 
@@ -651,6 +683,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-luxembourg"
 [sources.quality]
+max_data_age_days = 7
+freshness_column = "gold_weather_warnings.collected_at_utc"
 required_fields = ["alert_id", "area", "onset_utc"]
 
 [[sources]]
@@ -1709,6 +1743,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a1"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_traffic_flow.hour_utc"
 required_fields = ["site_id", "observed_at"]
 min_rows = 1
 
@@ -1726,6 +1762,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a3"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_traffic_flow.hour_utc"
 required_fields = ["site_id", "observed_at"]
 min_rows = 1
 
@@ -1743,6 +1781,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a4"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_traffic_flow.hour_utc"
 required_fields = ["site_id", "observed_at"]
 min_rows = 1
 
@@ -1760,6 +1800,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a6"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_traffic_flow.hour_utc"
 required_fields = ["site_id", "observed_at"]
 min_rows = 1
 
@@ -1777,6 +1819,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a7"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_traffic_flow.hour_utc"
 required_fields = ["site_id", "observed_at"]
 min_rows = 1
 
@@ -1794,6 +1838,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://www.cita.lu/info_trafic/datex/trafficstatus_a13"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_traffic_flow.hour_utc"
 required_fields = ["site_id", "observed_at"]
 min_rows = 1
 
@@ -1811,6 +1857,8 @@ data_origin = "official"
 [sources.primary]
 url = "https://www.cita.lu/info_trafic/datex/trafficstatus_b40"
 [sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_traffic_flow.hour_utc"
 required_fields = ["site_id", "observed_at"]
 min_rows = 1
 

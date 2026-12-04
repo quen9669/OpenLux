@@ -34,12 +34,17 @@ def _licence(spdx: str) -> dict[str, str]:
 
 
 def _rights(d: dict[str, Any]) -> dict[str, Any]:
-    """dct:license si toutes les lignes partagent une licence connue, sinon dct:rights explicite."""
+    """dct:license si une licence couvre toutes les lignes, sinon dct:rights explicite."""
     lic = sorted({s["license_spdx"] for s in d["sources"]})
     if len(lic) == 1 and lic[0] != "unspecified":
         return {"dct:license": _licence(lic[0])}
     label = "Licence propre à chaque ligne, voir source_id : " + (", ".join(lic) or "inconnue")
-    return {"dct:rights": {"@type": "dct:RightsStatement", "rdfs:label": label}}
+    rights = {"dct:rights": {"@type": "dct:RightsStatement", "rdfs:label": label}}
+    # POURQUOI : DCAT-AP HVD exige dct:license ; un mélange CC0 + CC-BY se rediffuse sous CC-BY 4.0
+    # (CC0 n'impose rien). Tout autre mélange (ODbL, etalab, unspecified) reste sans licence unique.
+    if set(lic) == {"CC0-1.0", "CC-BY-4.0"}:
+        return {"dct:license": _licence("CC-BY-4.0")} | rights
+    return rights
 
 
 def _distributions(d: dict[str, Any], base: str | None, gold: Path) -> list[dict[str, Any]]:
