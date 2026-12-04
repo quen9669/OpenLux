@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692565,
+  "row_count": 692567,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-03 23:41:00"
+   "to": "2026-12-04 00:06:00"
   },
-  "last_collected_utc": "2026-12-03 23:41:21",
+  "last_collected_utc": "2026-12-04 00:06:18",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -911,13 +911,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 42832,
+  "row_count": 42972,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-03 23:40:52"
+   "to": "2026-12-03 23:56:50"
   },
-  "last_collected_utc": "2026-12-03 23:41:23",
+  "last_collected_utc": "2026-12-03 23:57:50",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1016,13 +1016,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 9106,
+  "row_count": 9135,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-03 23:41:00"
+   "to": "2026-12-03 23:57:00"
   },
-  "last_collected_utc": "2026-12-03 23:41:23",
+  "last_collected_utc": "2026-12-03 23:57:50",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1120,13 +1120,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 163454,
+  "row_count": 163977,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-03 23:41:23"
+   "to": "2026-12-03 23:57:50"
   },
-  "last_collected_utc": "2026-12-03 23:41:23",
+  "last_collected_utc": "2026-12-03 23:57:50",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2255,13 +2255,13 @@
   "dataset": "gold_traffic_flow",
   "title": "Trafic mesuré horaire sur autoroutes",
   "domain": "Mobilité",
-  "row_count": 6661,
+  "row_count": 6907,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-03 23:33:14"
+   "to": "2026-12-04 00:06:20"
   },
-  "last_collected_utc": "2026-12-03 23:33:14",
+  "last_collected_utc": "2026-12-04 00:06:20",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
