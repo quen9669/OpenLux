@@ -11,6 +11,7 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 - Le site (anciennement V2) devient l'unique site : dossier `web/`, servi sur `/`, sans mention de version. Le préfixe `/v1` reste celui de l'API.
 
 ### Added
+- Bonus communauté (audit data.europa.eu) : `docs/DATA_CATALOG.md` régénéré à chaque publication, flux Atom `/feed.xml`, boutons Copier le lien, Citer (APA/BibTeX), Signaler une erreur et Demander un jeu (issues GitHub pré-remplies), section Réutilisations avec les 2 notebooks.
 - Suivi par run dans `obs_runs` (statut du collecteur, lignes écrites en Bronze, doublons exacts, durée) et métriques `/metrics` par source et par table Gold (`core/run_metrics.py`), base du dashboard Grafana « OpenLux - Qualité des sources ».
 - Table `gold_udata_inventory` : inventaire des 3 224 jeux du portail data.public.lu (producteur, licence, fréquence, formats, audience).
 - Tables `gold_lu_alerts` (LU-Alert, CAP-LU), `gold_transit_stops` (2 805 arrêts GTFS) et `gold_traffic_flow` (trafic mesuré horaire, 7 axes Cita) ; option de source `follow` pour suivre la dernière ressource d'un jeu data.public.lu.
