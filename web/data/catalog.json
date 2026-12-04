@@ -9,13 +9,13 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 729151,
+  "row_count": 729165,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 21:40:00"
+   "to": "2026-12-04 22:03:00"
   },
-  "last_collected_utc": "2026-12-04 21:40:33",
+  "last_collected_utc": "2026-12-04 22:03:22",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -143,15 +143,6 @@
   ],
   "sources": [
    {
-    "source_id": "meteo_cantons_openmeteo",
-    "description": "Météo horaire modélisée sur les 12 chefs-lieux de canton (Open-Meteo)",
-    "url": "https://api.open-meteo.com/v1/forecast",
-    "license_spdx": "CC-BY-4.0",
-    "data_origin": "model",
-    "commercial_use_safe": true,
-    "known_limitations": "Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées."
-   },
-   {
     "source_id": "meteo_findel_meteolux",
     "description": "Observation officielle MeteoLux à la station Luxembourg-Findel (ELLX)",
     "url": "https://metapi.ana.lu/api/v1/hvd/observations",
@@ -236,11 +227,11 @@
   ],
   "hvd": "environment",
   "frequency": "DAILY",
-  "row_count": 3789840,
+  "row_count": 3789960,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 21:00:00"
+   "to": "2026-12-04 22:00:00"
   },
   "last_collected_utc": "2026-12-04 20:55:23",
   "standards": [
@@ -1195,13 +1186,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 53192,
+  "row_count": 53332,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-04 21:39:52"
+   "to": "2026-12-04 21:55:50"
   },
-  "last_collected_utc": "2026-12-04 21:40:33",
+  "last_collected_utc": "2026-12-04 21:56:11",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1345,13 +1336,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 11252,
+  "row_count": 11281,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-04 21:39:00"
+   "to": "2026-12-04 21:55:00"
   },
-  "last_collected_utc": "2026-12-04 21:40:33",
+  "last_collected_utc": "2026-12-04 21:56:12",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1494,13 +1485,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 202156,
+  "row_count": 202679,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-04 21:40:33"
+   "to": "2026-12-04 21:56:12"
   },
-  "last_collected_utc": "2026-12-04 21:40:33",
+  "last_collected_utc": "2026-12-04 21:56:12",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1612,13 +1603,13 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
-  "row_count": 1090,
+  "row_count": 1093,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-04 21:36:59"
+   "to": "2026-12-04 22:10:19"
   },
-  "last_collected_utc": "2026-12-04 21:37:06",
+  "last_collected_utc": "2026-12-04 22:10:23",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -3003,7 +2994,7 @@
    "from": "2026-12-02 21:00:00",
    "to": "2026-12-04 21:00:00"
   },
-  "last_collected_utc": "2026-12-04 21:40:35",
+  "last_collected_utc": "2026-12-04 21:56:22",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -4338,15 +4329,6 @@
     "data_origin": "official",
     "commercial_use_safe": true,
     "known_limitations": "Les jours de congé d'usage (non légaux) ne sont pas inclus."
-   },
-   {
-    "source_id": "meteo_cantons_openmeteo",
-    "description": "Météo horaire modélisée sur les 12 chefs-lieux de canton (Open-Meteo)",
-    "url": "https://api.open-meteo.com/v1/forecast",
-    "license_spdx": "CC-BY-4.0",
-    "data_origin": "model",
-    "commercial_use_safe": true,
-    "known_limitations": "Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées."
    },
    {
     "source_id": "meteo_openmeteo_archive_2020",
