@@ -80,3 +80,19 @@ def test_recomputed_row_wins_tie_and_weather_key_is_the_requested_point(tmp_path
     export_gold_parquets(db, gold)
     assert _count(pq) == 2  # les deux chefs-lieux, plus un seul pour la maille
     assert _count(pq, "source_id IS NULL") == 0  # à égalité, la ligne recalculée l'emporte
+
+
+def test_snapshot_table_keeps_only_current_timetable(tmp_path: Path) -> None:
+    db, gold = tmp_path / "t.duckdb", tmp_path / "gold"
+    gold.mkdir()
+    pq = gold / "gold_transit_stop_times.parquet"
+    ddl = (
+        "CREATE OR REPLACE TABLE gold_transit_stop_times (feed_start_date DATE, trip_id VARCHAR, "
+        "stop_sequence INTEGER, collected_at_utc TIMESTAMP)"
+    )
+    for feed in ("2026-11-25", "2026-12-02"):
+        with duckdb.connect(str(db)) as con:
+            con.execute(ddl)
+            con.execute(f"INSERT INTO gold_transit_stop_times VALUES ('{feed}', 't', 1, now())")
+        export_gold_parquets(db, gold)
+    assert _count(pq) == 1 and _count(pq, "feed_start_date = '2026-12-02'") == 1

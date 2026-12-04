@@ -34,6 +34,8 @@ GOLD_KEYS: dict[str, str] = {
     "gold_geoportail_features": "collection_id, feature_id",
     "gold_lu_alerts": "alert_id",
     "gold_transit_stops": "stop_id",
+    "gold_transit_stop_times": "feed_start_date, trip_id, stop_sequence",
+    "gold_transit_service_dates": "feed_start_date, service_id, service_date",
     "gold_traffic_flow": "site_id, hour_utc",
     "gold_udata_inventory": "dataset_id",
     "gold_statec_series": "dataset_id, series_key, time_period",
@@ -50,6 +52,11 @@ GOLD_KEYS: dict[str, str] = {
     "gold_strikes_news": "article_id",
     "gold_luxembourg_daily_context": "context_date, canton",
 }
+
+# POURQUOI : exception à la rétention cumulative : chaque GTFS hebdomadaire republie ~7 mois
+# d'horaires (770 k passages, 3,6 Mo) ; cumuler dépasserait la limite GitHub de 100 Mo par fichier
+# en ~6 mois. La table Gold = horaires en vigueur ; l'historique complet reste dans le Bronze.
+GOLD_SNAPSHOT = {"gold_transit_stop_times"}
 
 # POURQUOI : une table dérivée d'autres tables Gold n'a pas de source_id propre : sa provenance
 # (licences, Trust Score) est celle des lignes que son modèle dbt lit (mêmes filtres que le SQL).
@@ -89,7 +96,7 @@ def _export_one(
     # POURQUOI : à collected_at_utc égal, la ligne recalculée par dbt l'emporte sur l'historique,
     # sinon une colonne ajoutée au modèle (ex. source_id) peut rester NULL au hasard du tri
     src = f"SELECT *, 1 AS _fresh FROM {tbl}"
-    if f.exists() and f.stat().st_size > 0:
+    if f.exists() and f.stat().st_size > 0 and tbl not in GOLD_SNAPSHOT:
         src = f"SELECT *, 0 AS _fresh FROM read_parquet('{f.as_posix()}') UNION ALL BY NAME {src}"
     rep = (
         f" REPLACE (MIN(first_seen_utc) OVER (PARTITION BY {key}) AS first_seen_utc)"
