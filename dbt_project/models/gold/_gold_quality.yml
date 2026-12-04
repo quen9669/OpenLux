@@ -1,6 +1,10 @@
 version: 2
-# POURQUOI : une observation datée dans le futur est une prévision ou un fuseau mal lu.
-# severity warn : la source passe en ATTENTION (core/checks.py) sans bloquer l'export Gold.
+# Tests de plausibilité (severity warn : la source passe en ATTENTION via core/checks.py, l'export
+# Gold n'est jamais bloqué). Chaque borne est physique ou réglementaire, pas statistique : une valeur
+# hors borne est une erreur de parseur, d'unité ou de capteur, jamais une donnée rare.
+# Les tables alimentées en continu ne testent que les 2 derniers jours de collecte : un défaut ancien,
+# déjà vu, ne doit pas garder la source en ATTENTION pendant toute la rétention Bronze.
+# source_id non nul : chaque ligne publiée doit dire de quelle source elle vient.
 models:
   - name: gold_weather_observations
     columns:
@@ -8,33 +12,302 @@ models:
         data_tests:
           - not_in_future:
               config: {severity: warn}
+      - name: temperature_c
+        data_tests:
+          - {in_range: {arguments: {min_value: -35, max_value: 45}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}  # records LU : -25 / +40 °C
+      - name: humidity_pct
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 100}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: pressure_hpa
+        data_tests:
+          - {in_range: {arguments: {min_value: 900, max_value: 1100}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: wind_speed_kmh
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 250}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: precipitation_mm
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 150}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}  # par heure
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
   - name: gold_air_quality
     columns:
       - name: observed_at_utc
         data_tests:
           - not_in_future:
               config: {severity: warn}
+      - name: value
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 2000}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}  # µg/m³, grains/m³ ou indice EAQI
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
   - name: gold_water_levels
     columns:
       - name: observed_at_utc
         data_tests:
           - not_in_future:
               config: {severity: warn}
+      - name: unit
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['cm', 'm']}
+              config: {severity: warn}
+      - name: water_level
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 1500}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}  # cm ; Esch-Sûre (m NN) reste < 400
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
   - name: gold_mobility_veloh
     columns:
       - name: observed_at_utc
         data_tests:
           - not_in_future:
               config: {severity: warn}
+          - {in_range: {arguments: {min_value: "TIMESTAMP '2015-01-01'"}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}  # date sentinelle 0001-01-01 de l'API
+      - name: available_bikes
+        data_tests:
+          - not_above:
+              arguments: {other: capacity, where_extra: "capacity > 0"}
+              config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
   - name: gold_mobility_parkings
     columns:
       - name: observed_at_utc
         data_tests:
           - not_in_future:
               config: {severity: warn}
+      - name: available_spaces
+        data_tests:
+          - not_above:
+              arguments: {other: total_capacity}
+              config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}
+      - name: occupancy_pct
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 100}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_chargy_stations
+    columns:
+      - name: connectors_available
+        data_tests:
+          - not_above:
+              arguments: {other: connectors_total}
+              config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}
+      - name: max_power_kw
+        data_tests:
+          - {in_range: {arguments: {min_value: 1, max_value: 1000}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
   - name: gold_aviation
     columns:
       - name: observed_at_utc
         data_tests:
           - not_in_future:
               config: {severity: warn}
+      - name: baro_altitude_m
+        data_tests:
+          - {in_range: {arguments: {min_value: -500, max_value: 20000}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: velocity_ms
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 350}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}  # avion de ligne < 300 m/s
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_traffic_flow
+    columns:
+      - name: avg_speed_kmh
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 250}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: avg_occupancy_pct
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 100}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: avg_flow_veh_per_h
+        data_tests:
+          - {in_range: {arguments: {min_value: 0, max_value: 10000}, config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}}}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_electricity_spot
+    columns:
+      - name: price_eur_per_mwh
+        data_tests:
+          - {in_range: {arguments: {min_value: -500, max_value: 4000}, config: {severity: warn}}}  # bornes harmonisées du day-ahead européen
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_fuel_prices
+    columns:
+      - name: price_eur
+        data_tests:
+          - {in_range: {arguments: {min_value: 0.01, max_value: 20}, config: {severity: warn}}}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_inflation
+    columns:
+      - name: annual_change_pct
+        data_tests:
+          - {in_range: {arguments: {min_value: -20, max_value: 30}, config: {severity: warn}}}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_unemployment
+    columns:
+      - name: job_seekers
+        data_tests:
+          - {in_range: {arguments: {min_value: 0}, config: {severity: warn}}}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_building_permits
+    columns:
+      - name: dwellings
+        data_tests:
+          - {in_range: {arguments: {min_value: 0}, config: {severity: warn}}}
+      - name: reference_year
+        data_tests:
+          - {in_range: {arguments: {min_value: 1990, max_value: 2100}, config: {severity: warn}}}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_housing_prices
+    columns:
+      - name: avg_price_eur_m2
+        data_tests:
+          - {in_range: {arguments: {min_value: 1000, max_value: 30000}, config: {severity: warn}}}
+      - name: offers_count
+        data_tests:
+          - {in_range: {arguments: {min_value: 0}, config: {severity: warn}}}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_culture_events
+    columns:
+      - name: start_utc
+        data_tests:
+          - not_above:
+              arguments: {other: end_utc}
+              config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_roadworks
+    columns:
+      - name: start_time_utc
+        data_tests:
+          - not_above:
+              arguments: {other: end_time_utc}
+              config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_traffic_events
+    columns:
+      - name: start_time_utc
+        data_tests:
+          - not_above:
+              arguments: {other: end_time_utc}
+              config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_transit_disruptions
+    columns:
+      - name: start_time_utc
+        data_tests:
+          - not_above:
+              arguments: {other: end_time_utc}
+              config: {severity: warn, where: "collected_at_utc >= CAST(current_timestamp AS TIMESTAMP) - INTERVAL 2 DAY"}
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_bathing_water
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_equipment
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_geoportail_features
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_holidays
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_lu_alerts
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_petitions
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_statec_series
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_strikes_news
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_transit_stops
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_udata_inventory
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_weather_warnings
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
