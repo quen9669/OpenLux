@@ -186,9 +186,10 @@ def _dispatch(a: argparse.Namespace) -> int:
 
         mcp.run()
     elif a.cmd == "publish":
-        from openlux.publish.opendata_lu import publish_to_data_public_lu
+        from openlux.publish.opendata_lu import publish_to_data_public_lu, write_site_catalog
 
         res = publish_to_data_public_lu(dry_run=a.dry_run)
+        write_site_catalog()
         print(f"Publication data.public.lu ({res['status']}).")
     elif a.cmd == "status":
         db = "data/openlux.duckdb" if Path("data/openlux.duckdb").exists() else ":memory:"

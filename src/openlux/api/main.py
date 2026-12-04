@@ -13,11 +13,12 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import (
     FileResponse,
     JSONResponse,
     PlainTextResponse,
+    Response,
     StreamingResponse,
 )
 from starlette.staticfiles import StaticFiles
@@ -33,6 +34,7 @@ from openlux.core.health import build_health, build_vitrine
 from openlux.core.monitoring import build_monitoring_payload, format_prometheus_metrics
 from openlux.core.quality import get_latest_source_health, get_source_run_history
 from openlux.core.run_metrics import format_run_metrics
+from openlux.publish.community import atom_feed
 from openlux.publish.opendata_lu import build_catalog
 
 _cached_health: dict[str, Any] = {}
@@ -182,6 +184,13 @@ def export_geojson(dataset: str) -> StreamingResponse:
         media_type="application/geo+json",
         headers={"Content-Disposition": f'attachment; filename="{p.stem}.geojson"'},
     )
+
+
+@app.get("/feed.xml")
+def get_feed(request: Request) -> Response:
+    if not (xml := atom_feed(build_catalog(), str(request.base_url))):
+        raise HTTPException(status_code=404, detail="Aucune collecte mesurée.")
+    return Response(xml, media_type="application/atom+xml")
 
 
 # POURQUOI : monté en dernier, il ne masque ainsi aucune route /v1, /health ni /metrics

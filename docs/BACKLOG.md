@@ -56,3 +56,15 @@ Toute implémentation future issue de ce backlog devra respecter les principes f
 2. **Budget de code strict** : Préservation du cœur Python $< 1\,500$ lignes.
 3. **Zéro-PII & Factual-Only** : Filtrage automatique systématique de tout nom ou identifiant personnel.
 4. **Pas de contournement de sécurité** : Respect absolu des CGU et des robots.txt.
+
+---
+
+## Domaines sans source fiable (retirés)
+
+- **Radioactivité ambiante** : les valeurs EURDEP/REMAP exigent une authentification ; seule la liste des 14 sondes est publique.
+- **Bruit** : cartes stratégiques (polygones) sans série temporelle exploitable.
+- **Trafic wallon (E411/E25)** : le flux DATEX II exige des identifiants.
+- **Temps réel RGTR/CFL/TICE** : l'API mobiliteit.lu exige une clé `accessId`.
+- **Ouvertures dominicales** : aucune source machine-lisible.
+- **LU-Alert** : publié en CAP sur data.public.lu, mais sans URL stable « dernière alerte » (un fichier par alerte).
+- **Agendas visitluxembourg, Luxexpo, Stade, Coque** : aucune donnée structurée (ni API ni JSON-LD).

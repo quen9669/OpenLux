@@ -103,3 +103,8 @@ def test_health_states_from_payload() -> None:
     assert build_health(ok, "1")["etat"] == "en_service"
     h = build_health(ko, "1")
     assert h["etat"] == "degrade" and h["controles"][0]["detail"] == "HTTP 500"
+
+
+def test_feed_never_invents_dates(client: TestClient) -> None:
+    # POURQUOI : la table de test n'a pas de collected_at_utc : aucune date de mise à jour à publier
+    assert client.get("/feed.xml").status_code == 404

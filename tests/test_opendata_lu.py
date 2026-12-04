@@ -60,8 +60,24 @@ def test_metadata_files(tmp_path: Path) -> None:
 
 
 def test_site_catalog_snapshot(tmp_path: Path) -> None:
-    out = write_site_catalog(_gold(tmp_path), tmp_path / "site")
+    doc = tmp_path / "DATA_CATALOG.md"
+    out = write_site_catalog(_gold(tmp_path), tmp_path / "site", doc)
     assert out.exists() and "gold_fuel_prices" in out.read_text(encoding="utf-8")
+    md = doc.read_text(encoding="utf-8")  # même catalogue mesuré, régénéré au même moment
+    assert "## 1 tables Gold" in md and "| `gold_fuel_prices` |" in md and "2024-11-24" not in md
+    assert "| `fuel_prices_lu` |" in md and "2026-11-24 10:00 UTC" in md
+
+
+def test_atom_feed_uses_measured_dates(tmp_path: Path) -> None:
+    from xml.dom.minidom import parseString
+
+    from openlux.publish.community import atom_feed
+
+    xml = atom_feed(build_catalog(_gold(tmp_path)), "https://ex.lu/")
+    doc = parseString(xml or "")
+    assert doc.getElementsByTagName("updated")[0].firstChild.data == "2026-11-24T10:00:00Z"
+    assert "https://ex.lu/#dataset/gold_fuel_prices" in xml
+    assert atom_feed([], "https://ex.lu/") is None  # aucune date inventée
 
 
 def test_cli_publish_options() -> None:

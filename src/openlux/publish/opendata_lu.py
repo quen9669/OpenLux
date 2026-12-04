@@ -14,6 +14,7 @@ from typing import Any
 import duckdb
 
 from openlux.config import load_sources_config
+from openlux.publish.community import write_data_catalog
 from openlux.publish.tables import TABLE_INFO
 
 _TIME_COLS = (
@@ -145,13 +146,16 @@ def generate_dcat_ap_lu(gold_dir: Path = Path("data/gold")) -> dict[str, Any]:
     }
 
 
-def write_site_catalog(gold_dir: Path = Path("data/gold"), site_dir: Path = Path("web")) -> Path:
-    """Instantané du catalogue pour le site statique (fonctionne sans API, chiffres réels)."""
-    out = site_dir / "data" / "catalog.json"
+def write_site_catalog(
+    gold_dir: Path = Path("data/gold"),
+    site_dir: Path = Path("web"),
+    doc: Path = Path("docs/DATA_CATALOG.md"),
+) -> Path:
+    """Instantané du catalogue pour le site statique et docs/DATA_CATALOG.md (mêmes chiffres)."""
+    out, cat = site_dir / "data" / "catalog.json", build_catalog(gold_dir)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(
-        json.dumps(build_catalog(gold_dir), ensure_ascii=False, indent=1), encoding="utf-8"
-    )
+    out.write_text(json.dumps(cat, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_data_catalog(cat, doc)
     return out
 
 
