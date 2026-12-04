@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692615,
+  "row_count": 692630,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 02:30:00"
+   "to": "2026-12-04 03:07:00"
   },
-  "last_collected_utc": "2026-12-04 02:30:37",
+  "last_collected_utc": "2026-12-04 03:07:46",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -183,11 +183,11 @@
   "dataset": "gold_air_quality",
   "title": "Qualité de l'air et pollens (modèle CAMS)",
   "domain": "Environnement",
-  "row_count": 3787560,
+  "row_count": 3787680,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 02:00:00"
+   "to": "2026-12-04 03:00:00"
   },
   "last_collected_utc": "2026-12-04 01:59:46",
   "standards": [
@@ -920,13 +920,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 44232,
+  "row_count": 44512,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-04 02:29:52"
+   "to": "2026-12-04 03:06:52"
   },
-  "last_collected_utc": "2026-12-04 02:30:43",
+  "last_collected_utc": "2026-12-04 03:07:50",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1025,13 +1025,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 9396,
+  "row_count": 9454,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-04 02:29:00"
+   "to": "2026-12-04 03:06:00"
   },
-  "last_collected_utc": "2026-12-04 02:30:43",
+  "last_collected_utc": "2026-12-04 03:07:51",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1129,13 +1129,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 168684,
+  "row_count": 169730,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-04 02:30:43"
+   "to": "2026-12-04 03:07:51"
   },
-  "last_collected_utc": "2026-12-04 02:30:43",
+  "last_collected_utc": "2026-12-04 03:07:51",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2268,9 +2268,9 @@
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-04 02:36:24"
+   "to": "2026-12-04 02:56:05"
   },
-  "last_collected_utc": "2026-12-04 02:36:24",
+  "last_collected_utc": "2026-12-04 02:56:05",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -2606,7 +2606,7 @@
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-03 20:50:51",
+  "last_collected_utc": "2026-12-04 02:55:57",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2813,7 +2813,7 @@
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-03 20:50:51",
+  "last_collected_utc": "2026-12-04 02:55:57",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
