@@ -14,12 +14,14 @@ from typing import Any
 import duckdb
 
 from openlux.config import load_sources_config
+from openlux.core.gold import gold_source_ids
 from openlux.publish.community import write_data_catalog
 from openlux.publish.tables import TABLE_INFO
 
 _TIME_COLS = (
-    "observed_at_utc", "context_date", "reference_month", "reference_year", "holiday_date",
-    "start_time_utc", "start_utc", "filing_date", "published_at_utc", "collected_at_utc",
+    "observed_at_utc", "hour_utc", "context_date", "reference_month", "reference_year",
+    "holiday_date", "start_time_utc", "start_utc", "filing_date", "published_at_utc",
+    "collected_at_utc",
 )  # fmt: skip
 
 
@@ -58,11 +60,7 @@ def _describe(con: duckdb.DuckDBPyConnection, p: Path, sources: dict) -> dict[st
     )
     last = "MAX(collected_at_utc)::VARCHAR" if "collected_at_utc" in names else "NULL"
     n, last_c = con.execute(f"SELECT COUNT(*), {last} FROM {q}").fetchone()
-    sids = (
-        [r[0] for r in con.execute(f"SELECT DISTINCT source_id FROM {q} ORDER BY 1").fetchall()]
-        if "source_id" in names
-        else []
-    )
+    sids = gold_source_ids(con, p)
     domain, title, stds = TABLE_INFO.get(p.stem, ("Autre", p.stem, []))
     return {
         "dataset": p.stem,

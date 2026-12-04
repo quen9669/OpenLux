@@ -6,6 +6,13 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added
+- Quick wins de l'audit data.europa.eu : CORS lecture seule, ETag/Last-Modified/Cache-Control et 304 sur `/v1/data` et `/v1/exports`, `/robots.txt`, `/sitemap.xml`, permaliens `#dataset/<id_table>`, balisage schema.org `DataCatalog`/`Dataset`, favicon ; accessibilité WCAG (lien d'évitement, onglets ARIA au clavier, tiroir modal avec focus piégé et restauré).
+
+### Fixed
+- Polices servies depuis `web/fonts/` : plus aucun appel à Google Fonts.
+- `gold_traffic_flow` a un `source_id` et sa commune ; `gold_events` et `gold_luxembourg_daily_context` héritent de la provenance de leurs tables parentes (licence et Trust Score affichés).
+
 ### Changed
 - Sidecar Tailscale dans `infra/collector/docker-compose.yml` : site joignable en privé sur `https://openlux.<tailnet>.ts.net`.
 - Le site (anciennement V2) devient l'unique site : dossier `web/`, servi sur `/`, sans mention de version. Le préfixe `/v1` reste celui de l'API.

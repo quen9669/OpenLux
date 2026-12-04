@@ -48,6 +48,32 @@ GOLD_KEYS: dict[str, str] = {
     "gold_luxembourg_daily_context": "context_date, canton",
 }
 
+# POURQUOI : une table dérivée d'autres tables Gold n'a pas de source_id propre : sa provenance
+# (licences, Trust Score) est celle des lignes que son modèle dbt lit (mêmes filtres que le SQL).
+GOLD_LINEAGE: dict[str, tuple[tuple[str, str], ...]] = {
+    "gold_events": (("gold_culture_events", "TRUE"),),
+    "gold_luxembourg_daily_context": (
+        ("gold_weather_observations", "data_origin = 'model'"),
+        ("gold_air_quality", "pollutant = 'european_aqi'"),
+        ("gold_holidays", "country_code = 'LU'"),
+        ("gold_traffic_events", "country_code = 'LU'"),
+        ("gold_roadworks", "TRUE"),
+    ),
+}
+
+
+def gold_source_ids(con: duckdb.DuckDBPyConnection, path: Path) -> list[str]:
+    """Sources réelles d'une table Gold : sa colonne source_id, ou celles de ses tables parentes."""
+    parts = [
+        f"SELECT source_id FROM read_parquet('{f.as_posix()}') WHERE {where}"
+        for t, where in GOLD_LINEAGE.get(path.stem, ((path.stem, "TRUE"),))
+        if (f := path.with_name(f"{t}.parquet")).exists()
+    ]
+    with contextlib.suppress(duckdb.Error):
+        q = f"SELECT DISTINCT source_id FROM ({' UNION ALL '.join(parts)}) ORDER BY 1"
+        return [r[0] for r in con.execute(q).fetchall() if r[0]] if parts else []
+    return []
+
 
 def _export_one(
     con: duckdb.DuckDBPyConnection, tbl: str, tmp: Path, target: Path

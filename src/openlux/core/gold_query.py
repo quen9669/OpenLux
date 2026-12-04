@@ -16,6 +16,7 @@ from typing import Any
 import duckdb
 
 from openlux.config import load_sources_config
+from openlux.core.gold import gold_source_ids
 from openlux.core.quality import get_latest_source_health
 
 HAVERSINE_KM = (
@@ -43,11 +44,7 @@ def get_gold_metadata(
 ) -> dict[str, Any]:
     """Métadonnées mesurées : sources réelles de la table et leur dernier état de collecte."""
     with duckdb.connect(":memory:") as con:
-        try:
-            q = "SELECT DISTINCT source_id FROM read_parquet(?) ORDER BY 1"
-            sids = [r[0] for r in con.execute(q, [parquet_path.as_posix()]).fetchall() if r[0]]
-        except duckdb.Error:
-            sids = []
+        sids = gold_source_ids(con, parquet_path)
     cfg, health = load_sources_config(), {}
     if Path(duckdb_path).exists():
         with (

@@ -60,21 +60,22 @@ est régénéré par `scripts/build_reference_seeds.py` depuis les limites admin
 | `core/parsers_civic.py` | Fériés LU et OpenHolidays, MeteoAlarm, pétitions CHD, ADEM, LUSTAT SDMX, carburants. |
 | `core/parsers_files.py` | XLSX (stdlib), GML INSPIRE (inverse LAEA EPSG:3035 → WGS84), Overpass, mymaps. |
 | `core/parsers_culture.py` | echo.lu (avec statut, format, public), agenda VdL, Rockhal, Opderschmelz (HTML), RSS grèves. |
-| `core/gold.py` | Export Parquet par clé (`GOLD_KEYS`), registre des tables. |
+| `core/gold.py` | Export Parquet par clé (`GOLD_KEYS`), registre des tables, provenance des tables dérivées (`GOLD_LINEAGE`, `gold_source_ids`). |
 | `core/gold_query.py` | Lecture paramétrée (`?`), filtre rayon (haversine SQL), streaming CSV et GeoJSON, métadonnées mesurées. |
 | `core/checks.py` | Contrôles après dbt : validité par source (`run_results.json` + `manifest.json` → tables `gold_*` → `source_id`), chute de volume (< 50 % de la médiane des 5 derniers runs, sources avec `min_rows` > 0 seulement), `required_fields` vides. |
 | `core/quality.py` / `core/monitoring.py` | Trust Score (un échec de collecte vaut toujours `ERROR`), `obs_runs`, `STATUS.md`, `/v1/status`. |
 | `core/run_metrics.py` | `/metrics` : volumétrie par source depuis `obs_runs` (passages par statut, lignes écrites en Bronze, doublons exacts, durée, cause du dernier échec, dernier succès, cadence, SLA) et par table Gold (lignes, clés en double). Alimente le dashboard Grafana « OpenLux - Qualité des sources » (dépôt Référentiel). |
 | `publish/opendata_lu.py`, `publish/tables.py` | Catalogue mesuré (volumes, couverture, sources, licences) → API, site, Data Package, DCAT-AP-LU. |
-| `publish/community.py` | Vues dérivées du même catalogue : `docs/DATA_CATALOG.md` (régénéré avec `catalog.json`) et flux Atom `/feed.xml` (date d'entrée = dernière collecte mesurée). |
-| `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/data`, `/v1/exports`, `/v1/status`, `/feed.xml`) et 4 outils MCP. |
+| `publish/community.py` | Vues dérivées du même catalogue : `docs/DATA_CATALOG.md` (régénéré avec `catalog.json`) et flux Atom (date d'entrée = dernière collecte mesurée). |
+| `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/data`, `/v1/exports`, `/v1/status`) et 4 outils MCP. |
+| `api/web.py` | Politique HTTP (CORS lecture seule, ETag/Last-Modified/Cache-Control, 304), métadonnées OpenAPI, `/robots.txt`, `/sitemap.xml` et `/feed.xml` (Atom). |
 
 ## 5. Tables Gold (25)
 
 Environnement : `gold_weather_observations`, `gold_air_quality` (+ pollens), `gold_water_levels`,
 `gold_bathing_water`, `gold_weather_warnings`. Mobilité : `gold_traffic_events` (LU, FR, DE),
 `gold_roadworks`, `gold_transit_disruptions`, `gold_mobility_veloh`, `gold_mobility_parkings`,
-`gold_chargy_stations`, `gold_aviation`, `gold_transit_stops` (GTFS), `gold_traffic_flow` (trafic mesuré Cita, moyenne horaire). Vie civique : `gold_lu_alerts` (LU-Alert). Économie : `gold_fuel_prices`, `gold_inflation`, `gold_statec_series` (16 séries STATEC en format long),
+`gold_chargy_stations`, `gold_aviation`, `gold_transit_stops` (GTFS), `gold_traffic_flow` (trafic mesuré Cita, moyenne horaire, avec `source_id` et commune/canton). Vie civique : `gold_lu_alerts` (LU-Alert). Économie : `gold_fuel_prices`, `gold_inflation`, `gold_statec_series` (16 séries STATEC en format long),
 `gold_electricity_spot`, `gold_unemployment`. Logement : `gold_building_permits`, `gold_housing_prices`.
 Catalogue : `gold_udata_inventory` (3 224 jeux data.public.lu). Calendrier : `gold_holidays`. Territoire : `gold_equipment`, `gold_geoportail_features` (7 collections OGC API Features, parser `ogc_features`). Vie civique : `gold_petitions`.
 Culture : `gold_culture_events` (une ligne par fiche source), `gold_events` (une ligne par événement réel). Actualité : `gold_strikes_news`. Synthèse : `gold_luxembourg_daily_context`
@@ -100,7 +101,7 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 ## 6. Qualité
 
-- `pytest` (83 tests, 100 % hors ligne) sur de **vraies réponses réduites** (`tests/fixtures/`, capturées le 24/11/2026).
+- `pytest` (107 tests, 100 % hors ligne) sur de **vraies réponses réduites** (`tests/fixtures/`, capturées le 24/11/2026).
 - `dbt test` : unicité des clés Gold, absence d'e-mail ou de téléphone dans les textes, points rattachés à un canton situés dans l'emprise du Luxembourg (bloquants) ; `not_in_future` sur `observed_at_utc` des 6 tables d'observation (`models/gold/_gold_quality.yml`, `severity: warn`, non bloquant).
 - Trust Score = 0,35 × fraîcheur + 0,25 × complétude (`min_rows`) + 0,20 × validité + 0,20 × source (backup 80) ; échec de collecte ⇒ `ERROR` (< 60). Le pipeline collecte, lance dbt, **puis** note : la validité = % de nœuds dbt réussis touchant les tables Gold de la source. Validité < 100, champ requis vide ou chute de volume ⇒ `ATTENTION` (score ≤ 84), avec le constat dans `error_message` (« Anomalie » du site). Un `dbt seed/run/test` en erreur arrête l'export, mais `STATUS.md` est d'abord régénéré.
 - Fraîcheur de la donnée : le drawer du site affiche le max de la colonne temporelle (`coverage.to`) et son âge, distinct de la date de collecte.
@@ -110,6 +111,10 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 - `openlux serve` : `/` sert le site (`web/`) ; l'ancien portail à catalogue codé en dur a été retiré.
 - Le site lit `/v1/datasets` et `/v1/status`, sinon l'instantané `web/data/catalog.json` régénéré à chaque `openlux run` (et `openlux publish`), en même temps que `docs/DATA_CATALOG.md`. Aucun chiffre n'est écrit à la main. Dans l'image du collecteur, `docs/DATA_CATALOG.md` est un lien vers `data/DATA_CATALOG.md` (volume) que `sync_gold.sh` recopie et pousse avec le Gold.
+- Provenance : le catalogue et `/v1/data/{dataset}._meta` lisent `source_id` dans la table ; pour une table dérivée (`gold_events`, `gold_luxembourg_daily_context`), dans ses tables parentes déclarées dans `GOLD_LINEAGE`, avec les filtres du modèle dbt.
+- HTTP : CORS ouvert en lecture (`GET`, `HEAD`, `OPTIONS`) ; `/v1/data` et `/v1/exports` portent un ETag faible (taille + mtime du Parquet) et `Last-Modified`, et répondent 304 ; `Cache-Control` public 5 min, `no-cache` pour `/health`, `/metrics`, `/v1/status`, `/vitrine.json`.
+- Site : polices auto-hébergées (`web/fonts/`, OFL), aucun appel à un CDN tiers depuis le portail (la page `/docs` de FastAPI charge encore Swagger UI depuis jsDelivr). Permaliens `#<vue>` et `#dataset/<id_table>` (`datasetPermalink(d)` dans `app.js`), balisage schema.org `DataCatalog`/`Dataset` injecté après chargement du catalogue, `favicon.svg`, OpenGraph.
+- Accessibilité (WCAG 2.1 AA) : lien d'évitement, focus visible, motif WAI-ARIA Tabs (flèches, Début, Fin) pour la navigation et les exemples de code, tiroir en dialogue modal (focus piégé, reste de la page `inert`, focus restauré à la fermeture).
 - Communauté, sans backend : le tiroir d'un jeu propose Copier le lien (`#dataset/<table>`), Citer (APA, BibTeX, avec sources et licences) et Signaler une erreur ; le catalogue propose Demander un jeu. Ce sont des liens GitHub Issues pré-remplis. L'onglet API présente les 2 notebooks (`notebooks/`) et le flux Atom `/feed.xml` (aussi annoncé par `<link rel="alternate">`).
 - GitHub Actions (`data_pipeline.yml`, toutes les 30 min) : `openlux run --due` (seuls les flux échus), puis commit de `data/gold`, `STATUS.md`, `web/data/catalog.json` et `docs/DATA_CATALOG.md`. `data/openlux.duckdb` (`obs_runs`) est restauré d'un run à l'autre par `actions/cache` : `UNCHANGED`, `--due` et les alertes s'appuient sur cet historique.
 

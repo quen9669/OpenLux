@@ -105,6 +105,30 @@ def test_health_states_from_payload() -> None:
     assert h["etat"] == "degrade" and h["controles"][0]["detail"] == "HTTP 500"
 
 
+def test_cors_read_only_and_http_cache(client: TestClient) -> None:
+    url = "/v1/exports/gold_mobility_parkings.csv"
+    res = client.get(url, headers={"Origin": "https://example.org"})
+    assert res.headers["access-control-allow-origin"] == "*"
+    assert res.headers["cache-control"] == "public, max-age=300" and res.headers["last-modified"]
+    etag = res.headers["etag"]
+    assert client.get(url, headers={"If-None-Match": etag}).status_code == 304
+    assert client.head("/v1/exports/gold_mobility_parkings.parquet").status_code == 200
+    pre = client.options(
+        url, headers={"Origin": "https://x.org", "Access-Control-Request-Method": "POST"}
+    )
+    assert pre.status_code == 400  # écriture refusée : lecture seule
+    assert client.get("/health").headers["cache-control"] == "no-cache"
+
+
+def test_discovery_files(client: TestClient) -> None:
+    sm = client.get("/sitemap.xml").text
+    assert "http://testserver/#dataset/gold_mobility_parkings" in sm
+    assert "Sitemap: http://testserver/sitemap.xml" in client.get("/robots.txt").text
+    assert client.get("/favicon.svg").status_code == 200
+    page = client.get("/").text
+    assert "fonts.googleapis" not in page and 'class="skip-link"' in page
+
+
 def test_feed_never_invents_dates(client: TestClient) -> None:
     # POURQUOI : la table de test n'a pas de collected_at_utc : aucune date de mise à jour à publier
     assert client.get("/feed.xml").status_code == 404

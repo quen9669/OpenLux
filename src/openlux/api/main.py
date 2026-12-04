@@ -13,16 +13,16 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import (
     FileResponse,
     JSONResponse,
     PlainTextResponse,
-    Response,
     StreamingResponse,
 )
 from starlette.staticfiles import StaticFiles
 
+from openlux.api.web import API_INFO, discovery, install_http_policies
 from openlux.config import load_sources_config
 from openlux.core.gold import get_gold_table_path
 from openlux.core.gold_query import (
@@ -34,7 +34,6 @@ from openlux.core.health import build_health, build_vitrine
 from openlux.core.monitoring import build_monitoring_payload, format_prometheus_metrics
 from openlux.core.quality import get_latest_source_health, get_source_run_history
 from openlux.core.run_metrics import format_run_metrics
-from openlux.publish.community import atom_feed
 from openlux.publish.opendata_lu import build_catalog
 
 _cached_health: dict[str, Any] = {}
@@ -83,7 +82,8 @@ async def lifespan(_app: FastAPI):
         task.cancel()
 
 
-app = FastAPI(title="OpenLux Hub API", version="0.1.0", docs_url="/docs", lifespan=lifespan)
+app = FastAPI(**API_INFO, docs_url="/docs", lifespan=lifespan)
+install_http_policies(app)
 
 
 def _get_path_or_404(dataset: str) -> Path:
@@ -160,13 +160,13 @@ def get_data(
     }
 
 
-@app.get("/v1/exports/{dataset}.parquet")
+@app.api_route("/v1/exports/{dataset}.parquet", methods=["GET", "HEAD"])
 def export_parquet(dataset: str) -> FileResponse:
     p = _get_path_or_404(dataset)
     return FileResponse(p, media_type="application/vnd.apache.parquet", filename=p.name)
 
 
-@app.get("/v1/exports/{dataset}.csv")
+@app.api_route("/v1/exports/{dataset}.csv", methods=["GET", "HEAD"])
 def export_csv(dataset: str) -> StreamingResponse:
     p = _get_path_or_404(dataset)
     return StreamingResponse(
@@ -176,7 +176,7 @@ def export_csv(dataset: str) -> StreamingResponse:
     )
 
 
-@app.get("/v1/exports/{dataset}.geojson")
+@app.api_route("/v1/exports/{dataset}.geojson", methods=["GET", "HEAD"])
 def export_geojson(dataset: str) -> StreamingResponse:
     p = _get_path_or_404(dataset)
     return StreamingResponse(
@@ -186,12 +186,7 @@ def export_geojson(dataset: str) -> StreamingResponse:
     )
 
 
-@app.get("/feed.xml")
-def get_feed(request: Request) -> Response:
-    if not (xml := atom_feed(build_catalog(), str(request.base_url))):
-        raise HTTPException(status_code=404, detail="Aucune collecte mesurée.")
-    return Response(xml, media_type="application/atom+xml")
-
+app.include_router(discovery)
 
 # POURQUOI : monté en dernier, il ne masque ainsi aucune route /v1, /health ni /metrics
 _WEB = Path("web").resolve()  # chemin figé à l'import : indépendant du cwd ensuite
