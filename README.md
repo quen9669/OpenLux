@@ -50,7 +50,7 @@ uv run openlux mcp
 ## 📊 Standards Open Data & Formats Européens
 
 OpenLux intègre nativement les standards de référence attendus par `data.public.lu` et les directives européennes :
-- **Catalogue & Profils** : `datapackage.json` (Frictionless Data Package) et `dcat_ap_lu.json` (DCAT-AP-LU 2.0).
+- **Catalogue & Profils** : `/datapackage.json` (Frictionless Data Package) et `/catalog.jsonld` (DCAT-AP 3.0 + HVD, vocabulaires UE).
 - **Transports & Lignes** : **NeTEx** (CEN/TS 16614), **SIRI** (CEN/TS 15531) et **GTFS / GTFS-RT**.
 - **Trafic & Voirie** : **DATEX II** (CEN/TS 16157).
 - **Géolocalisation** : Coordonnées WGS84 (EPSG:4326) et GeoJSON standardisé.

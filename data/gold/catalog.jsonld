@@ -1,0 +1,2258 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "dcatap": "http://data.europa.eu/r5r/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "@language": "fr"
+  },
+  "@id": "https://github.com/quen9669/OpenLux/catalog",
+  "@type": "dcat:Catalog",
+  "dct:title": "OpenLux Hub — Données ouvertes consolidées du Luxembourg",
+  "dct:description": "Tables consolidées (couche Gold) issues de sources publiques luxembourgeoises et transfrontalières, collectées automatiquement, rattachées aux 12 cantons et publiées en Parquet, CSV et GeoJSON avec leur provenance et leur licence.",
+  "dct:publisher": {
+    "@id": "https://github.com/quen9669/OpenLux/publisher",
+    "@type": "foaf:Agent",
+    "foaf:name": "OpenLux Hub (projet personnel, non commercial et indépendant)"
+  },
+  "foaf:homepage": {
+    "@id": "https://github.com/quen9669/OpenLux"
+  },
+  "dct:language": {
+    "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+  },
+  "dct:spatial": {
+    "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+  },
+  "dcat:keyword": [
+    "Luxembourg",
+    "open data",
+    "cantons",
+    "données ouvertes"
+  ],
+  "dcat:themeTaxonomy": {
+    "@id": "http://publications.europa.eu/resource/authority/data-theme"
+  },
+  "dcat:dataset": [
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_weather_observations",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_weather_observations",
+      "dct:title": "Météo horaire (station Findel + 12 cantons)",
+      "dct:description": "Observations horaires de MeteoLux à Findel et valeurs modélisées (Open-Meteo, réanalyse ERA5) pour les 12 chefs-lieux de canton depuis 2020.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+        }
+      ],
+      "dcat:keyword": [
+        "Environnement",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : meteo_cantons_openmeteo (https://api.open-meteo.com/v1/forecast), meteo_findel_meteolux (https://metapi.ana.lu/api/v1/hvd/observations), meteo_openmeteo_archive_2020 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2021 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2022 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2023 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2024 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2025 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_recent (https://archive-api.open-meteo.com/v1/archive)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC-BY-4.0, CC0-1.0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Météo horaire (station Findel + 12 cantons) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_weather_observations.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_weather_observations.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "6772417",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2020-01-01",
+        "dcat:endDate": "2026-12-04"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_164e0bf5"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_air_quality",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_air_quality",
+      "dct:title": "Qualité de l'air et pollens (modèle CAMS)",
+      "dct:description": "Concentrations horaires modélisées (CAMS Europe) de PM10, PM2.5, NO2, O3, pollens et indice européen EAQI sur les 12 chefs-lieux de canton.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "dcat:keyword": [
+        "Environnement",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : air_quality_openmeteo (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2020 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2021 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2022 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2023 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2024 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2025 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_recent (https://air-quality-api.open-meteo.com/v1/air-quality), pollen_openmeteo (https://air-quality-api.open-meteo.com/v1/air-quality)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Qualité de l'air et pollens (modèle CAMS) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_air_quality.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_air_quality.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "9958331",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2020-01-01",
+        "dcat:endDate": "2026-12-04"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_dd313021"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_water_levels",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_water_levels",
+      "dct:title": "Niveaux d'eau des rivières (15 min)",
+      "dct:description": "Hauteurs d'eau mesurées toutes les 15 minutes aux stations hydrométriques luxembourgeoises.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+        }
+      ],
+      "dcat:keyword": [
+        "Environnement",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : water_levels_age (https://inondations.public.lu/dam-assets/ctie/datas/Water-Levels-LocalTime.csv)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Niveaux d'eau des rivières (15 min) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_water_levels.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_water_levels.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "91695",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-11-18",
+        "dcat:endDate": "2026-12-04"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_dd313021"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_bathing_water",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_bathing_water",
+      "dct:title": "Eaux de baignade",
+      "dct:description": "Sites de baignade surveillés, autorisation de baignade et classe de qualité au sens de la directive 2006/7/CE.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "dcat:keyword": [
+        "Environnement",
+        "Directive 2006/7/CE",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : bathing_status_age (https://features.geoportail.lu/collections/656/items)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Eaux de baignade (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_bathing_water.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_bathing_water.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "3090",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-30",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-11-30",
+        "dcat:endDate": "2026-11-30"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_dd313021"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_weather_warnings",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_weather_warnings",
+      "dct:title": "Vigilances météo MeteoLux",
+      "dct:description": "Avertissements météorologiques officiels de MeteoLux (format CAP 1.2).",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+        }
+      ],
+      "dcat:keyword": [
+        "Environnement",
+        "CAP 1.2"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : weather_warnings_meteoalarm (https://feeds.meteoalarm.org/api/v1/warnings/feeds-luxembourg)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Vigilances météo MeteoLux (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_weather_warnings.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_weather_warnings.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "2095",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-26",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-11-25",
+        "dcat:endDate": "2026-11-26"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_164e0bf5"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_traffic_events",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_traffic_events",
+      "dct:title": "Événements trafic LU et frontaliers",
+      "dct:description": "Accidents, bouchons et restrictions publiés par CITA (DATEX II) et sur les autoroutes allemandes frontalières.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "DATEX II (CEN/TS 16157)",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : traffic_cita_datex2 (https://www.cita.lu/info_trafic/datex/situationrecord), traffic_de_a1 (https://verkehr.autobahn.de/o/autobahn/A1/services/warning), traffic_de_a64 (https://verkehr.autobahn.de/o/autobahn/A64/services/warning), traffic_de_a8 (https://verkehr.autobahn.de/o/autobahn/A8/services/warning), traffic_fr_dir_est (http://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml), traffic_vdl_info (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/0/query)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, etalab-2.0, unspecified"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Événements trafic LU et frontaliers (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_events.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_events.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "24489",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2023-03-24",
+        "dcat:endDate": "2026-12-07"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_b79e35eb"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_roadworks",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_roadworks",
+      "dct:title": "Chantiers routiers",
+      "dct:description": "Chantiers routiers en cours et planifiés au Luxembourg.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "DATEX II (CEN/TS 16157)",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : roadworks_cita_current (https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml), roadworks_cita_planned (https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml), roadworks_vdl (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query), roadworks_vdl_permits (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Chantiers routiers (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_roadworks.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_roadworks.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "25411",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2020-05-28",
+        "dcat:endDate": "2027-11-11"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_b79e35eb"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_transit_disruptions",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_transit_disruptions",
+      "dct:title": "Perturbations bus et trains",
+      "dct:description": "Perturbations publiées par les opérateurs de transport public (Mobiliteit, CFL, SNCB via iRail).",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "SIRI SX"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : bus_vdl_messages (https://web.vdl.lu/autobus/data/messages/messages.xml), rail_sncb_irail (https://api.irail.be/disturbances/), rail_sncf_siri (https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-situation-exchange)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, ODbL-1.0, unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Perturbations bus et trains (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_transit_disruptions.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_transit_disruptions.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "9505",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2025-11-16",
+        "dcat:endDate": "2026-12-03"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_mobility_veloh",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_mobility_veloh",
+      "dct:title": "Disponibilités Vel'oh",
+      "dct:description": "Vélos et emplacements disponibles par station Vel'oh, relevés en continu.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "GBFS 2.3",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : veloh_stations (https://api.jcdecaux.com/vls/v3/stations)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Disponibilités Vel'oh (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_veloh.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_veloh.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "247089",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "0001-01-01",
+        "dcat:endDate": "2026-12-04"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_mobility_parkings",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_mobility_parkings",
+      "dct:title": "Occupation des parkings (Ville)",
+      "dct:description": "Places libres et taux d'occupation des parkings publics de la Ville de Luxembourg.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/REGI"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : parkings_vdl (https://feed.vdl.lu/circulation/parking/feed.json)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Occupation des parkings (Ville) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_parkings.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_parkings.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "29419",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-11-25",
+        "dcat:endDate": "2026-12-04"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_chargy_stations",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_chargy_stations",
+      "dct:title": "Bornes de recharge Chargy",
+      "dct:description": "Bornes de recharge publiques Chargy et état de leurs connecteurs.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ENER"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : chargy_stations (https://my.chargy.lu/b2bev-external-services/resources/kml)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Bornes de recharge Chargy (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_chargy_stations.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_chargy_stations.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "107139",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-11-25",
+        "dcat:endDate": "2026-12-04"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_aviation",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_aviation",
+      "dct:title": "Aéronefs au-dessus du Luxembourg",
+      "dct:description": "Positions d'aéronefs (ADS-B, OpenSky Network) dans l'emprise du Luxembourg.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : aviation_opensky (https://opensky-network.org/api/states/all)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Aéronefs au-dessus du Luxembourg (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_aviation.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_aviation.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "32207",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-11-25",
+        "dcat:endDate": "2026-12-04"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_fuel_prices",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_fuel_prices",
+      "dct:title": "Prix mensuels des carburants",
+      "dct:description": "Prix maximum officiels des carburants et combustibles au Luxembourg, par mois.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ENER"
+        }
+      ],
+      "dcat:keyword": [
+        "Économie"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : fuel_prices_lu (https://data.public.lu/fr/datasets/r/d3a17cf8-5afc-4bf5-8222-9519e343d29d)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Prix mensuels des carburants (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_fuel_prices.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_fuel_prices.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "1632",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-01",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-01",
+        "dcat:endDate": "2026-11"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_inflation",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_inflation",
+      "dct:title": "Indice des prix IPCN (STATEC)",
+      "dct:description": "Indice des prix à la consommation national (IPCN) et sa variation annuelle, STATEC.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+        }
+      ],
+      "dcat:keyword": [
+        "Économie",
+        "SDMX"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : inflation_ipcn_statec (https://lustat.statec.lu/rest/data/LU1,DSD_PRIX_CONSO@DF_E5100,1.0/all)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Indice des prix IPCN (STATEC) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_inflation.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_inflation.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "7511",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-30",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "1948-01",
+        "dcat:endDate": "2026-10"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_e1da4e07"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_statec_series",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_statec_series",
+      "dct:title": "Séries statistiques STATEC",
+      "dct:description": "Séries chronologiques SDMX de la base LUSTAT du STATEC (population, emploi, prix, comptes…).",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/SOCI"
+        }
+      ],
+      "dcat:keyword": [
+        "Économie",
+        "SDMX"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : statec_a3207 (https://lustat.statec.lu/rest/data/LU1,DF_A3207/all), statec_a4203 (https://lustat.statec.lu/rest/data/LU1,DF_A4203/all), statec_b1100 (https://lustat.statec.lu/rest/data/LU1,DF_B1100/all), statec_b1115 (https://lustat.statec.lu/rest/data/LU1,DF_B1115/all), statec_b2112 (https://lustat.statec.lu/rest/data/LU1,DF_B2112/all), statec_b2400 (https://lustat.statec.lu/rest/data/LU1,DF_B2400/all), statec_b3010 (https://lustat.statec.lu/rest/data/LU1,DF_B3010/all), statec_b3019 (https://lustat.statec.lu/rest/data/LU1,DF_B3019/all), statec_b3201 (https://lustat.statec.lu/rest/data/LU1,DF_B3201/all), statec_c1202 (https://lustat.statec.lu/rest/data/LU1,DF_C1202/all), statec_c1600 (https://lustat.statec.lu/rest/data/LU1,DF_C1600/all), statec_c5201 (https://lustat.statec.lu/rest/data/LU1,DF_C5201/all), statec_d6120 (https://lustat.statec.lu/rest/data/LU1,DF_D6120/all), statec_d6130 (https://lustat.statec.lu/rest/data/LU1,DF_D6130/all), statec_e2100 (https://lustat.statec.lu/rest/data/LU1,DF_E2100/all), statec_e2500 (https://lustat.statec.lu/rest/data/LU1,DF_E2500/all)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Séries statistiques STATEC (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_statec_series.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_statec_series.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "191420",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-02",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-02",
+        "dcat:endDate": "2026-12-02"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_e1da4e07"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_electricity_spot",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_electricity_spot",
+      "dct:title": "Prix spot électricité DE-LU",
+      "dct:description": "Prix horaires day-ahead de l'électricité dans la zone de marché Allemagne-Luxembourg.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ENER"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+        }
+      ],
+      "dcat:keyword": [
+        "Économie"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : electricity_spot_delu (https://api.energy-charts.info/price), electricity_spot_delu_2018_2021 (https://api.energy-charts.info/price), electricity_spot_delu_2022_2024 (https://api.energy-charts.info/price)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Prix spot électricité DE-LU (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_electricity_spot.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_electricity_spot.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "693828",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2018-09-30",
+        "dcat:endDate": "2026-12-04"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_unemployment",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_unemployment",
+      "dct:title": "Demandeurs d'emploi par commune (ADEM)",
+      "dct:description": "Demandeurs d'emploi résidents inscrits à l'ADEM, par commune, sexe et mois.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/SOCI"
+        }
+      ],
+      "dcat:keyword": [
+        "Économie"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : unemployment_adem (https://data.public.lu/fr/datasets/r/7bc964ea-7744-4860-ae84-24cc0ef3777d)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Demandeurs d'emploi par commune (ADEM) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_unemployment.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_unemployment.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "65092",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-30",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2012-01",
+        "dcat:endDate": "2026-10"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_e1da4e07"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_building_permits",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_building_permits",
+      "dct:title": "Logements autorisés par canton (STATEC)",
+      "dct:description": "Logements autorisés par les permis de bâtir, par canton et type de bâtiment, STATEC.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/REGI"
+        }
+      ],
+      "dcat:keyword": [
+        "Logement",
+        "SDMX"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : building_permits_statec (https://lustat.statec.lu/rest/data/LU1,DF_D4113/all)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Logements autorisés par canton (STATEC) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_building_permits.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_building_permits.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "3794",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-30",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2010",
+        "dcat:endDate": "2025"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_e1da4e07"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_housing_prices",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_housing_prices",
+      "dct:title": "Prix annoncés par commune (Observatoire)",
+      "dct:description": "Prix annoncés moyens des maisons et appartements par commune, Observatoire de l'Habitat.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/REGI"
+        }
+      ],
+      "dcat:keyword": [
+        "Logement"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : housing_prices_apartments (https://data.public.lu/fr/datasets/r/1d20f982-57e1-4ae2-a278-dc78c88c21dc), housing_prices_houses (https://data.public.lu/fr/datasets/r/14b0156e-ff87-4a36-a867-933fc9a6f903)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Prix annoncés par commune (Observatoire) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_housing_prices.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_housing_prices.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "42315",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-30",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2010",
+        "dcat:endDate": "2025"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_e1da4e07"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_holidays",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_holidays",
+      "dct:title": "Jours fériés LU/FR/BE/DE et vacances",
+      "dct:description": "Jours fériés du Luxembourg et des pays frontaliers, vacances scolaires luxembourgeoises.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/SOCI"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/EDUC"
+        }
+      ],
+      "dcat:keyword": [
+        "Calendrier"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : holidays_be (https://openholidaysapi.org/PublicHolidays), holidays_de (https://openholidaysapi.org/PublicHolidays), holidays_fr (https://openholidaysapi.org/PublicHolidays), holidays_lu (https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335), school_holidays_lu (https://openholidaysapi.org/SchoolHolidays)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Jours fériés LU/FR/BE/DE et vacances (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_holidays.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_holidays.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "5174",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-30",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2020-01-01",
+        "dcat:endDate": "2036-12-26"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_geoportail_features",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_geoportail_features",
+      "dct:title": "Objets Geoportail (musées, gares, éoliennes…)",
+      "dct:description": "Objets ponctuels des couches OGC API Features du Geoportail luxembourgeois.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/REGI"
+        }
+      ],
+      "dcat:keyword": [
+        "Territoire",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : geoportail_campings (https://features.geoportail.lu/collections/2037/items), geoportail_comptage_cyclistes (https://features.geoportail.lu/collections/3406/items), geoportail_eau_potable (https://features.geoportail.lu/collections/3066/items), geoportail_eoliennes (https://features.geoportail.lu/collections/1360/items), geoportail_gares_cfl (https://features.geoportail.lu/collections/423/items), geoportail_musees (https://features.geoportail.lu/collections/2043/items), geoportail_stations_velo (https://features.geoportail.lu/collections/2040/items)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Objets Geoportail (musées, gares, éoliennes…) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_geoportail_features.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_geoportail_features.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "91145",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-02",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-02",
+        "dcat:endDate": "2026-12-02"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_ac64a52d"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_lu_alerts",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_lu_alerts",
+      "dct:title": "Alertes LU-Alert (CAP-LU)",
+      "dct:description": "Alertes à la population publiées par LU-Alert au format CAP-LU.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/GOVE"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/JUST"
+        }
+      ],
+      "dcat:keyword": [
+        "Vie civique",
+        "CAP 1.2"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : lu_alert_cap (https://data.public.lu/api/1/datasets/67aca67bcaea3ae62308114f/)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Alertes LU-Alert (CAP-LU) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_lu_alerts.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_lu_alerts.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "2666",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-02",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-02",
+        "dcat:endDate": "2026-12-02"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_transit_stops",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_transit_stops",
+      "dct:title": "Arrêts de transport public (GTFS)",
+      "dct:description": "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "GTFS",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : gtfs_stops_lu (https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Arrêts de transport public (GTFS) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_transit_stops.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_transit_stops.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "75075",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-02",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-02",
+        "dcat:endDate": "2026-12-02"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_b79e35eb"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_traffic_flow",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_traffic_flow",
+      "dct:title": "Trafic mesuré horaire sur autoroutes",
+      "dct:description": "Vitesses, débits et taux d'occupation agrégés par heure aux points de comptage des autoroutes.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "DATEX II (CEN/TS 16157)",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : "
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : inconnue"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Trafic mesuré horaire sur autoroutes (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_flow.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_flow.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "59692",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-02",
+        "dcat:endDate": "2026-12-04"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_b79e35eb"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_udata_inventory",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_udata_inventory",
+      "dct:title": "Inventaire des jeux de data.public.lu",
+      "dct:description": "Inventaire des jeux de données publiés sur data.public.lu : éditeur, licence, formats et audience.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/GOVE"
+        }
+      ],
+      "dcat:keyword": [
+        "Catalogue"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : udata_inventory_p1 (https://data.public.lu/api/1/datasets/), udata_inventory_p2 (https://data.public.lu/api/1/datasets/), udata_inventory_p3 (https://data.public.lu/api/1/datasets/), udata_inventory_p4 (https://data.public.lu/api/1/datasets/)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Inventaire des jeux de data.public.lu (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_udata_inventory.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_udata_inventory.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "230609",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-02",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-02",
+        "dcat:endDate": "2026-12-02"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_equipment",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_equipment",
+      "dct:title": "Équipements : recyclage, DAE, vélo",
+      "dct:description": "Équipements publics localisés : points de recyclage, défibrillateurs (DAE), pistes et services vélo.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/REGI"
+        },
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+        }
+      ],
+      "dcat:keyword": [
+        "Territoire",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : aed_osm (https://overpass.kumi.systems/api/interpreter), bike_routes_regional (https://data.geoportail.lu/mymaps), recycling_centers (https://data.public.lu/fr/datasets/r/be8c3b2e-88d3-4ddb-955c-40b354123d29)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, ODbL-1.0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Équipements : recyclage, DAE, vélo (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_equipment.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_equipment.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "32949",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-30",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-11-30",
+        "dcat:endDate": "2026-11-30"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_petitions",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_petitions",
+      "dct:title": "Pétitions à la Chambre des Députés",
+      "dct:description": "Pétitions publiques déposées à la Chambre des Députés et nombre de signatures.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/GOVE"
+        }
+      ],
+      "dcat:keyword": [
+        "Vie civique"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : petitions_chd (https://data.public.lu/fr/datasets/r/6c43ab5c-8fc2-493b-822a-35793ac1c840)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Pétitions à la Chambre des Députés (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_petitions.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_petitions.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "124904",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-11-30",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2006-07-17",
+        "dcat:endDate": "2025-03-11"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_culture_events",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_culture_events",
+      "dct:title": "Agenda culturel",
+      "dct:description": "Événements culturels annoncés au Luxembourg (champs factuels uniquement).",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/EDUC"
+        }
+      ],
+      "dcat:keyword": [
+        "Culture",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : culture_echo_lu (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w2 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w3 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w4 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w5 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w6 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w7 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w8 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), culture_echo_lu_w9 (https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact), events_opderschmelz (https://opderschmelz.lu/agenda.html), events_rockhal (https://rockhal.lu/wp-json/rockhal/shows), events_vdl_agenda (https://www.vdl.lu/fr/agenda/rss.xml)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Agenda culturel (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_culture_events.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_culture_events.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "273456",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2022-06-19",
+        "dcat:endDate": "2028-04-16"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_events",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_events",
+      "dct:title": "Événements unifiés multi-sources",
+      "dct:description": "Événements culturels dédoublonnés entre sources, avec nombre de sources qui les confirment.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/EDUC"
+        }
+      ],
+      "dcat:keyword": [
+        "Culture",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : "
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : inconnue"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Événements unifiés multi-sources (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_events.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_events.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "286954",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2022-06-19",
+        "dcat:endDate": "2028-04-16"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_strikes_news",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_strikes_news",
+      "dct:title": "Articles de presse sur les grèves",
+      "dct:description": "Titres et liens d'articles de presse sur les grèves au Luxembourg et chez les voisins (sans texte éditorial).",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/SOCI"
+        }
+      ],
+      "dcat:keyword": [
+        "Actualité",
+        "RSS 2.0"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : strikes_news (https://news.google.com/rss/search)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Articles de presse sur les grèves (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_strikes_news.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_strikes_news.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "55584",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-04",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2012-10-02",
+        "dcat:endDate": "2026-11-10"
+      }
+    },
+    {
+      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_luxembourg_daily_context",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_luxembourg_daily_context",
+      "dct:title": "Contexte quotidien par canton",
+      "dct:description": "Synthèse journalière par canton : météo, qualité de l'air, jours fériés, vacances et trafic.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/REGI"
+        }
+      ],
+      "dcat:keyword": [
+        "Synthèse"
+      ],
+      "dct:publisher": {
+        "@id": "https://github.com/quen9669/OpenLux/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : "
+      },
+      "dcat:distribution": [
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : inconnue"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Contexte quotidien par canton (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_luxembourg_daily_context.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_luxembourg_daily_context.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "13231",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        }
+      ],
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-09-10",
+        "dcat:endDate": "2026-12-04"
+      }
+    }
+  ]
+}

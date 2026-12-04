@@ -1,6 +1,6 @@
-"""Rôle : Catalogue factuel des tables Gold (API, site, Data Package, DCAT-AP-LU) et publication.
-Entrées/Sorties : Lit data/gold/*.parquet + config/sources.toml -> catalogue JSON et métadonnées.
-Hors-scope : Aucun chiffre saisi à la main : volumes, couverture et sources sont mesurés.
+"""Rôle : Catalogue factuel des tables Gold (API, site, Data Package) et écriture des métadonnées.
+Entrées/Sorties : data/gold/*.parquet + config/sources.toml + config/catalog.toml -> JSON.
+Hors-scope : Aucun chiffre saisi à la main : volumes, couverture, sources et fréquence sont mesurés.
 """
 
 from __future__ import annotations
@@ -13,10 +13,9 @@ from typing import Any
 
 import duckdb
 
-from openlux.config import load_sources_config
+from openlux.config import load_catalog_config, load_sources_config
 from openlux.core.gold import gold_source_ids
 from openlux.publish.community import write_data_catalog
-from openlux.publish.tables import TABLE_INFO
 
 _TIME_COLS = (
     "observed_at_utc", "hour_utc", "context_date", "reference_month", "reference_year",
@@ -48,7 +47,15 @@ def _source_card(sid: str, src: Any) -> dict[str, Any]:
     }
 
 
-def _describe(con: duckdb.DuckDBPyConnection, p: Path, sources: dict) -> dict[str, Any]:
+def _frequency(minutes: int | None) -> str | None:
+    """Fréquence de mise à jour OpenLux (code NAL UE) déduite de la cadence de collecte."""
+    if minutes is None:
+        return None
+    steps = ((15, "UPDATE_CONT"), (60, "HOURLY"), (1440, "DAILY"), (10080, "WEEKLY"))
+    return next((code for lim, code in steps if minutes <= lim), "MONTHLY")
+
+
+def _describe(con: duckdb.DuckDBPyConnection, p: Path, sources: dict, cat: dict) -> dict[str, Any]:
     q = f"read_parquet('{p.as_posix()}')"
     cols = con.execute(f"DESCRIBE SELECT * FROM {q}").fetchall()
     names = [c[0] for c in cols]
@@ -60,31 +67,42 @@ def _describe(con: duckdb.DuckDBPyConnection, p: Path, sources: dict) -> dict[st
     )
     last = "MAX(collected_at_utc)::VARCHAR" if "collected_at_utc" in names else "NULL"
     n, last_c = con.execute(f"SELECT COUNT(*), {last} FROM {q}").fetchone()
-    sids = gold_source_ids(con, p)
-    domain, title, stds = TABLE_INFO.get(p.stem, ("Autre", p.stem, []))
+    sids = gold_source_ids(con, p)  # POURQUOI : tables dérivées -> provenance des parentes
+    info = cat["tables"].get(p.stem, {})
+    words = cat["columns"] | info.get("columns", {})  # POURQUOI : le sens propre à la table prime
+    srcs = [src for s in sids if (src := sources.get(s))]
     return {
         "dataset": p.stem,
-        "title": title,
-        "domain": domain,
+        "title": info.get("title", p.stem),
+        "domain": info.get("domain", "Autre"),
+        "description": info.get("description", ""),
+        "themes": info.get("themes", []),
+        "hvd": info.get("hvd"),
+        "frequency": _frequency(min((s.cadence_minutes for s in srcs), default=None)),
         "row_count": n,
         "time_column": tc,
         "coverage": {"from": cov[0], "to": cov[1]} if cov else None,
         "last_collected_utc": last_c,
-        "standards": stds,
-        "columns": [{"name": c[0], "type": str(c[1])} for c in cols],
-        "sources": [_source_card(s, src) for s in sids if (src := sources.get(s))],
+        "standards": info.get("standards", []),
+        "columns": [
+            {"name": c[0], "type": str(c[1])}
+            | dict(zip(("description", "unit"), words.get(c[0], ("", "")), strict=True))
+            for c in cols
+        ],
+        "sources": [_source_card(s.id, s) for s in srcs],
     }
 
 
 def build_catalog(gold_dir: Path = Path("data/gold")) -> list[dict[str, Any]]:
-    """Catalogue mesuré de chaque table Gold (ordre du registre TABLE_INFO)."""
-    sources, order = load_sources_config(), list(TABLE_INFO)
+    """Catalogue mesuré de chaque table Gold (ordre de config/catalog.toml)."""
+    sources, cat = load_sources_config(), load_catalog_config()
+    order = list(cat["tables"])
     paths = sorted(
         gold_dir.glob("gold_*.parquet"),
         key=lambda p: (p.stem not in order, order.index(p.stem) if p.stem in order else 0, p.stem),
     )
     with duckdb.connect() as con:
-        return [_describe(con, p, sources) for p in paths]
+        return [_describe(con, p, sources, cat) for p in paths]
 
 
 def generate_datapackage(gold_dir: Path = Path("data/gold")) -> dict[str, Any]:
@@ -92,6 +110,7 @@ def generate_datapackage(gold_dir: Path = Path("data/gold")) -> dict[str, Any]:
         {
             "name": d["dataset"],
             "title": d["title"],
+            "description": d["description"],
             "path": f"{d['dataset']}.parquet",
             "format": "parquet",
             "mediatype": "application/vnd.apache.parquet",
@@ -104,43 +123,27 @@ def generate_datapackage(gold_dir: Path = Path("data/gold")) -> dict[str, Any]:
             "sources": [{"title": s["source_id"], "path": s["url"]} for s in d["sources"]],
             "schema": {
                 "fields": [
-                    {"name": c["name"], "type": _infer_type(c["type"])} for c in d["columns"]
+                    {
+                        "name": c["name"],
+                        "type": _infer_type(c["type"]),
+                        "description": c["description"],
+                        "unit": c["unit"],  # POURQUOI : extension (Table Schema n'a pas d'unité)
+                    }
+                    for c in d["columns"]
                 ]
             },
         }
         for d in build_catalog(gold_dir)
     ]
+    meta = load_catalog_config()["catalog"]
     return {
         "profile": "tabular-data-package",
         "name": "openlux-hub-gold",
-        "title": "OpenLux Hub — Données ouvertes consolidées du Luxembourg",
-        "homepage": "https://github.com/quen9669/OpenLux",
+        "title": meta["title"],
+        "description": meta["description"],
+        "homepage": meta["homepage"],
         "spatial": {"country": "LU"},
         "resources": resources,
-    }
-
-
-def generate_dcat_ap_lu(gold_dir: Path = Path("data/gold")) -> dict[str, Any]:
-    dp = generate_datapackage(gold_dir)
-    raw = "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold"
-    return {
-        "@context": "https://data.public.lu/dcat-ap-lu.jsonld",
-        "@type": "dcat:Dataset",
-        "title": dp["title"],
-        "description": f"{len(dp['resources'])} tables Gold issues de sources publiques vérifiées.",
-        "publisher": {"@type": "org:Organization", "name": "OpenLux Hub"},
-        "spatial": "http://publications.europa.eu/resource/authority/country/LUX",
-        "distributions": [
-            {
-                "@type": "dcat:Distribution",
-                "title": r["title"],
-                "downloadURL": f"{raw}/{r['path']}",
-                "mediaType": r["mediatype"],
-                "byteSize": (gold_dir / r["path"]).stat().st_size,
-                "license": r["licenses"],
-            }
-            for r in dp["resources"]
-        ],
     }
 
 
@@ -160,9 +163,11 @@ def write_site_catalog(
 def publish_to_data_public_lu(
     dry_run: bool = True, gold_dir: Path = Path("data/gold")
 ) -> dict[str, Any]:
-    """Écrit datapackage.json et dcat_ap_lu.json ; la publication distante n'est pas implémentée."""
-    dp, dcat = generate_datapackage(gold_dir), generate_dcat_ap_lu(gold_dir)
-    dp_path, dcat_path = gold_dir / "datapackage.json", gold_dir / "dcat_ap_lu.json"
+    """Écrit datapackage.json et catalog.jsonld ; la publication distante n'est pas implémentée."""
+    from openlux.publish.dcat import generate_dcat
+
+    dp, dcat = generate_datapackage(gold_dir), generate_dcat(gold_dir)
+    dp_path, dcat_path = gold_dir / "datapackage.json", gold_dir / "catalog.jsonld"
     dp_path.write_text(json.dumps(dp, indent=2, ensure_ascii=False), encoding="utf-8")
     dcat_path.write_text(json.dumps(dcat, indent=2, ensure_ascii=False), encoding="utf-8")
     has_key = bool(os.getenv("DATA_PUBLIC_LU_API_KEY"))

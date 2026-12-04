@@ -68,7 +68,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           # Ajouter les artefacts de la couche Gold, métadonnées et statut
-          git add data/gold/*.parquet data/gold/*.json STATUS.md web/data/catalog.json docs/DATA_CATALOG.md
+          git add data/gold/*.parquet data/gold/*.json data/gold/*.jsonld STATUS.md web/data/catalog.json docs/DATA_CATALOG.md
 
           # Commit atomique uniquement si des changements réels de données (Parquet Gold) sont détectés
           if git diff --staged --quiet data/gold/*.parquet; then

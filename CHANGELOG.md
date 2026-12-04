@@ -7,6 +7,10 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Added
+- Catalogue DCAT-AP 3.0 + HVD : `/catalog.jsonld` (31 `dcat:Dataset`, distributions Parquet/CSV/GeoJSON, `dcat:DataService`, thèmes et vocabulaires UE), `/datapackage.json`, `/v1/datasets/{id}` ; métadonnées éditoriales déclaratives dans `config/catalog.toml`.
+- Dictionnaire des colonnes (description + unité) pour les 31 tables Gold, affiché dans le tiroir du site et publié dans le Data Package.
+- Page `legal.html` (mentions légales, confidentialité, retrait sous 48 h, accessibilité, contact) liée en pied de page.
+- `docs/LICENCES_A_QUALIFIER.md` : les 23 sources sans licence, pages de conditions et proposition par source.
 - Quick wins de l'audit data.europa.eu : CORS lecture seule, ETag/Last-Modified/Cache-Control et 304 sur `/v1/data` et `/v1/exports`, `/robots.txt`, `/sitemap.xml`, permaliens `#dataset/<id_table>`, balisage schema.org `DataCatalog`/`Dataset`, favicon ; accessibilité WCAG (lien d'évitement, onglets ARIA au clavier, tiroir modal avec focus piégé et restauré).
 
 ### Fixed
@@ -14,6 +18,8 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 - `gold_traffic_flow` a un `source_id` et sa commune ; `gold_events` et `gold_luxembourg_daily_context` héritent de la provenance de leurs tables parentes (licence et Trust Score affichés).
 
 ### Changed
+- `dcat_ap_lu.json` remplacé par `catalog.jsonld` ; `publish/tables.py` supprimé (remplacé par `config/catalog.toml`).
+- Uvicorn sans journal d'accès.
 - Sidecar Tailscale dans `infra/collector/docker-compose.yml` : site joignable en privé sur `https://openlux.<tailnet>.ts.net`.
 - Le site (anciennement V2) devient l'unique site : dossier `web/`, servi sur `/`, sans mention de version. Le préfixe `/v1` reste celui de l'API.
 

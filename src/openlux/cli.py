@@ -180,7 +180,7 @@ def _dispatch(a: argparse.Namespace) -> int:
             os.environ["OPENLUX_AUTO_SYNC"] = "1"
         import uvicorn
 
-        uvicorn.run("openlux.api.main:app", host=a.host, port=a.port)
+        uvicorn.run("openlux.api.main:app", host=a.host, port=a.port, access_log=False)
     elif a.cmd == "mcp":
         from openlux.mcp.server import mcp
 

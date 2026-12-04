@@ -6,6 +6,7 @@ Hors-scope : N'effectue aucune écriture en base ni modification de données.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import os
 import time
 from contextlib import asynccontextmanager
@@ -13,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import (
     FileResponse,
     JSONResponse,
@@ -34,7 +35,8 @@ from openlux.core.health import build_health, build_vitrine
 from openlux.core.monitoring import build_monitoring_payload, format_prometheus_metrics
 from openlux.core.quality import get_latest_source_health, get_source_run_history
 from openlux.core.run_metrics import format_run_metrics
-from openlux.publish.opendata_lu import build_catalog
+from openlux.publish.dcat import generate_dcat
+from openlux.publish.opendata_lu import build_catalog, generate_datapackage
 
 _cached_health: dict[str, Any] = {}
 _cached_history: dict[str, Any] = {}
@@ -55,22 +57,12 @@ def _get_health_and_history() -> tuple[dict[str, Any], dict[str, Any]]:
 
 
 async def _bg_scheduler_loop() -> None:
-    try:
-        from openlux.cli import run_pipeline
+    from openlux.cli import run_pipeline
 
-        await asyncio.to_thread(run_pipeline, due_only=True)
-    except Exception:
-        pass
-    while True:
-        try:
-            await asyncio.sleep(60)
-            from openlux.cli import run_pipeline
-
+    while True:  # POURQUOI : CancelledError (BaseException) n'est pas avalée : l'arrêt reste net
+        with contextlib.suppress(Exception):
             await asyncio.to_thread(run_pipeline, due_only=True)
-        except (asyncio.CancelledError, KeyboardInterrupt):
-            break
-        except Exception:
-            pass
+        await asyncio.sleep(60)
 
 
 @asynccontextmanager
@@ -127,6 +119,24 @@ def get_prometheus_metrics() -> PlainTextResponse:
 @app.get("/v1/datasets")
 def list_datasets() -> dict[str, Any]:
     return {"datasets": build_catalog()}
+
+
+@app.get("/v1/datasets/{dataset}")
+def get_dataset(dataset: str) -> dict[str, Any]:
+    stem = _get_path_or_404(dataset).stem  # POURQUOI : whitelist du registre Gold d'abord
+    return next(d for d in build_catalog() if d["dataset"] == stem)
+
+
+@app.get("/catalog.jsonld")
+def get_dcat_catalog(request: Request) -> JSONResponse:
+    # POURQUOI : derrière un proxy (Tailscale serve), l'URL publique déclarée prime sur l'hôte vu
+    base = os.environ.get("OPENLUX_PUBLIC_URL") or str(request.base_url)
+    return JSONResponse(generate_dcat(base=base), media_type="application/ld+json")
+
+
+@app.get("/datapackage.json")
+def get_datapackage() -> dict[str, Any]:
+    return generate_datapackage()
 
 
 @app.get("/v1/data/{dataset}")

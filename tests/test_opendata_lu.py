@@ -1,4 +1,4 @@
-"""Tests du catalogue mesuré et des métadonnées Data Package / DCAT-AP-LU (offline)."""
+"""Tests du catalogue mesuré et des métadonnées Data Package / DCAT-AP 3.0 (offline)."""
 
 from __future__ import annotations
 
@@ -6,11 +6,12 @@ from pathlib import Path
 
 import duckdb
 
+from openlux.publish.dcat import generate_dcat
 from openlux.publish.opendata_lu import (
+    _frequency,
     _infer_type,
     build_catalog,
     generate_datapackage,
-    generate_dcat_ap_lu,
     publish_to_data_public_lu,
     write_site_catalog,
 )
@@ -53,10 +54,30 @@ def test_metadata_files(tmp_path: Path) -> None:
     dp = generate_datapackage(gold)
     assert dp["resources"][0]["licenses"] == ["CC0-1.0"]
     assert "email" not in str(dp["resources"])  # aucun contact inventé
-    dcat = generate_dcat_ap_lu(gold)
-    assert dcat["distributions"][0]["byteSize"] > 0
+    field = dp["resources"][0]["schema"]["fields"][-2]
+    assert field["name"] == "price_eur" and field["unit"].startswith("voir unit")
     res = publish_to_data_public_lu(dry_run=True, gold_dir=gold)
-    assert res["status"] == "METADATA_WRITTEN" and Path(res["datapackage_path"]).exists()
+    assert res["status"] == "METADATA_WRITTEN" and Path(res["dcat_path"]).name == "catalog.jsonld"
+
+
+def test_dcat_ap_3(tmp_path: Path) -> None:
+    gold = _gold(tmp_path)
+    cat = generate_dcat(gold, base="https://openlux.example/")
+    assert cat["@type"] == "dcat:Catalog" and cat["dcat:service"]["@type"] == "dcat:DataService"
+    (ds,) = cat["dcat:dataset"]
+    assert ds["dct:description"] and ds["dcat:theme"][0]["@id"].endswith("data-theme/ECON")
+    assert ds["dct:accrualPeriodicity"]["@id"].endswith("frequency/DAILY")
+    assert "dcatap:hvdCategory" not in ds  # prix des carburants : hors HVD
+    dists = ds["dcat:distribution"]
+    assert [d["dct:format"]["@id"].rsplit("/", 1)[1] for d in dists] == ["PARQUET", "CSV"]
+    assert dists[0]["dct:license"]["@id"].endswith("licence/CC0")
+    assert "dcat:service" not in generate_dcat(gold)  # sans URL publique : pas d'API annoncée
+
+
+def test_frequency() -> None:
+    assert _frequency(10) == "UPDATE_CONT" and _frequency(60) == "HOURLY"
+    assert _frequency(1440) == "DAILY" and _frequency(None) is None
+    assert _frequency(50_000) == "MONTHLY"
 
 
 def test_site_catalog_snapshot(tmp_path: Path) -> None:

@@ -22,7 +22,8 @@ flowchart LR
     GLD -->|export clé par clé| PQ[("data/gold/*.parquet ZSTD")]
     PQ --> API["FastAPI /v1"] --> SITE["Site /"]
     PQ --> MCP["FastMCP"]
-    PQ --> CAT["datapackage.json, dcat_ap_lu.json,<br/>web/data/catalog.json, docs/DATA_CATALOG.md"]
+    META["config/catalog.toml<br/>titres, thèmes UE, HVD,<br/>colonnes + unités"] --> CAT
+    PQ --> CAT["datapackage.json, catalog.jsonld (DCAT-AP 3.0),<br/>web/data/catalog.json, docs/DATA_CATALOG.md"]
     COL --> OBS["obs_runs + Trust Score<br/>STATUS.md"]
 ```
 
@@ -50,7 +51,7 @@ est régénéré par `scripts/build_reference_seeds.py` depuis les limites admin
 
 | Module | Rôle |
 | :--- | :--- |
-| `config.py` | Modèle Pydantic du registre (`parser` obligatoire, `parser` propre au backup, `data_origin`). |
+| `config.py` | Modèle Pydantic du registre (`parser` obligatoire, `parser` propre au backup, `data_origin`) ; lecture de `config/catalog.toml`. |
 | `core/health.py` | `/health` (en_service / degrade / arrete), `/vitrine.json`, ping heartbeat Healthchecks.io. |
 | `core/collector.py` | Collecte primaire → backup, 2 essais, jetons d'URL (`{today}`, `{last_year}`…), sanitisation, Bronze. |
 | `core/parsers.py` | Helpers (`_utc`, `_f`, `_x`) + DATEX II (CITA v2/v3, Bison Futé), Autobahn, infos trafic VdL. |
@@ -65,9 +66,10 @@ est régénéré par `scripts/build_reference_seeds.py` depuis les limites admin
 | `core/checks.py` | Contrôles après dbt : validité par source (`run_results.json` + `manifest.json` → tables `gold_*` → `source_id`), chute de volume (< 50 % de la médiane des 5 derniers runs, sources avec `min_rows` > 0 seulement), `required_fields` vides. |
 | `core/quality.py` / `core/monitoring.py` | Trust Score (un échec de collecte vaut toujours `ERROR`), `obs_runs`, `STATUS.md`, `/v1/status`. |
 | `core/run_metrics.py` | `/metrics` : volumétrie par source depuis `obs_runs` (passages par statut, lignes écrites en Bronze, doublons exacts, durée, cause du dernier échec, dernier succès, cadence, SLA) et par table Gold (lignes, clés en double). Alimente le dashboard Grafana « OpenLux - Qualité des sources » (dépôt Référentiel). |
-| `publish/opendata_lu.py`, `publish/tables.py` | Catalogue mesuré (volumes, couverture, sources, licences) → API, site, Data Package, DCAT-AP-LU. |
+| `publish/opendata_lu.py` | Catalogue mesuré (volumes, couverture, sources, licences, fréquence déduite de la cadence) enrichi par `config/catalog.toml` (titre, description, thèmes UE, HVD, description et unité de chaque colonne) → API, site, Data Package. |
+| `publish/dcat.py` | `dcat:Catalog` DCAT-AP 3.0 + HVD en JSON-LD : un `dcat:Dataset` par table Gold, distributions Parquet (GitHub) + CSV/GeoJSON (API, si URL publique connue), `dcat:DataService`, vocabulaires NAL UE (thème, fréquence, format, langue, pays, licence). |
 | `publish/community.py` | Vues dérivées du même catalogue : `docs/DATA_CATALOG.md` (régénéré avec `catalog.json`) et flux Atom (date d'entrée = dernière collecte mesurée). |
-| `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/data`, `/v1/exports`, `/v1/status`) et 4 outils MCP. |
+| `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/datasets/{id}`, `/v1/data`, `/v1/exports`, `/v1/status`, `/catalog.jsonld`, `/datapackage.json`) et 4 outils MCP. |
 | `api/web.py` | Politique HTTP (CORS lecture seule, ETag/Last-Modified/Cache-Control, 304), métadonnées OpenAPI, `/robots.txt`, `/sitemap.xml` et `/feed.xml` (Atom). |
 
 ## 5. Tables Gold (25)
@@ -109,7 +111,8 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 ## 7. Exposition
 
-- `openlux serve` : `/` sert le site (`web/`) ; l'ancien portail à catalogue codé en dur a été retiré.
+- `openlux serve` : `/` sert le site (`web/`) ; l'ancien portail à catalogue codé en dur a été retiré. `/legal.html` porte mentions légales, confidentialité, retrait sous 48 h, accessibilité et contact (liens en pied de page). Uvicorn tourne sans journal d'accès (aucune IP de visiteur conservée).
+- Catalogue moissonnable : `/catalog.jsonld` (DCAT-AP 3.0, `application/ld+json`) ; les URL des distributions CSV/GeoJSON et du `DataService` viennent de `OPENLUX_PUBLIC_URL`, sinon de l'hôte de la requête. `openlux run` écrit aussi `data/gold/catalog.jsonld` et `data/gold/datapackage.json` (sans `OPENLUX_PUBLIC_URL`, le fichier ne décrit que les distributions Parquet GitHub).
 - Le site lit `/v1/datasets` et `/v1/status`, sinon l'instantané `web/data/catalog.json` régénéré à chaque `openlux run` (et `openlux publish`), en même temps que `docs/DATA_CATALOG.md`. Aucun chiffre n'est écrit à la main. Dans l'image du collecteur, `docs/DATA_CATALOG.md` est un lien vers `data/DATA_CATALOG.md` (volume) que `sync_gold.sh` recopie et pousse avec le Gold.
 - Provenance : le catalogue et `/v1/data/{dataset}._meta` lisent `source_id` dans la table ; pour une table dérivée (`gold_events`, `gold_luxembourg_daily_context`), dans ses tables parentes déclarées dans `GOLD_LINEAGE`, avec les filtres du modèle dbt.
 - HTTP : CORS ouvert en lecture (`GET`, `HEAD`, `OPTIONS`) ; `/v1/data` et `/v1/exports` portent un ETag faible (taille + mtime du Parquet) et `Last-Modified`, et répondent 304 ; `Cache-Control` public 5 min, `no-cache` pour `/health`, `/metrics`, `/v1/status`, `/vitrine.json`.

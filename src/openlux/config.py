@@ -1,4 +1,4 @@
-"""Rôle : Chargement et validation Pydantic du registre déclaratif config/sources.toml.
+"""Rôle : Chargement du registre config/sources.toml (validé Pydantic) et de config/catalog.toml.
 Entrées/Sorties : Lit un fichier TOML et produit des dictionnaires de SourceConfig typés.
 Hors-scope : N'effectue aucun appel réseau ni ne stocke d'état de collecte.
 """
@@ -55,6 +55,12 @@ def load_sources_config(path: str | Path = "config/sources.toml") -> dict[str, S
     with p.open("rb") as f:
         data: dict[str, Any] = tomllib.load(f)
     return {src.id: src for r in data.get("sources", []) if (src := SourceConfig.model_validate(r))}
+
+
+def load_catalog_config(path: str | Path = "config/catalog.toml") -> dict[str, Any]:
+    """Métadonnées éditoriales des tables Gold (titres, thèmes, HVD, colonnes)."""
+    with Path(path).open("rb") as f:
+        return tomllib.load(f)
 
 
 def get_source_config(source_id: str, path: str | Path = "config/sources.toml") -> SourceConfig:
