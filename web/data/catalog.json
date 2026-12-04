@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692630,
+  "row_count": 692632,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 03:07:00"
+   "to": "2026-12-04 03:34:00"
   },
-  "last_collected_utc": "2026-12-04 03:07:46",
+  "last_collected_utc": "2026-12-04 03:34:52",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -920,13 +920,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 44512,
+  "row_count": 44792,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-04 03:06:52"
+   "to": "2026-12-04 03:43:52"
   },
-  "last_collected_utc": "2026-12-04 03:07:50",
+  "last_collected_utc": "2026-12-04 03:44:33",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1025,13 +1025,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 9454,
+  "row_count": 9512,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-04 03:06:00"
+   "to": "2026-12-04 03:43:00"
   },
-  "last_collected_utc": "2026-12-04 03:07:51",
+  "last_collected_utc": "2026-12-04 03:44:34",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1129,13 +1129,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 169730,
+  "row_count": 170776,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-04 03:07:51"
+   "to": "2026-12-04 03:44:34"
   },
-  "last_collected_utc": "2026-12-04 03:07:51",
+  "last_collected_utc": "2026-12-04 03:44:34",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1213,13 +1213,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 851,
+  "row_count": 854,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-04 01:49:31"
+   "to": "2026-12-04 03:29:21"
   },
-  "last_collected_utc": "2026-12-04 01:49:35",
+  "last_collected_utc": "2026-12-04 03:29:31",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2264,13 +2264,13 @@
   "dataset": "gold_traffic_flow",
   "title": "Trafic mesuré horaire sur autoroutes",
   "domain": "Mobilité",
-  "row_count": 7399,
+  "row_count": 7645,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-04 02:56:05"
+   "to": "2026-12-04 03:29:34"
   },
-  "last_collected_utc": "2026-12-04 02:56:05",
+  "last_collected_utc": "2026-12-04 03:29:34",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -2939,7 +2939,7 @@
    "from": "2012-10-02 07:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-12-04 02:36:23",
+  "last_collected_utc": "2026-12-04 03:39:52",
   "standards": [
    "RSS 2.0"
   ],
