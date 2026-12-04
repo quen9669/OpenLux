@@ -19,9 +19,10 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     root = Path.cwd()
     (tmp_path / "data" / "gold").mkdir(parents=True)
     (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "sources.toml").write_text(
-        (root / "config" / "sources.toml").read_text(encoding="utf-8"), encoding="utf-8"
-    )
+    for name in ("sources.toml", "catalog.toml"):
+        (tmp_path / "config" / name).write_text(
+            (root / "config" / name).read_text(encoding="utf-8"), encoding="utf-8"
+        )
     pq = (tmp_path / "data" / "gold" / "gold_mobility_parkings.parquet").as_posix()
     with duckdb.connect() as con:
         con.execute(
@@ -46,6 +47,22 @@ def test_datasets_catalog_is_measured(client: TestClient) -> None:
     assert d["dataset"] == "gold_mobility_parkings" and d["row_count"] == 2
     assert d["sources"][0]["source_id"] == "parkings_vdl"
     assert d["coverage"]["from"].startswith("2026-11-24")
+
+
+def test_dataset_card_and_dcat_routes(client: TestClient) -> None:
+    card = client.get("/v1/datasets/mobility_parkings").json()
+    assert card["dataset"] == "gold_mobility_parkings"
+    assert {"name": "available_spaces", "unit": "place"}.items() <= card["columns"][2].items()
+    assert client.get("/v1/datasets/inconnu").status_code == 404
+    res = client.get("/catalog.jsonld")
+    assert res.headers["content-type"].startswith("application/ld+json")
+    (ds,) = res.json()["dcat:dataset"]
+    assert {d["dct:format"]["@id"][-7:] for d in ds["dcat:distribution"]} == {
+        "PARQUET", "ype/CSV", "GEOJSON"
+    }  # fmt: skip
+    assert (
+        client.get("/datapackage.json").json()["resources"][0]["name"] == "gold_mobility_parkings"
+    )
 
 
 def test_data_endpoint_filters_and_meta(client: TestClient) -> None:

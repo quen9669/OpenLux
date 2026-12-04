@@ -61,7 +61,7 @@ Lors de l'intégration et de la publication sur `data.public.lu`, veillez à ren
 - **Transports en commun & Horaires** : NeTEx (CEN/TS 16614), SIRI (CEN/TS 15531), GTFS / GTFS-RT.
 - **Trafic autoroutier & Événements routiers** : DATEX II (CEN/TS 16157).
 - **Géolocalisation & Cartographie** : Coordonnées WGS84 (EPSG:4326) avec colonnes standardisées `latitude` et `longitude` (GeoJSON).
-- **Catalogue & Indexation** : DCAT-AP-LU 2.0 (`data/gold/dcat_ap_lu.json`) et Frictionless Data Package (`data/gold/datapackage.json`).
+- **Catalogue & Indexation** : DCAT-AP 3.0 + HVD (`data/gold/catalog.jsonld`, `/catalog.jsonld`) et Frictionless Data Package (`data/gold/datapackage.json`).
 
 ---
 

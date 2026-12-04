@@ -493,7 +493,7 @@ function openDrawer(datasetName) {
   const first = (d.sources || [])[0] || {};
   setText("drawerTitle", d.title);
   setText("drawerDomain", d.domain);
-  setText("drawerDesc", (d.sources || []).map(s => s.description).join(" • "));
+  setText("drawerDesc", d.description || (d.sources || []).map(s => s.description).join(" • "));
   setText("drawerSourceOrg", sourceLabel(d));
   const linkEl = document.getElementById("drawerSourceUrl");
   linkEl.href = first.url || "#";
@@ -522,7 +522,7 @@ function openDrawer(datasetName) {
     <tr>
       <td class="mono font-heading" style="color:var(--text-primary)">${escapeHtml(c.name)}</td>
       <td class="mono" style="color:var(--lux-blue)">${escapeHtml(c.type)}</td>
-      <td>${c.name === d.time_column ? "Colonne temporelle" : ""}</td>
+      <td>${escapeHtml(c.description || "")}${c.unit ? ` <span class="mono" style="color:var(--text-muted)">[${escapeHtml(c.unit)}]</span>` : ""}${c.name === d.time_column ? " · colonne temporelle" : ""}</td>
     </tr>`).join("");
   setText("drawerSqlCode", `SELECT * FROM read_parquet('data/gold/${d.dataset}.parquet') LIMIT 50;`);
   setText("drawerMcpCode", `call_mcp_tool(server='openlux', tool='query_dataset', arguments={'dataset': '${d.dataset}', 'limit': 20})`);

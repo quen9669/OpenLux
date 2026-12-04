@@ -1,0 +1,473 @@
+# OpenLux Hub - Métadonnées éditoriales du catalogue (config/catalog.toml)
+# Seule information saisie à la main : titres, descriptions, thèmes UE, catégories HVD et dictionnaire
+# des colonnes. Volumes, couverture, sources, licences, fréquence et schéma sont MESURÉS (publish/).
+# Vocabulaires : thèmes http://publications.europa.eu/resource/authority/data-theme/
+#                HVD  http://data.europa.eu/bna/ (règlement d'exécution (UE) 2023/138)
+
+[catalog]
+title = "OpenLux Hub — Données ouvertes consolidées du Luxembourg"
+description = "Tables consolidées (couche Gold) issues de sources publiques luxembourgeoises et transfrontalières, collectées automatiquement, rattachées aux 12 cantons et publiées en Parquet, CSV et GeoJSON avec leur provenance et leur licence."
+publisher = "OpenLux Hub (projet personnel, non commercial et indépendant)"
+homepage = "https://github.com/quen9669/OpenLux"
+contact_email = ""  # POURQUOI : vide tant que la boîte dédiée n'existe pas : aucun contact inventé
+language = "FRA"
+spatial = "LUX"
+keywords = ["Luxembourg", "open data", "cantons", "données ouvertes"]
+
+# POURQUOI : URIs vérifiées le 2026-12-04 sur des catalogues HVD en production (DK, DE) ; Météo déduite
+# par élimination de la liste des 6 catégories (entreprises = c_a9135398, non utilisée ici).
+[hvd]
+geospatial = "http://data.europa.eu/bna/c_ac64a52d"
+environment = "http://data.europa.eu/bna/c_dd313021"
+meteorological = "http://data.europa.eu/bna/c_164e0bf5"
+statistics = "http://data.europa.eu/bna/c_e1da4e07"
+mobility = "http://data.europa.eu/bna/c_b79e35eb"
+
+# Dictionnaire partagé : nom de colonne = [description, unité] (unité "" = sans unité).
+[columns]
+source_id = ["Identifiant de la source (config/sources.toml) : provenance et licence de la ligne", ""]
+data_origin = ["Nature de la donnée : official, model, community ou press", ""]
+collected_at_utc = ["Horodatage de la collecte par OpenLux", "UTC"]
+observed_at_utc = ["Horodatage de l'observation", "UTC"]
+first_seen_utc = ["Première collecte où l'élément est apparu", "UTC"]
+published_at_utc = ["Date de publication par l'émetteur", "UTC"]
+start_time_utc = ["Début de validité", "UTC"]
+end_time_utc = ["Fin de validité prévue", "UTC"]
+start_utc = ["Début", "UTC"]
+end_utc = ["Fin", "UTC"]
+reference_month = ["Mois de référence (AAAA-MM)", ""]
+reference_year = ["Année de référence", ""]
+lat = ["Latitude WGS 84", "degré décimal (EPSG:4326)"]
+lon = ["Longitude WGS 84", "degré décimal (EPSG:4326)"]
+grid_lat = ["Latitude du point de grille du modèle", "degré décimal (EPSG:4326)"]
+grid_lon = ["Longitude du point de grille du modèle", "degré décimal (EPSG:4326)"]
+commune_lau = ["Code LAU de la commune (Eurostat)", ""]
+commune_name = ["Nom de la commune", ""]
+canton = ["Canton luxembourgeois (12 cantons)", ""]
+country_code = ["Code pays ISO 3166-1 alpha-2", ""]
+station_id = ["Identifiant de la station ou du point de mesure", ""]
+station_name = ["Nom de la station ou du point de mesure", ""]
+location_index = ["Rang du point dans la requête du modèle (0-11 = chefs-lieux de canton)", ""]
+title = ["Titre (tronqué à 140 caractères pour les sources factual_only)", ""]
+category = ["Catégorie déclarée par la source", ""]
+url = ["Lien vers la fiche d'origine", ""]
+status = ["Statut déclaré par la source", ""]
+severity = ["Niveau de gravité déclaré par la source", ""]
+unit = ["Unité de la valeur de cette ligne (varie selon la ligne)", ""]
+address = ["Adresse postale", ""]
+venue = ["Lieu", ""]
+format = ["Type d'événement (concert, exposition…)", ""]
+audience = ["Public visé", ""]
+is_free = ["Entrée gratuite", ""]
+price_min_eur = ["Prix d'entrée minimum", "EUR"]
+road_name = ["Route concernée", ""]
+
+[tables.gold_weather_observations]
+title = "Météo horaire (station Findel + 12 cantons)"
+domain = "Environnement"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Observations horaires de MeteoLux à Findel et valeurs modélisées (Open-Meteo, réanalyse ERA5) pour les 12 chefs-lieux de canton depuis 2020."
+themes = ["ENVI"]
+hvd = "meteorological"
+columns.temperature_c = ["Température de l'air à 2 m", "°C"]
+columns.humidity_pct = ["Humidité relative à 2 m", "%"]
+columns.pressure_hpa = ["Pression ramenée au niveau de la mer", "hPa"]
+columns.wind_speed_kmh = ["Vitesse du vent à 10 m", "km/h"]
+columns.precipitation_mm = ["Précipitations de l'heure", "mm"]
+columns.weather_code = ["Code temps présent WMO 4677", ""]
+
+[tables.gold_air_quality]
+title = "Qualité de l'air et pollens (modèle CAMS)"
+domain = "Environnement"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Concentrations horaires modélisées (CAMS Europe) de PM10, PM2.5, NO2, O3, pollens et indice européen EAQI sur les 12 chefs-lieux de canton."
+themes = ["ENVI", "HEAL"]
+hvd = "environment"
+columns.pollutant = ["Polluant ou pollen (pm10, pm2_5, nitrogen_dioxide, ozone, *_pollen, european_aqi)", ""]
+columns.value = ["Valeur horaire, dans l'unité de la colonne unit", "voir unit (µg/m³, grains/m³, EAQI)"]
+columns.point_name = ["Nom du chef-lieu de canton", ""]
+
+[tables.gold_water_levels]
+title = "Niveaux d'eau des rivières (15 min)"
+domain = "Environnement"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Hauteurs d'eau mesurées toutes les 15 minutes aux stations hydrométriques luxembourgeoises."
+themes = ["ENVI"]
+hvd = "environment"
+columns.water_level = ["Niveau d'eau ; altitude (m) ou hauteur à l'échelle (cm) selon la station", "voir unit (m ou cm)"]
+
+[tables.gold_bathing_water]
+title = "Eaux de baignade"
+domain = "Environnement"
+standards = ["Directive 2006/7/CE", "GeoJSON (EPSG:4326)"]
+description = "Sites de baignade surveillés, autorisation de baignade et classe de qualité au sens de la directive 2006/7/CE."
+themes = ["ENVI", "HEAL"]
+hvd = "environment"
+columns.site_id = ["Identifiant du site de baignade", ""]
+columns.site_name = ["Nom du site", ""]
+columns.bathing_status = ["Statut de baignade (autorisée, interdite…)", ""]
+columns.quality_class = ["Classe de qualité (directive 2006/7/CE)", ""]
+columns.profile_url = ["Lien vers le profil du site", ""]
+
+[tables.gold_weather_warnings]
+title = "Vigilances météo MeteoLux"
+domain = "Environnement"
+standards = ["CAP 1.2"]
+description = "Avertissements météorologiques officiels de MeteoLux (format CAP 1.2)."
+themes = ["ENVI"]
+hvd = "meteorological"
+columns.alert_id = ["Identifiant de l'alerte CAP", ""]
+columns.event = ["Phénomène (vent, orage, neige…)", ""]
+columns.awareness_level = ["Niveau de vigilance MeteoAlarm (1 vert à 4 rouge)", ""]
+columns.area = ["Zone concernée", ""]
+columns.onset_utc = ["Début du phénomène", "UTC"]
+columns.expires_utc = ["Fin de validité", "UTC"]
+columns.sent_utc = ["Émission de l'alerte", "UTC"]
+
+[tables.gold_traffic_events]
+title = "Événements trafic LU et frontaliers"
+domain = "Mobilité"
+standards = ["DATEX II (CEN/TS 16157)", "GeoJSON (EPSG:4326)"]
+description = "Accidents, bouchons et restrictions publiés par CITA (DATEX II) et sur les autoroutes allemandes frontalières."
+themes = ["TRAN"]
+hvd = "mobility"
+columns.event_id = ["Identifiant de l'événement chez l'émetteur", ""]
+columns.situation_type = ["Type de situation DATEX II", ""]
+columns.situation_subtype = ["Sous-type de situation", ""]
+columns.validity_status = ["Statut de validité DATEX II", ""]
+columns.description = ["Libellé factuel de l'événement", ""]
+columns.record_version_utc = ["Version de l'enregistrement chez l'émetteur", "UTC"]
+
+[tables.gold_roadworks]
+title = "Chantiers routiers"
+domain = "Mobilité"
+standards = ["DATEX II (CEN/TS 16157)", "GeoJSON (EPSG:4326)"]
+description = "Chantiers routiers en cours et planifiés au Luxembourg."
+themes = ["TRAN"]
+hvd = "mobility"
+columns.work_id = ["Identifiant du chantier", ""]
+columns.authority = ["Autorité responsable", ""]
+columns.work_type = ["Type de travaux", ""]
+columns.contractor = ["Entreprise exécutante", ""]
+
+[tables.gold_transit_disruptions]
+title = "Perturbations bus et trains"
+domain = "Mobilité"
+standards = ["SIRI SX"]
+description = "Perturbations publiées par les opérateurs de transport public (Mobiliteit, CFL, SNCB via iRail)."
+themes = ["TRAN"]
+columns.disruption_id = ["Identifiant de la perturbation", ""]
+columns.operator = ["Opérateur", ""]
+columns.mode = ["Mode de transport", ""]
+columns.detail = ["Détail factuel de la perturbation", ""]
+
+[tables.gold_mobility_veloh]
+title = "Disponibilités Vel'oh"
+domain = "Mobilité"
+standards = ["GBFS 2.3", "GeoJSON (EPSG:4326)"]
+description = "Vélos et emplacements disponibles par station Vel'oh, relevés en continu."
+themes = ["TRAN"]
+columns.station_number = ["Numéro de station JCDecaux", ""]
+columns.available_bikes = ["Vélos disponibles", "vélo"]
+columns.available_electrical_bikes = ["Vélos électriques disponibles", "vélo"]
+columns.available_mechanical_bikes = ["Vélos mécaniques disponibles", "vélo"]
+columns.available_stands = ["Emplacements libres", "emplacement"]
+columns.disabled_bikes = ["Vélos hors service", "vélo"]
+columns.disabled_stands = ["Emplacements hors service", "emplacement"]
+columns.is_renting = ["Station en service", ""]
+columns.capacity = ["Capacité totale", "emplacement"]
+
+[tables.gold_mobility_parkings]
+title = "Occupation des parkings (Ville)"
+domain = "Mobilité"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Places libres et taux d'occupation des parkings publics de la Ville de Luxembourg."
+themes = ["TRAN", "REGI"]
+columns.parking_id = ["Identifiant du parking", ""]
+columns.parking_name = ["Nom du parking", ""]
+columns.available_spaces = ["Places libres", "place"]
+columns.total_capacity = ["Capacité totale", "place"]
+columns.trend = ["Tendance : -1 se vide, 0 stable, 1 se remplit", ""]
+columns.is_open = ["Parking ouvert", ""]
+columns.is_full = ["Parking complet", ""]
+columns.is_out_of_order = ["Comptage hors service", ""]
+columns.pricing_policy = ["Politique tarifaire", ""]
+columns.district = ["Quartier", ""]
+columns.occupancy_pct = ["Taux d'occupation", "%"]
+
+[tables.gold_chargy_stations]
+title = "Bornes de recharge Chargy"
+domain = "Mobilité"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Bornes de recharge publiques Chargy et état de leurs connecteurs."
+themes = ["TRAN", "ENER"]
+columns.site_name = ["Nom du site de recharge", ""]
+columns.connectors_total = ["Connecteurs installés", "connecteur"]
+columns.connectors_available = ["Connecteurs libres", "connecteur"]
+columns.connectors_charging = ["Connecteurs en charge", "connecteur"]
+columns.connectors_out_of_service = ["Connecteurs hors service", "connecteur"]
+columns.max_power_kw = ["Puissance maximale du site", "kW"]
+
+[tables.gold_aviation]
+title = "Aéronefs au-dessus du Luxembourg"
+domain = "Mobilité"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Positions d'aéronefs (ADS-B, OpenSky Network) dans l'emprise du Luxembourg."
+themes = ["TRAN"]
+columns.icao24 = ["Adresse OACI 24 bits du transpondeur", ""]
+columns.callsign = ["Indicatif d'appel", ""]
+columns.origin_country = ["Pays d'immatriculation", ""]
+columns.baro_altitude_m = ["Altitude barométrique", "m"]
+columns.on_ground = ["Aéronef au sol", ""]
+columns.velocity_ms = ["Vitesse sol", "m/s"]
+
+[tables.gold_fuel_prices]
+title = "Prix mensuels des carburants"
+domain = "Économie"
+standards = []
+description = "Prix maximum officiels des carburants et combustibles au Luxembourg, par mois."
+themes = ["ECON", "ENER"]
+columns.energy_type = ["Produit (Diesel_B7, Super_95_E10…)", ""]
+columns.price_eur = ["Prix maximum officiel, dans l'unité de la colonne unit", "voir unit (EUR/l, EUR/kg, EUR/kWh)"]
+
+[tables.gold_inflation]
+title = "Indice des prix IPCN (STATEC)"
+domain = "Économie"
+standards = ["SDMX"]
+description = "Indice des prix à la consommation national (IPCN) et sa variation annuelle, STATEC."
+themes = ["ECON"]
+hvd = "statistics"
+columns.ipcn_index = ["Indice IPCN, base dans base_period_label", "indice"]
+columns.base_period_label = ["Période de base de l'indice", ""]
+columns.annual_change_pct = ["Variation sur 12 mois", "%"]
+
+[tables.gold_statec_series]
+title = "Séries statistiques STATEC"
+domain = "Économie"
+standards = ["SDMX"]
+description = "Séries chronologiques SDMX de la base LUSTAT du STATEC (population, emploi, prix, comptes…)."
+themes = ["ECON", "SOCI"]
+hvd = "statistics"
+columns.dataset_id = ["Identifiant du jeu SDMX", ""]
+columns.dataset_title = ["Titre du jeu SDMX", ""]
+columns.series_key = ["Clé de série SDMX", ""]
+columns.series_label = ["Libellé de la série", ""]
+columns.dimensions = ["Dimensions SDMX de la série (JSON)", ""]
+columns.freq = ["Fréquence SDMX : A annuelle, Q trimestrielle, M mensuelle", ""]
+columns.time_period = ["Période SDMX", ""]
+columns.obs_value = ["Valeur observée ; unité définie par la série (voir dimensions)", "voir dimensions"]
+
+[tables.gold_electricity_spot]
+title = "Prix spot électricité DE-LU"
+domain = "Économie"
+standards = []
+description = "Prix horaires day-ahead de l'électricité dans la zone de marché Allemagne-Luxembourg."
+themes = ["ENER", "ECON"]
+columns.price_eur_per_mwh = ["Prix day-ahead", "EUR/MWh"]
+columns.bidding_zone = ["Zone de dépôt des offres", ""]
+
+[tables.gold_unemployment]
+title = "Demandeurs d'emploi par commune (ADEM)"
+domain = "Économie"
+standards = []
+description = "Demandeurs d'emploi résidents inscrits à l'ADEM, par commune, sexe et mois."
+themes = ["ECON", "SOCI"]
+hvd = "statistics"
+columns.sex = ["Sexe (Hommes, Femmes)", ""]
+columns.job_seekers = ["Demandeurs d'emploi résidents", "personne"]
+
+[tables.gold_building_permits]
+title = "Logements autorisés par canton (STATEC)"
+domain = "Logement"
+standards = ["SDMX"]
+description = "Logements autorisés par les permis de bâtir, par canton et type de bâtiment, STATEC."
+themes = ["ECON", "REGI"]
+hvd = "statistics"
+columns.canton_code = ["Code STATEC du canton", ""]
+columns.building_type_code = ["Code du type de bâtiment", ""]
+columns.building_type = ["Type de bâtiment", ""]
+columns.indicator = ["Indicateur SDMX", ""]
+columns.dwellings = ["Logements autorisés", "logement"]
+
+[tables.gold_housing_prices]
+title = "Prix annoncés par commune (Observatoire)"
+domain = "Logement"
+standards = []
+description = "Prix annoncés moyens des maisons et appartements par commune, Observatoire de l'Habitat."
+themes = ["ECON", "REGI"]
+hvd = "statistics"
+columns.property_type = ["Type de bien (HOUSE, APARTMENT)", ""]
+columns.offers_count = ["Annonces prises en compte", "annonce"]
+columns.avg_price_eur = ["Prix annoncé moyen", "EUR"]
+columns.avg_price_eur_m2 = ["Prix annoncé moyen au m²", "EUR/m²"]
+
+[tables.gold_holidays]
+title = "Jours fériés LU/FR/BE/DE et vacances"
+domain = "Calendrier"
+standards = []
+description = "Jours fériés du Luxembourg et des pays frontaliers, vacances scolaires luxembourgeoises."
+themes = ["SOCI", "EDUC"]
+columns.region_code = ["Subdivision ISO 3166-2 concernée", ""]
+columns.holiday_type = ["Type : public ou school", ""]
+columns.name_fr = ["Nom en français", ""]
+columns.name_de = ["Nom en allemand", ""]
+columns.name_lb = ["Nom en luxembourgeois", ""]
+columns.holiday_date = ["Premier jour", "date"]
+columns.end_date = ["Dernier jour", "date"]
+
+[tables.gold_geoportail_features]
+title = "Objets Geoportail (musées, gares, éoliennes…)"
+domain = "Territoire"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Objets ponctuels des couches OGC API Features du Geoportail luxembourgeois."
+themes = ["REGI"]
+hvd = "geospatial"
+columns.collection_id = ["Identifiant de la couche OGC", ""]
+columns.feature_id = ["Identifiant de l'objet", ""]
+columns.name = ["Nom de l'objet", ""]
+columns.geometry_type = ["Type de géométrie d'origine", ""]
+columns.properties = ["Attributs d'origine (JSON)", ""]
+
+[tables.gold_lu_alerts]
+title = "Alertes LU-Alert (CAP-LU)"
+domain = "Vie civique"
+standards = ["CAP 1.2"]
+description = "Alertes à la population publiées par LU-Alert au format CAP-LU."
+themes = ["GOVE", "JUST"]
+columns.alert_id = ["Identifiant de l'alerte CAP", ""]
+columns.msg_type = ["Type de message CAP (Alert, Update, Cancel)", ""]
+columns.event = ["Événement", ""]
+columns.event_code = ["Code de l'événement", ""]
+columns.headline = ["Titre de l'alerte", ""]
+columns.zone_name = ["Zone d'alerte", ""]
+columns.cell_broadcast_level = ["Niveau de diffusion cellulaire", ""]
+columns.sent_at_utc = ["Émission", "UTC"]
+columns.effective_at_utc = ["Entrée en vigueur", "UTC"]
+columns.expires_at_utc = ["Expiration", "UTC"]
+
+[tables.gold_transit_stops]
+title = "Arrêts de transport public (GTFS)"
+domain = "Mobilité"
+standards = ["GTFS", "GeoJSON (EPSG:4326)"]
+description = "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel."
+themes = ["TRAN"]
+hvd = "mobility"
+columns.stop_id = ["Identifiant GTFS de l'arrêt", ""]
+columns.stop_name = ["Nom de l'arrêt", ""]
+columns.location_type = ["Type GTFS : 0 arrêt, 1 station", ""]
+columns.parent_station = ["Station parente GTFS", ""]
+columns.wheelchair_boarding = ["Accessibilité fauteuil GTFS : 0 inconnu, 1 oui, 2 non", ""]
+columns.platform_code = ["Quai", ""]
+
+[tables.gold_traffic_flow]
+title = "Trafic mesuré horaire sur autoroutes"
+domain = "Mobilité"
+standards = ["DATEX II (CEN/TS 16157)", "GeoJSON (EPSG:4326)"]
+description = "Vitesses, débits et taux d'occupation agrégés par heure aux points de comptage des autoroutes."
+themes = ["TRAN"]
+hvd = "mobility"
+columns.site_id = ["Identifiant du point de comptage", ""]
+columns.road = ["Autoroute", ""]
+columns.direction = ["Sens de circulation", ""]
+columns.hour_utc = ["Heure agrégée", "UTC"]
+columns.avg_speed_kmh = ["Vitesse moyenne", "km/h"]
+columns.avg_flow_veh_per_h = ["Débit moyen", "véhicule/h"]
+columns.avg_occupancy_pct = ["Taux d'occupation moyen", "%"]
+columns.samples = ["Mesures agrégées dans l'heure", "mesure"]
+
+[tables.gold_udata_inventory]
+title = "Inventaire des jeux de data.public.lu"
+domain = "Catalogue"
+standards = []
+description = "Inventaire des jeux de données publiés sur data.public.lu : éditeur, licence, formats et audience."
+themes = ["GOVE"]
+columns.dataset_id = ["Identifiant udata du jeu", ""]
+columns.slug = ["Identifiant lisible du jeu", ""]
+columns.organization = ["Organisation éditrice", ""]
+columns.license = ["Licence déclarée", ""]
+columns.frequency = ["Fréquence déclarée", ""]
+columns.resources_count = ["Ressources publiées", "ressource"]
+columns.formats = ["Formats des ressources", ""]
+columns.views = ["Vues cumulées", "vue"]
+columns.followers = ["Abonnés", "abonné"]
+columns.reuses = ["Réutilisations déclarées", "réutilisation"]
+columns.archived = ["Jeu archivé", ""]
+columns.page_url = ["Page du jeu sur data.public.lu", ""]
+columns.created_at_utc = ["Création", "UTC"]
+columns.last_modified_utc = ["Dernière modification", "UTC"]
+
+[tables.gold_equipment]
+title = "Équipements : recyclage, DAE, vélo"
+domain = "Territoire"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Équipements publics localisés : points de recyclage, défibrillateurs (DAE), pistes et services vélo."
+themes = ["REGI", "HEAL"]
+columns.item_id = ["Identifiant de l'équipement", ""]
+columns.name = ["Nom de l'équipement", ""]
+columns.details = ["Détails factuels", ""]
+columns.length_km = ["Longueur (itinéraires)", "km"]
+
+[tables.gold_petitions]
+title = "Pétitions à la Chambre des Députés"
+domain = "Vie civique"
+standards = []
+description = "Pétitions publiques déposées à la Chambre des Députés et nombre de signatures."
+themes = ["GOVE"]
+columns.petition_id = ["Numéro de la pétition", ""]
+columns.petition_type = ["Type de pétition", ""]
+columns.signatures = ["Signatures recueillies", "signature"]
+columns.filing_date = ["Date de dépôt", "date"]
+
+[tables.gold_culture_events]
+title = "Agenda culturel"
+domain = "Culture"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Événements culturels annoncés au Luxembourg (champs factuels uniquement)."
+themes = ["EDUC"]
+columns.event_id = ["Identifiant de l'événement chez l'émetteur", ""]
+columns.commune_slug = ["Commune telle que nommée par la source", ""]
+
+[tables.gold_events]
+title = "Événements unifiés multi-sources"
+domain = "Culture"
+standards = ["GeoJSON (EPSG:4326)"]
+description = "Événements culturels dédoublonnés entre sources, avec nombre de sources qui les confirment."
+themes = ["EDUC"]
+columns.event_key = ["Clé de dédoublonnage de l'événement", ""]
+columns.event_date = ["Date de l'événement", "date"]
+columns.session_count = ["Séances", "séance"]
+columns.is_cancelled = ["Événement annulé", ""]
+columns.primary_source = ["Source retenue pour les champs affichés", ""]
+columns.sources = ["Sources qui annoncent l'événement", ""]
+columns.source_urls = ["Liens vers les fiches d'origine", ""]
+columns.source_count = ["Nombre de sources", "source"]
+columns.is_confirmed = ["Annoncé par au moins deux sources", ""]
+
+[tables.gold_strikes_news]
+title = "Articles de presse sur les grèves"
+domain = "Actualité"
+standards = ["RSS 2.0"]
+description = "Titres et liens d'articles de presse sur les grèves au Luxembourg et chez les voisins (sans texte éditorial)."
+themes = ["SOCI"]
+columns.article_id = ["Identifiant de l'article", ""]
+columns.publisher = ["Média", ""]
+
+[tables.gold_luxembourg_daily_context]
+title = "Contexte quotidien par canton"
+domain = "Synthèse"
+standards = []
+description = "Synthèse journalière par canton : météo, qualité de l'air, jours fériés, vacances et trafic."
+themes = ["REGI"]
+columns.context_date = ["Jour", "date"]
+columns.avg_temperature_c = ["Température moyenne", "°C"]
+columns.min_temperature_c = ["Température minimale", "°C"]
+columns.max_temperature_c = ["Température maximale", "°C"]
+columns.total_precipitation_mm = ["Précipitations du jour", "mm"]
+columns.max_wind_speed_kmh = ["Vent maximal", "km/h"]
+columns.max_european_aqi = ["Indice EAQI maximal", "EAQI"]
+columns.is_public_holiday = ["Jour férié", ""]
+columns.holiday_name = ["Nom du jour férié", ""]
+columns.is_school_holiday = ["Vacances scolaires", ""]
+columns.new_traffic_events = ["Nouveaux événements trafic", "événement"]
+columns.active_roadworks = ["Chantiers actifs", "chantier"]
+columns.computed_at_utc = ["Calcul de la synthèse", "UTC"]

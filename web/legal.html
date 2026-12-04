@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentions légales · OpenLux Hub</title>
+  <meta name="description" content="Mentions légales, confidentialité, retrait de contenu, accessibilité et contact d'OpenLux Hub.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* POURQUOI : page autonome, lisible sans JavaScript ; reprend les variables du site */
+    body{background:var(--bg-base,#fff);color:var(--text-primary,#111);line-height:1.6}
+    main{max-width:760px;margin:0 auto;padding:2rem 1rem 4rem}
+    h1{font-size:1.8rem;margin:0 0 .5rem} h2{font-size:1.2rem;margin:2.5rem 0 .5rem}
+    nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding:0;list-style:none}
+    .todo{background:#fde8d3;color:#7a3d00;padding:0 .3em;border-radius:4px}
+    a{color:var(--lux-blue,#0b5fff)}
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; Retour au catalogue</a></p>
+  <h1>Informations légales</h1>
+  <p>Version du <time datetime="2026-12-04">4 décembre 2026</time>.</p>
+  <nav aria-label="Sommaire">
+    <ul>
+      <li><a href="#mentions">Mentions légales</a></li>
+      <li><a href="#confidentialite">Confidentialité</a></li>
+      <li><a href="#retrait">Retrait de contenu</a></li>
+      <li><a href="#accessibilite">Accessibilité</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="mentions">Mentions légales</h2>
+  <p><strong>Éditeur :</strong> <span class="todo">[NOM PRÉNOM]</span>, personne physique.
+    OpenLux Hub est un projet personnel, non commercial et indépendant. Il n'est lié à aucune
+    administration luxembourgeoise ni à aucun des producteurs de données repris.</p>
+  <p><strong>Directeur de la publication :</strong> <span class="todo">[NOM PRÉNOM]</span>.</p>
+  <p><strong>Contact :</strong> <a href="#contact">voir la section Contact</a>.</p>
+  <p><strong>Hébergeur :</strong> <span class="todo">[À COMPLÉTER : nom, adresse et pays du prestataire]</span>.</p>
+  <p><strong>Code source :</strong> <a href="https://github.com/quen9669/OpenLux">github.com/quen9669/OpenLux</a>.</p>
+  <p><strong>Données et licences.</strong> Chaque ligne publiée indique sa source (<code>source_id</code>).
+    La licence et les conditions de réutilisation sont celles du producteur d'origine, rappelées dans
+    la fiche de chaque jeu et dans le catalogue <a href="catalog.jsonld">DCAT-AP</a>. Lorsqu'une source
+    n'a pas de licence explicite, elle est signalée « unspecified » : sa réutilisation reste soumise aux
+    conditions de son producteur. OpenLux ne revendique aucun droit sur les données des producteurs.</p>
+  <p><strong>Responsabilité.</strong> Les données sont fournies telles quelles, sans garantie
+    d'exactitude ni de disponibilité. Elles ne remplacent pas les canaux officiels, notamment pour les
+    alertes (LU-Alert, MeteoLux).</p>
+
+  <h2 id="confidentialite">Confidentialité</h2>
+  <p><strong>Sur ce site.</strong> Aucun compte, aucun cookie de mesure d'audience ni de publicité.
+    Le site enregistre seulement votre choix de thème clair ou sombre dans votre navigateur
+    (<code>localStorage</code>), sans le transmettre. L'API ne conserve pas les adresses IP des visiteurs
+    dans ses journaux applicatifs.</p>
+  <p><strong>Dans les données publiées.</strong> OpenLux applique une politique « zéro donnée
+    personnelle » : les adresses e-mail et numéros de téléphone sont supprimés avant tout stockage,
+    les textes éditoriaux ne sont pas repris pour les sources factuelles (titre tronqué à 140
+    caractères), et un test automatique bloque la publication si une telle donnée subsiste.
+    Certaines données publiques peuvent malgré tout se rapporter indirectement à une personne
+    (indicatif d'un aéronef, nom d'un lieu ou d'un organisateur).</p>
+  <p><strong>Vos droits (RGPD).</strong> Si vous estimez qu'une donnée vous concerne, vous pouvez en
+    demander l'accès, la rectification ou l'effacement via la section <a href="#contact">Contact</a>.
+    Vous pouvez aussi saisir la Commission nationale pour la protection des données (CNPD,
+    <a href="https://cnpd.public.lu">cnpd.public.lu</a>).</p>
+
+  <h2 id="retrait">Retrait de contenu sous 48 heures</h2>
+  <p>Un producteur de données, un ayant droit ou une personne concernée peut demander le retrait
+    d'une source ou d'une ligne. Écrivez à l'adresse de <a href="#contact">contact</a> en indiquant
+    le jeu concerné, la source (<code>source_id</code>) ou la ligne, et le motif.</p>
+  <ol>
+    <li>Accusé de réception sous 48 heures ouvrées.</li>
+    <li>Si la demande est fondée, la source est désactivée et les lignes concernées retirées des
+      tables publiées dans le même délai.</li>
+    <li>Le retrait est consigné publiquement, sans donnée personnelle, dans le journal des décisions
+      du dépôt.</li>
+  </ol>
+
+  <h2 id="accessibilite">Accessibilité</h2>
+  <p>OpenLux Hub vise le niveau AA des règles WCAG 2.1 (norme EN 301 549). Le site n'a pas encore fait
+    l'objet d'un audit : il est donc <strong>non audité, partiellement conforme</strong>. Les données
+    restent disponibles sans l'interface, en CSV, Parquet et GeoJSON par l'API.</p>
+  <p>Si vous rencontrez un obstacle, signalez-le via la section <a href="#contact">Contact</a> : une
+    alternative accessible vous sera proposée.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Par e-mail : <span class="todo">[EMAIL]</span>.
+    Pour un problème technique ou une erreur dans les données, vous pouvez aussi ouvrir une
+    <a href="https://github.com/quen9669/OpenLux/issues">issue GitHub</a> (publique).</p>
+</main>
+</body>
+</html>

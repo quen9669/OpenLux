@@ -12,7 +12,7 @@ git config user.name "openlux-vps"; git config user.email "openlux-vps@users.nor
 while true; do
   # POURQUOI : reset sur origin/main = jamais de conflit de rebase sur des Parquet binaires
   git fetch -q origin main && git reset -q --hard origin/main
-  cp /app/data/gold/*.parquet /app/data/gold/*.json data/gold/ 2>/dev/null
+  cp /app/data/gold/*.parquet /app/data/gold/*.json /app/data/gold/*.jsonld data/gold/ 2>/dev/null
   [ -f /app/data/site/catalog.json ] && cp /app/data/site/catalog.json web/data/catalog.json
   [ -f /app/data/STATUS.md ] && cp /app/data/STATUS.md STATUS.md
   [ -f /app/data/DATA_CATALOG.md ] && cp /app/data/DATA_CATALOG.md docs/DATA_CATALOG.md
