@@ -22,7 +22,7 @@ flowchart LR
     GLD -->|export clé par clé| PQ[("data/gold/*.parquet ZSTD")]
     PQ --> API["FastAPI /v1"] --> SITE["Site /"]
     PQ --> MCP["FastMCP"]
-    PQ --> CAT["datapackage.json, dcat_ap_lu.json,<br/>web/data/catalog.json"]
+    PQ --> CAT["datapackage.json, dcat_ap_lu.json,<br/>web/data/catalog.json, docs/DATA_CATALOG.md"]
     COL --> OBS["obs_runs + Trust Score<br/>STATUS.md"]
 ```
 
@@ -66,8 +66,9 @@ est régénéré par `scripts/build_reference_seeds.py` depuis les limites admin
 | `core/quality.py` / `core/monitoring.py` | Trust Score (un échec de collecte vaut toujours `ERROR`), `obs_runs`, `STATUS.md`, `/v1/status`. |
 | `core/run_metrics.py` | `/metrics` : volumétrie par source depuis `obs_runs` (passages par statut, lignes écrites en Bronze, doublons exacts, durée, cause du dernier échec, dernier succès, cadence, SLA) et par table Gold (lignes, clés en double). Alimente le dashboard Grafana « OpenLux - Qualité des sources » (dépôt Référentiel). |
 | `publish/opendata_lu.py`, `publish/tables.py` | Catalogue mesuré (volumes, couverture, sources, licences) → API, site, Data Package, DCAT-AP-LU. |
+| `publish/community.py` | Vues dérivées du même catalogue : `docs/DATA_CATALOG.md` (régénéré avec `catalog.json`) et flux Atom (date d'entrée = dernière collecte mesurée). |
 | `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/data`, `/v1/exports`, `/v1/status`) et 4 outils MCP. |
-| `api/web.py` | Politique HTTP (CORS lecture seule, ETag/Last-Modified/Cache-Control, 304), métadonnées OpenAPI, `/robots.txt` et `/sitemap.xml`. |
+| `api/web.py` | Politique HTTP (CORS lecture seule, ETag/Last-Modified/Cache-Control, 304), métadonnées OpenAPI, `/robots.txt`, `/sitemap.xml` et `/feed.xml` (Atom). |
 
 ## 5. Tables Gold (25)
 
@@ -109,12 +110,13 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 ## 7. Exposition
 
 - `openlux serve` : `/` sert le site (`web/`) ; l'ancien portail à catalogue codé en dur a été retiré.
-- Le site lit `/v1/datasets` et `/v1/status`, sinon l'instantané `web/data/catalog.json` régénéré à chaque `openlux run`. Aucun chiffre n'est écrit à la main.
+- Le site lit `/v1/datasets` et `/v1/status`, sinon l'instantané `web/data/catalog.json` régénéré à chaque `openlux run` (et `openlux publish`), en même temps que `docs/DATA_CATALOG.md`. Aucun chiffre n'est écrit à la main. Dans l'image du collecteur, `docs/DATA_CATALOG.md` est un lien vers `data/DATA_CATALOG.md` (volume) que `sync_gold.sh` recopie et pousse avec le Gold.
 - Provenance : le catalogue et `/v1/data/{dataset}._meta` lisent `source_id` dans la table ; pour une table dérivée (`gold_events`, `gold_luxembourg_daily_context`), dans ses tables parentes déclarées dans `GOLD_LINEAGE`, avec les filtres du modèle dbt.
 - HTTP : CORS ouvert en lecture (`GET`, `HEAD`, `OPTIONS`) ; `/v1/data` et `/v1/exports` portent un ETag faible (taille + mtime du Parquet) et `Last-Modified`, et répondent 304 ; `Cache-Control` public 5 min, `no-cache` pour `/health`, `/metrics`, `/v1/status`, `/vitrine.json`.
 - Site : polices auto-hébergées (`web/fonts/`, OFL), aucun appel à un CDN tiers depuis le portail (la page `/docs` de FastAPI charge encore Swagger UI depuis jsDelivr). Permaliens `#<vue>` et `#dataset/<id_table>` (`datasetPermalink(d)` dans `app.js`), balisage schema.org `DataCatalog`/`Dataset` injecté après chargement du catalogue, `favicon.svg`, OpenGraph.
 - Accessibilité (WCAG 2.1 AA) : lien d'évitement, focus visible, motif WAI-ARIA Tabs (flèches, Début, Fin) pour la navigation et les exemples de code, tiroir en dialogue modal (focus piégé, reste de la page `inert`, focus restauré à la fermeture).
-- GitHub Actions (`data_pipeline.yml`, toutes les 30 min) : `openlux run --due` (seuls les flux échus), puis commit de `data/gold`, `STATUS.md` et `web/data/catalog.json`. `data/openlux.duckdb` (`obs_runs`) est restauré d'un run à l'autre par `actions/cache` : `UNCHANGED`, `--due` et les alertes s'appuient sur cet historique.
+- Communauté, sans backend : le tiroir d'un jeu propose Copier le lien (`#dataset/<table>`), Citer (APA, BibTeX, avec sources et licences) et Signaler une erreur ; le catalogue propose Demander un jeu. Ce sont des liens GitHub Issues pré-remplis. L'onglet API présente les 2 notebooks (`notebooks/`) et le flux Atom `/feed.xml` (aussi annoncé par `<link rel="alternate">`).
+- GitHub Actions (`data_pipeline.yml`, toutes les 30 min) : `openlux run --due` (seuls les flux échus), puis commit de `data/gold`, `STATUS.md`, `web/data/catalog.json` et `docs/DATA_CATALOG.md`. `data/openlux.duckdb` (`obs_runs`) est restauré d'un run à l'autre par `actions/cache` : `UNCHANGED`, `--due` et les alertes s'appuient sur cet historique.
 
 ### Déploiement VPS
 

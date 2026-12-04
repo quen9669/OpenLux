@@ -15,7 +15,8 @@ while true; do
   cp /app/data/gold/*.parquet /app/data/gold/*.json data/gold/ 2>/dev/null
   [ -f /app/data/site/catalog.json ] && cp /app/data/site/catalog.json web/data/catalog.json
   [ -f /app/data/STATUS.md ] && cp /app/data/STATUS.md STATUS.md
-  git add data/gold web/data/catalog.json STATUS.md
+  [ -f /app/data/DATA_CATALOG.md ] && cp /app/data/DATA_CATALOG.md docs/DATA_CATALOG.md
+  git add data/gold web/data/catalog.json STATUS.md docs/DATA_CATALOG.md
   if git diff --staged --quiet -- data/gold/*.parquet; then
     git reset -q --hard
   else

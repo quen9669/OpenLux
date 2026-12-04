@@ -1,5 +1,5 @@
 """Rôle : Politique HTTP du portail (cache, CORS lecture seule) et fichiers de découverte.
-Entrées/Sorties : Requêtes HTTP -> ETag, Last-Modified, Cache-Control, robots.txt, sitemap.xml.
+Entrées/Sorties : Requêtes HTTP -> ETag, Last-Modified, Cache-Control, robots, sitemap, Atom.
 Hors-scope : Aucune donnée servie ici ; les tables Gold restent dans main.py.
 """
 
@@ -10,11 +10,13 @@ from email.utils import formatdate
 from typing import Any
 from xml.sax.saxutils import escape
 
-from fastapi import APIRouter, FastAPI, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, Response
 
 from openlux.core.gold import get_gold_table_path, list_gold_datasets
+from openlux.publish.community import atom_feed
+from openlux.publish.opendata_lu import build_catalog
 
 discovery = APIRouter()
 API_INFO: dict[str, str] = {
@@ -82,3 +84,10 @@ def sitemap_xml(request: Request) -> Response:
     locs = "".join(f"<url><loc>{escape(u)}</loc></url>" for u in urls)
     xml = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="{_SITEMAP_NS}">{locs}</urlset>'
     return Response(xml, media_type="application/xml")
+
+
+@discovery.get("/feed.xml")
+def feed_xml(request: Request) -> Response:
+    if not (xml := atom_feed(build_catalog(), str(request.base_url))):
+        raise HTTPException(status_code=404, detail="Aucune collecte mesurée.")
+    return Response(xml, media_type="application/atom+xml")

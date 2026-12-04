@@ -1,91 +1,154 @@
-# Catalogue des données OpenLux (V3)
+# Catalogue des données OpenLux
 
-> Instantané mesuré le 25/11/2026 à partir de `data/gold/*.parquet` (volumes, couverture, sources).
-> La version vivante est servie par `GET /v1/datasets` et par le site `/`. Aucune donnée n'est saisie à la main.
+> Fichier **généré** par `openlux run` et `openlux publish` à partir de `data/gold/*.parquet`
+> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2026-12-04 09:14 UTC.
+> Version vivante : `GET /v1/datasets` et le site `/`. Domaines écartés faute de source fiable :
+> [BACKLOG.md](BACKLOG.md#domaines-sans-source-fiable-retirés).
 
-| Table | Domaine | Lignes | Couverture | Sources | Licences |
-| :--- | :--- | ---: | :--- | :--- | :--- |
-| `gold_weather_observations` | Environnement | 22,179 | 2026-09-10 → 2026-11-25 | `meteo_cantons_openmeteo`, `meteo_findel_meteolux` | CC-BY-4.0, CC0-1.0 |
-| `gold_air_quality` | Environnement | 267,840 | 2026-08-25 → 2026-11-25 | `air_quality_openmeteo`, `pollen_openmeteo` | CC-BY-4.0 |
-| `gold_water_levels` | Environnement | 28,289 | 2026-11-18 → 2026-11-25 | `water_levels_age` | CC0-1.0 |
-| `gold_bathing_water` | Environnement | 15 | 2026-11-25 → 2026-11-25 | `bathing_status_age` | CC0-1.0 |
-| `gold_weather_warnings` | Environnement | 6 | 2026-11-25 → 2026-11-25 | `weather_warnings_meteoalarm` | CC-BY-4.0 |
-| `gold_traffic_events` | Mobilité | 63 | 2023-03-24 → 2026-11-29 | `traffic_cita_datex2`, `traffic_fr_dir_est`, `traffic_vdl_info` | CC0-1.0, etalab-2.0 |
-| `gold_roadworks` | Mobilité | 333 | 2020-05-28 → 2027-03-01 | `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_vdl`, `roadworks_vdl_permits` | CC0-1.0 |
-| `gold_transit_disruptions` | Mobilité | 12 | 2026-05-03 → 2026-11-24 | `bus_vdl_messages`, `rail_sncb_irail`, `rail_sncf_siri` | CC0-1.0, ODbL-1.0, unspecified |
-| `gold_mobility_veloh` | Mobilité | 160 | 2025-05-28 → 2026-11-25 | `veloh_stations` | unspecified |
-| `gold_mobility_parkings` | Mobilité | 87 | 2026-11-25 → 2026-11-25 | `parkings_vdl` | CC0-1.0 |
-| `gold_chargy_stations` | Mobilité | 1,572 | 2026-11-25 → 2026-11-25 | `chargy_stations` | CC0-1.0 |
-| `gold_aviation` | Mobilité | 21 | 2026-11-25 → 2026-11-25 | `aviation_opensky` | unspecified |
-| `gold_fuel_prices` | Économie | 70 | 2026-01 → 2026-10 | `fuel_prices_lu` | CC0-1.0 |
-| `gold_inflation` | Économie | 946 | 1948-01 → 2026-10 | `inflation_ipcn_statec` | CC-BY-4.0 |
-| `gold_electricity_spot` | Économie | 46,971 | 2024-12-31 → 2026-11-25 | `electricity_spot_delu` | CC-BY-4.0 |
-| `gold_unemployment` | Économie | 36,186 | 2012-01 → 2026-10 | `unemployment_adem` | CC0-1.0 |
-| `gold_building_permits` | Logement | 1,040 | 2010 → 2025 | `building_permits_statec` | CC-BY-4.0 |
-| `gold_housing_prices` | Logement | 3,382 | 2010 → 2025 | `housing_prices_apartments`, `housing_prices_houses` | CC0-1.0 |
-| `gold_holidays` | Calendrier | 435 | 2020-01-01 → 2036-12-26 | `holidays_be`, `holidays_de`, `holidays_fr`, `holidays_lu`, `school_holidays_lu` | CC0-1.0, unspecified |
-| `gold_equipment` | Territoire | 1,021 | 2026-11-25 → 2026-11-25 | `aed_osm`, `bike_routes_regional`, `recycling_centers` | CC0-1.0, ODbL-1.0 |
-| `gold_petitions` | Vie civique | 3,146 | 2006-07-17 → 2025-03-11 | `petitions_chd` | CC0-1.0 |
-| `gold_culture_events` | Culture | 1,118 | 2026-01-07 → 2028-04-15 | `culture_echo_lu`, `events_rockhal`, `events_vdl_agenda` | unspecified |
-| `gold_strikes_news` | Actualité | 44 | 2013-11-05 → 2026-10-11 | `strikes_news` | unspecified |
-| `gold_luxembourg_daily_context` | Synthèse | 924 | 2026-09-10 → 2026-11-25 |  |  |
+## 31 tables Gold
 
-## Registre des 45 sources
+| Table | Titre | Domaine | Lignes | Couverture | Sources | Licences |
+| :--- | :--- | :--- | ---: | :--- | :--- | :--- |
+| `gold_weather_observations` | Météo horaire (station Findel + 12 cantons) | Environnement | 692,730 | 2020-01-01 00:00:00 → 2026-12-04 09:14:00 | `meteo_cantons_openmeteo`, `meteo_findel_meteolux`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent` | CC-BY-4.0, CC0-1.0 |
+| `gold_air_quality` | Qualité de l'air et pollens (modèle CAMS) | Environnement | 3,788,400 | 2020-01-01 00:00:00 → 2026-12-04 09:00:00 | `air_quality_openmeteo`, `air_quality_openmeteo_2020`, `air_quality_openmeteo_2021`, `air_quality_openmeteo_2022`, `air_quality_openmeteo_2023`, `air_quality_openmeteo_2024`, `air_quality_openmeteo_2025`, `air_quality_openmeteo_recent`, `pollen_openmeteo` | CC-BY-4.0 |
+| `gold_water_levels` | Niveaux d'eau des rivières (15 min) | Environnement | 62,896 | 2026-11-18 17:45:00 → 2026-12-04 08:30:00 | `water_levels_age` | CC0-1.0 |
+| `gold_bathing_water` | Eaux de baignade | Environnement | 15 | 2026-11-30 16:00:15 → 2026-11-30 16:00:15 | `bathing_status_age` | CC0-1.0 |
+| `gold_weather_warnings` | Vigilances météo MeteoLux | Environnement | 6 | 2026-11-25 18:06:46 → 2026-11-26 08:34:08 | `weather_warnings_meteoalarm` | CC-BY-4.0 |
+| `gold_traffic_events` | Événements trafic LU et frontaliers | Mobilité | 424 | 2023-03-24 17:30:00 → 2026-12-07 06:00:00 | `traffic_cita_datex2`, `traffic_de_a1`, `traffic_de_a64`, `traffic_de_a8`, `traffic_fr_dir_est`, `traffic_vdl_info` | CC0-1.0, etalab-2.0, unspecified |
+| `gold_roadworks` | Chantiers routiers | Mobilité | 497 | 2020-05-28 22:00:00 → 2027-11-11 14:30:00 | `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_vdl`, `roadworks_vdl_permits` | CC0-1.0 |
+| `gold_transit_disruptions` | Perturbations bus et trains | Mobilité | 111 | 2025-11-16 23:00:00 → 2026-12-03 17:10:00 | `bus_vdl_messages`, `rail_sncb_irail`, `rail_sncf_siri` | CC0-1.0, ODbL-1.0, unspecified |
+| `gold_mobility_veloh` | Disponibilités Vel'oh | Mobilité | 47,312 | 0001-01-01 00:00:00 → 2026-12-04 09:07:50 | `veloh_stations` | unspecified |
+| `gold_mobility_parkings` | Occupation des parkings (Ville) | Mobilité | 10,034 | 2026-11-25 17:47:00 → 2026-12-04 09:07:00 | `parkings_vdl` | CC0-1.0 |
+| `gold_chargy_stations` | Bornes de recharge Chargy | Mobilité | 180,190 | 2026-11-25 17:47:54 → 2026-12-04 09:07:59 | `chargy_stations` | CC0-1.0 |
+| `gold_aviation` | Aéronefs au-dessus du Luxembourg | Mobilité | 902 | 2026-11-25 17:47:39 → 2026-12-04 08:59:19 | `aviation_opensky` | unspecified |
+| `gold_fuel_prices` | Prix mensuels des carburants | Économie | 77 | 2026-01 → 2026-11 | `fuel_prices_lu` | CC0-1.0 |
+| `gold_inflation` | Indice des prix IPCN (STATEC) | Économie | 946 | 1948-01 → 2026-10 | `inflation_ipcn_statec` | CC-BY-4.0 |
+| `gold_statec_series` | Séries statistiques STATEC | Économie | 34,867 | 2026-12-02 21:42:34 → 2026-12-02 21:42:48 | `statec_a3207`, `statec_a4203`, `statec_b1100`, `statec_b1115`, `statec_b2112`, `statec_b2400`, `statec_b3010`, `statec_b3019`, `statec_b3201`, `statec_c1202`, `statec_c1600`, `statec_c5201`, `statec_d6120`, `statec_d6130`, `statec_e2100`, `statec_e2500` | CC-BY-4.0 |
+| `gold_electricity_spot` | Prix spot électricité DE-LU | Économie | 102,652 | 2018-09-30 22:00:00 → 2026-12-04 22:45:00 | `electricity_spot_delu`, `electricity_spot_delu_2018_2021`, `electricity_spot_delu_2022_2024` | CC-BY-4.0 |
+| `gold_unemployment` | Demandeurs d'emploi par commune (ADEM) | Économie | 36,186 | 2012-01 → 2026-10 | `unemployment_adem` | CC0-1.0 |
+| `gold_building_permits` | Logements autorisés par canton (STATEC) | Logement | 1,040 | 2010 → 2025 | `building_permits_statec` | CC-BY-4.0 |
+| `gold_housing_prices` | Prix annoncés par commune (Observatoire) | Logement | 3,382 | 2010 → 2025 | `housing_prices_apartments`, `housing_prices_houses` | CC0-1.0 |
+| `gold_holidays` | Jours fériés LU/FR/BE/DE et vacances | Calendrier | 435 | 2020-01-01 → 2036-12-26 | `holidays_be`, `holidays_de`, `holidays_fr`, `holidays_lu`, `school_holidays_lu` | CC0-1.0, unspecified |
+| `gold_geoportail_features` | Objets Geoportail (musées, gares, éoliennes…) | Territoire | 525 | 2026-12-02 21:43:08 → 2026-12-02 21:43:10 | `geoportail_campings`, `geoportail_comptage_cyclistes`, `geoportail_eau_potable`, `geoportail_eoliennes`, `geoportail_gares_cfl`, `geoportail_musees`, `geoportail_stations_velo` | CC0-1.0 |
+| `gold_lu_alerts` | Alertes LU-Alert (CAP-LU) | Vie civique | 1 | 2026-12-02 21:43:10 → 2026-12-02 21:43:10 | `lu_alert_cap` | CC-BY-4.0 |
+| `gold_transit_stops` | Arrêts de transport public (GTFS) | Mobilité | 2,805 | 2026-12-02 21:43:11 → 2026-12-02 21:43:11 | `gtfs_stops_lu` | CC-BY-4.0 |
+| `gold_traffic_flow` | Trafic mesuré horaire sur autoroutes | Mobilité | 9,123 | 2026-12-02 21:59:10 → 2026-12-04 09:08:02 | — | — |
+| `gold_udata_inventory` | Inventaire des jeux de data.public.lu | Catalogue | 3,224 | 2026-12-02 21:43:14 → 2026-12-02 21:43:42 | `udata_inventory_p1`, `udata_inventory_p2`, `udata_inventory_p3`, `udata_inventory_p4` | CC0-1.0 |
+| `gold_equipment` | Équipements : recyclage, DAE, vélo | Territoire | 1,024 | 2026-11-30 16:00:32 → 2026-11-30 16:04:18 | `aed_osm`, `bike_routes_regional`, `recycling_centers` | CC0-1.0, ODbL-1.0 |
+| `gold_petitions` | Pétitions à la Chambre des Députés | Vie civique | 3,146 | 2006-07-17 → 2025-03-11 | `petitions_chd` | CC0-1.0 |
+| `gold_culture_events` | Agenda culturel | Culture | 4,394 | 2022-06-19 10:00:00 → 2028-04-16 18:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
+| `gold_events` | Événements unifiés multi-sources | Culture | 3,390 | 2022-06-19 10:00:00 → 2028-04-16 18:00:00 | — | — |
+| `gold_strikes_news` | Articles de presse sur les grèves | Actualité | 148 | 2012-10-02 07:00:00 → 2026-11-10 08:00:00 | `strikes_news` | unspecified |
+| `gold_luxembourg_daily_context` | Contexte quotidien par canton | Synthèse | 1,032 | 2026-09-10 → 2026-12-04 | — | — |
 
-| Source | Nature | Licence | URL primaire | Backup | Limites connues |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `meteo_findel_meteolux` | official | CC0-1.0 | https://metapi.ana.lu/api/v1/hvd/observations | https://data.public.lu/fr/datasets/r/0e03052d-0506-481d-8fd8-98d670103204 | Une seule station (Findel) ; instantané sans archive : l'historique est construit par accumulation. |
-| `meteo_cantons_openmeteo` | model | CC-BY-4.0 | https://api.open-meteo.com/v1/forecast | — | Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées. |
-| `air_quality_openmeteo` | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025. |
-| `pollen_openmeteo` | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Modèle CAMS ; hors saison pollinique les valeurs sont nulles ou absentes. |
-| `water_levels_age` | official | CC0-1.0 | https://inondations.public.lu/dam-assets/ctie/datas/Water-Levels-LocalTime.csv | https://data.public.lu/fr/datasets/r/94fecbb1-4fce-4bee-8f2d-fc03b9fa314f | Fenêtre glissante de 7 jours ; Esch-Sûre est exprimé en m (barrage), les autres en cm ; pas de débit. |
-| `bathing_status_age` | official | CC0-1.0 | https://features.geoportail.lu/collections/656/items | — | Statut 'hors saison' hors période estivale. |
-| `bathing_quality_age` | official | CC0-1.0 | https://features.geoportail.lu/collections/581/items | — | Classement annuel. |
-| `traffic_cita_datex2` | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/situationrecord | https://cita.lu/info_trafic/datex/situationrecord36 | Autoroutes et voies express uniquement. |
-| `traffic_vdl_info` | official | CC0-1.0 | https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/0/query | — | Territoire de la Ville de Luxembourg uniquement. |
-| `traffic_fr_dir_est` | official | etalab-2.0 | http://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml | — | Réseau non concédé ; filtré sur la boîte Lorraine nord (lat 48,85–49,6). |
-| `traffic_de_a1` | official | unspecified | https://verkehr.autobahn.de/o/autobahn/A1/services/warning | https://verkehr.autobahn.de/o/autobahn/A1/services/closure | Filtré sur la zone lat 49,3–50,1 / lon 6,0–7,2 ; licence non précisée par l'API. |
-| `traffic_de_a8` | official | unspecified | https://verkehr.autobahn.de/o/autobahn/A8/services/warning | https://verkehr.autobahn.de/o/autobahn/A8/services/closure | Filtré sur la zone frontalière ; licence non précisée par l'API. |
-| `traffic_de_a64` | official | unspecified | https://verkehr.autobahn.de/o/autobahn/A64/services/warning | https://verkehr.autobahn.de/o/autobahn/A64/services/closure | Liste souvent vide (aucune perturbation) ; licence non précisée par l'API. |
-| `rail_sncf_siri` | official | ODbL-1.0 | https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-situation-exchange | — | Filtré par mots-clés (Luxembourg, Thionville, Metz, Bettembourg…). |
-| `rail_sncb_irail` | community | unspecified | https://api.irail.be/disturbances/ | — | API communautaire iRail (non officielle) ; licence non précisée. |
-| `bus_vdl_messages` | official | CC0-1.0 | https://web.vdl.lu/autobus/data/messages/messages.xml | — | Réseau AVL uniquement ; pas de temps réel RGTR/CFL/TICE sans clé API. |
-| `veloh_stations` | official | unspecified | https://api.jcdecaux.com/vls/v3/stations | https://api.cyclocity.fr/contracts/luxembourg/gbfs/v2/station_status.json | Primaire JCDecaux v3 avec clé (JCDECAUX_API_KEY) ; backup GBFS sans clé, positions via le seed GBFS. |
-| `parkings_vdl` | official | CC0-1.0 | https://feed.vdl.lu/circulation/parking/feed.json | — | Parkings gérés/relayés par la Ville uniquement. |
-| `chargy_stations` | official | CC0-1.0 | https://my.chargy.lu/b2bev-external-services/resources/kml | — | Réseau Chargy uniquement. POURQUOI clé en clair : elle est publiée dans le catalogue CC0 data.public.lu. |
-| `aviation_opensky` | community | unspecified | https://opensky-network.org/api/states/all | — | Instantané ; couverture ADS-B communautaire ; quota d'appels anonymes limité. |
-| `roadworks_cita_current` | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml | — | Commentaires bruts du producteur (certains accents perdus à la source). |
-| `roadworks_cita_planned` | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml | — | Dates prévisionnelles susceptibles d'évoluer. |
-| `roadworks_vdl` | official | CC0-1.0 | https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query | — | Territoire de la Ville uniquement ; position = centroïde de l'emprise. |
-| `roadworks_vdl_permits` | official | CC0-1.0 | https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query | — | Territoire de la Ville uniquement. |
-| `fuel_prices_lu` | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/d3a17cf8-5afc-4bf5-8222-9519e343d29d | — | Moyennes mensuelles de l'année en cours ; unités différentes selon l'énergie (l, kg, kWh). |
-| `inflation_ipcn_statec` | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DSD_PRIX_CONSO@DF_E5100,1.0/all | — | Publication mensuelle avec ~1 mois de décalage. |
-| `electricity_spot_delu` | official | CC-BY-4.0 | https://api.energy-charts.info/price | — | Zone de marché commune Allemagne-Luxembourg. |
-| `building_permits_statec` | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_D4113/all | — | Granularité cantonale et annuelle. |
-| `housing_prices_apartments` | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/1d20f982-57e1-4ae2-a278-dc78c88c21dc | — | Prix annoncés (pas de transaction) ; masqués sous 30 annonces ; noms de communes historiques avant fusions. |
-| `housing_prices_houses` | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/14b0156e-ff87-4a36-a867-933fc9a6f903 | — | Prix annoncés (pas de transaction) ; masqués sous 30 annonces ; noms de communes historiques avant fusions. |
-| `unemployment_adem` | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/7bc964ea-7744-4860-ae84-24cc0ef3777d | — | Noms de communes d'avant fusion sur les périodes anciennes. |
-| `holidays_lu` | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335 | https://openholidaysapi.org/PublicHolidays | Les jours de congé d'usage (non légaux) ne sont pas inclus. |
-| `school_holidays_lu` | community | unspecified | https://openholidaysapi.org/SchoolHolidays | — | Source communautaire alimentée depuis les calendriers officiels. |
-| `holidays_fr` | community | unspecified | https://openholidaysapi.org/PublicHolidays | — | Source communautaire. |
-| `holidays_be` | community | unspecified | https://openholidaysapi.org/PublicHolidays | — | Source communautaire. |
-| `holidays_de` | community | unspecified | https://openholidaysapi.org/PublicHolidays | — | Source communautaire ; libellés en allemand. |
-| `weather_warnings_meteoalarm` | official | CC-BY-4.0 | https://feeds.meteoalarm.org/api/v1/warnings/feeds-luxembourg | — | Inclut les messages d'annulation ; LU-Alert (CAP) non intégré car sans URL 'dernière alerte' stable. |
-| `aed_osm` | community | ODbL-1.0 | https://overpass.kumi.systems/api/interpreter | https://overpass-api.de/api/interpreter | Aucun jeu officiel : données OSM (ODbL), complétude non garantie ; serveurs Overpass parfois saturés. |
-| `recycling_centers` | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/be8c3b2e-88d3-4ddb-955c-40b354123d29 | — | Pas d'horaires ; coordonnées reprojetées depuis EPSG:3035. |
-| `bike_routes_regional` | official | CC0-1.0 | https://data.geoportail.lu/mymaps | — | Réseau régional ; pas de couche nationale unique en GeoJSON. |
-| `petitions_chd` | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/6c43ab5c-8fc2-493b-822a-35793ac1c840 | — | Jeu non mis à jour depuis le 28/03/2025 (dernier dépôt 12/03/2025) ; motivations exclues. |
-| `culture_echo_lu` | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Index de recherche public limité à 1000 résultats par requête ; conditions de réutilisation non publiées. |
-| `events_vdl_agenda` | official | unspecified | https://www.vdl.lu/fr/agenda/rss.xml | — | Pas de lieu structuré ; pubDate utilisée comme date de l'événement. |
-| `events_rockhal` | official | unspecified | https://rockhal.lu/wp-json/rockhal/shows | — | API WordPress non documentée. |
-| `strikes_news` | press | unspecified | https://news.google.com/rss/search | https://www.rtl.lu/rss/national | Agrégateur de presse : titre et lien uniquement (factual-only) ; pays déduit par mots-clés. |
+## Registre des 107 sources
 
-## Domaines sans source fiable (retirés)
-
-- **Radioactivité ambiante** : les valeurs EURDEP/REMAP exigent une authentification ; seule la liste des 14 sondes est publique.
-- **Bruit** : cartes stratégiques (polygones) sans série temporelle exploitable.
-- **Trafic wallon (E411/E25)** : le flux DATEX II exige des identifiants.
-- **Temps réel RGTR/CFL/TICE** : l'API mobiliteit.lu exige une clé `accessId`.
-- **Ouvertures dominicales** : aucune source machine-lisible.
-- **LU-Alert** : publié en CAP sur data.public.lu, mais sans URL stable « dernière alerte » (un fichier par alerte).
-- **Agendas visitluxembourg, Luxexpo, Stade, Coque** : aucune donnée structurée (ni API ni JSON-LD).
+| Source | Domaine | Nature | Licence | URL primaire | Backup | Limites connues |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `meteo_findel_meteolux` | weather | official | CC0-1.0 | https://metapi.ana.lu/api/v1/hvd/observations | https://data.public.lu/fr/datasets/r/0e03052d-0506-481d-8fd8-98d670103204 | Une seule station (Findel) ; instantané sans archive : l'historique est construit par accumulation. |
+| `meteo_cantons_openmeteo` | weather | model | CC-BY-4.0 | https://api.open-meteo.com/v1/forecast | — | Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées. |
+| `air_quality_openmeteo` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025. |
+| `pollen_openmeteo` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Modèle CAMS ; hors saison pollinique les valeurs sont nulles ou absentes. |
+| `water_levels_age` | water_levels | official | CC0-1.0 | https://inondations.public.lu/dam-assets/ctie/datas/Water-Levels-LocalTime.csv | https://data.public.lu/fr/datasets/r/94fecbb1-4fce-4bee-8f2d-fc03b9fa314f | Fenêtre glissante de 7 jours ; Esch-Sûre est exprimé en m (barrage), les autres en cm ; pas de débit. |
+| `bathing_status_age` | bathing_water | official | CC0-1.0 | https://features.geoportail.lu/collections/656/items | — | Statut 'hors saison' hors période estivale. |
+| `bathing_quality_age` | bathing_water | official | CC0-1.0 | https://features.geoportail.lu/collections/581/items | — | Classement annuel. |
+| `traffic_cita_datex2` | traffic | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/situationrecord | https://cita.lu/info_trafic/datex/situationrecord36 | Autoroutes et voies express uniquement. |
+| `traffic_vdl_info` | traffic | official | CC0-1.0 | https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/0/query | — | Territoire de la Ville de Luxembourg uniquement. |
+| `traffic_fr_dir_est` | traffic | official | etalab-2.0 | http://tipi.bison-fute.gouv.fr/bison-fute-ouvert/publicationsDIR/Evenementiel-DIR/grt/RRN/content.xml | — | Réseau non concédé ; filtré sur la boîte Lorraine nord (lat 48,85–49,6). |
+| `traffic_de_a1` | traffic | official | unspecified | https://verkehr.autobahn.de/o/autobahn/A1/services/warning | https://verkehr.autobahn.de/o/autobahn/A1/services/closure | Filtré sur la zone lat 49,3–50,1 / lon 6,0–7,2 ; licence non précisée par l'API. |
+| `traffic_de_a8` | traffic | official | unspecified | https://verkehr.autobahn.de/o/autobahn/A8/services/warning | https://verkehr.autobahn.de/o/autobahn/A8/services/closure | Filtré sur la zone frontalière ; licence non précisée par l'API. |
+| `traffic_de_a64` | traffic | official | unspecified | https://verkehr.autobahn.de/o/autobahn/A64/services/warning | https://verkehr.autobahn.de/o/autobahn/A64/services/closure | Liste souvent vide (aucune perturbation) ; licence non précisée par l'API. |
+| `rail_sncf_siri` | transit | official | ODbL-1.0 | https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-situation-exchange | — | Filtré par mots-clés (Luxembourg, Thionville, Metz, Bettembourg…). |
+| `rail_sncb_irail` | transit | community | unspecified | https://api.irail.be/disturbances/ | — | API communautaire iRail (non officielle) ; licence non précisée. |
+| `bus_vdl_messages` | transit | official | CC0-1.0 | https://web.vdl.lu/autobus/data/messages/messages.xml | — | Réseau AVL uniquement ; pas de temps réel RGTR/CFL/TICE sans clé API. |
+| `veloh_stations` | mobility_veloh | official | unspecified | https://api.jcdecaux.com/vls/v3/stations | https://api.cyclocity.fr/contracts/luxembourg/gbfs/v2/station_status.json | Primaire JCDecaux v3 avec clé (JCDECAUX_API_KEY) ; backup GBFS sans clé, positions via le seed GBFS. |
+| `parkings_vdl` | mobility_parkings | official | CC0-1.0 | https://feed.vdl.lu/circulation/parking/feed.json | — | Parkings gérés/relayés par la Ville uniquement. |
+| `chargy_stations` | mobility_charging | official | CC0-1.0 | https://my.chargy.lu/b2bev-external-services/resources/kml | — | Réseau Chargy uniquement. POURQUOI clé en clair : elle est publiée dans le catalogue CC0 data.public.lu. |
+| `aviation_opensky` | aviation | community | unspecified | https://opensky-network.org/api/states/all | — | Instantané ; couverture ADS-B communautaire ; quota d'appels anonymes limité. |
+| `roadworks_cita_current` | roadworks | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml | — | Commentaires bruts du producteur (certains accents perdus à la source). |
+| `roadworks_cita_planned` | roadworks | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml | — | Dates prévisionnelles susceptibles d'évoluer. |
+| `roadworks_vdl` | roadworks | official | CC0-1.0 | https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query | — | Territoire de la Ville uniquement ; position = centroïde de l'emprise. |
+| `roadworks_vdl_permits` | roadworks | official | CC0-1.0 | https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query | — | Territoire de la Ville uniquement. |
+| `fuel_prices_lu` | economy | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/d3a17cf8-5afc-4bf5-8222-9519e343d29d | — | Moyennes mensuelles de l'année en cours ; unités différentes selon l'énergie (l, kg, kWh). |
+| `inflation_ipcn_statec` | economy | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DSD_PRIX_CONSO@DF_E5100,1.0/all | — | Publication mensuelle avec ~1 mois de décalage. |
+| `electricity_spot_delu` | energy | official | CC-BY-4.0 | https://api.energy-charts.info/price | — | Zone de marché commune Allemagne-Luxembourg. |
+| `building_permits_statec` | housing | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_D4113/all | — | Granularité cantonale et annuelle. |
+| `housing_prices_apartments` | housing | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/1d20f982-57e1-4ae2-a278-dc78c88c21dc | — | Prix annoncés (pas de transaction) ; masqués sous 30 annonces ; noms de communes historiques avant fusions. |
+| `housing_prices_houses` | housing | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/14b0156e-ff87-4a36-a867-933fc9a6f903 | — | Prix annoncés (pas de transaction) ; masqués sous 30 annonces ; noms de communes historiques avant fusions. |
+| `unemployment_adem` | labour | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/7bc964ea-7744-4860-ae84-24cc0ef3777d | — | Noms de communes d'avant fusion sur les périodes anciennes. |
+| `holidays_lu` | calendar | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335 | https://openholidaysapi.org/PublicHolidays | Les jours de congé d'usage (non légaux) ne sont pas inclus. |
+| `school_holidays_lu` | calendar | community | unspecified | https://openholidaysapi.org/SchoolHolidays | — | Source communautaire alimentée depuis les calendriers officiels. |
+| `holidays_fr` | calendar | community | unspecified | https://openholidaysapi.org/PublicHolidays | — | Source communautaire. |
+| `holidays_be` | calendar | community | unspecified | https://openholidaysapi.org/PublicHolidays | — | Source communautaire. |
+| `holidays_de` | calendar | community | unspecified | https://openholidaysapi.org/PublicHolidays | — | Source communautaire ; libellés en allemand. |
+| `weather_warnings_meteoalarm` | alerts | official | CC-BY-4.0 | https://feeds.meteoalarm.org/api/v1/warnings/feeds-luxembourg | — | Inclut les messages d'annulation ; LU-Alert (CAP) non intégré car sans URL 'dernière alerte' stable. |
+| `aed_osm` | equipment | community | ODbL-1.0 | https://overpass.kumi.systems/api/interpreter | https://overpass-api.de/api/interpreter | Aucun jeu officiel : données OSM (ODbL), complétude non garantie ; serveurs Overpass parfois saturés. |
+| `recycling_centers` | equipment | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/be8c3b2e-88d3-4ddb-955c-40b354123d29 | — | Pas d'horaires ; coordonnées reprojetées depuis EPSG:3035. |
+| `bike_routes_regional` | equipment | official | CC0-1.0 | https://data.geoportail.lu/mymaps | — | Réseau régional ; pas de couche nationale unique en GeoJSON. |
+| `petitions_chd` | civic | official | CC0-1.0 | https://data.public.lu/fr/datasets/r/6c43ab5c-8fc2-493b-822a-35793ac1c840 | — | Jeu non mis à jour depuis le 28/03/2025 (dernier dépôt 12/03/2025) ; motivations exclues. |
+| `culture_echo_lu` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `culture_echo_lu_w2` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `culture_echo_lu_w3` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `culture_echo_lu_w4` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `culture_echo_lu_w5` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `culture_echo_lu_w6` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `culture_echo_lu_w7` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `culture_echo_lu_w8` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `culture_echo_lu_w9` | culture | community | unspecified | https://py7g9mvxe2-dsn.algolia.net/1/indexes/prod_experiences.compact | — | Fenêtre de dates de l'index de recherche public (1000 résultats max) ; conditions de réutilisation non publiées, accès API officiel demandé. |
+| `events_vdl_agenda` | culture | official | unspecified | https://www.vdl.lu/fr/agenda/rss.xml | — | Pas de lieu structuré ; pubDate utilisée comme date de l'événement. |
+| `events_rockhal` | culture | official | unspecified | https://rockhal.lu/wp-json/rockhal/shows | — | API WordPress non documentée. |
+| `events_opderschmelz` | culture | official | unspecified | https://opderschmelz.lu/agenda.html | — | Page agenda HTML (pas de flux structuré) ; heure absente pour les festivals sur plusieurs jours. |
+| `strikes_news` | strikes | press | unspecified | https://news.google.com/rss/search | https://www.rtl.lu/rss/national | Agrégateur de presse : titre et lien uniquement (factual-only) ; pays déduit par mots-clés. |
+| `statec_b1100` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_B1100/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_b1115` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_B1115/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_b2112` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_B2112/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_b2400` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_B2400/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_b3010` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_B3010/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_b3019` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_B3019/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_b3201` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_B3201/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_c1202` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_C1202/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_c1600` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_C1600/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_c5201` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_C5201/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_a3207` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_A3207/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_a4203` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_A4203/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_d6120` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_D6120/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_d6130` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_D6130/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_e2100` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_E2100/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `statec_e2500` | statistics | official | CC-BY-4.0 | https://lustat.statec.lu/rest/data/LU1,DF_E2500/all | — | Valeurs « non disponibles » écartées ; révisions possibles par le STATEC (la version collectée la plus récente prévaut). |
+| `meteo_openmeteo_archive_2020` | weather | model | CC-BY-4.0 | https://archive-api.open-meteo.com/v1/archive | — | Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `meteo_openmeteo_archive_2021` | weather | model | CC-BY-4.0 | https://archive-api.open-meteo.com/v1/archive | — | Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `meteo_openmeteo_archive_2022` | weather | model | CC-BY-4.0 | https://archive-api.open-meteo.com/v1/archive | — | Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `meteo_openmeteo_archive_2023` | weather | model | CC-BY-4.0 | https://archive-api.open-meteo.com/v1/archive | — | Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `meteo_openmeteo_archive_2024` | weather | model | CC-BY-4.0 | https://archive-api.open-meteo.com/v1/archive | — | Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `meteo_openmeteo_archive_2025` | weather | model | CC-BY-4.0 | https://archive-api.open-meteo.com/v1/archive | — | Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `meteo_openmeteo_archive_recent` | weather | model | CC-BY-4.0 | https://archive-api.open-meteo.com/v1/archive | — | Réanalyse ERA5 (grille ~25 km) : station_id différent du flux prévision (grille ~11 km) ; historique depuis 2020 seulement pour limiter le poids du Gold. |
+| `air_quality_openmeteo_2020` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `air_quality_openmeteo_2021` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `air_quality_openmeteo_2022` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `air_quality_openmeteo_2023` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `air_quality_openmeteo_2024` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `air_quality_openmeteo_2025` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; une source par année : la collecte annuelle d'un seul bloc saturait la mémoire du collecteur (2 Go). |
+| `air_quality_openmeteo_recent` | air_quality | model | CC-BY-4.0 | https://air-quality-api.open-meteo.com/v1/air-quality | — | Réanalyse CAMS Europe (grille ~10 km) : station_id différent du flux temps réel ; historique depuis 2020 seulement pour limiter le poids du Gold. |
+| `electricity_spot_delu_2018_2021` | energy | official | CC-BY-4.0 | https://api.energy-charts.info/price | — | Zone commune Allemagne-Luxembourg ; historique DE-LU disponible depuis le 2018-10-01. |
+| `electricity_spot_delu_2022_2024` | energy | official | CC-BY-4.0 | https://api.energy-charts.info/price | — | Zone commune Allemagne-Luxembourg ; historique DE-LU disponible depuis le 2018-10-01. |
+| `geoportail_musees` | territory | official | CC0-1.0 | https://features.geoportail.lu/collections/2043/items | — | Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points. |
+| `geoportail_campings` | territory | official | CC0-1.0 | https://features.geoportail.lu/collections/2037/items | — | Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points. |
+| `geoportail_stations_velo` | territory | official | CC0-1.0 | https://features.geoportail.lu/collections/2040/items | — | Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points. |
+| `geoportail_eau_potable` | territory | official | CC0-1.0 | https://features.geoportail.lu/collections/3066/items | — | Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points. |
+| `geoportail_eoliennes` | territory | official | CC0-1.0 | https://features.geoportail.lu/collections/1360/items | — | Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points. |
+| `geoportail_comptage_cyclistes` | territory | official | CC0-1.0 | https://features.geoportail.lu/collections/3406/items | — | Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points. |
+| `geoportail_gares_cfl` | territory | official | CC0-1.0 | https://features.geoportail.lu/collections/423/items | — | Couche statique mise à jour par son producteur ; position indicative (centre d'emprise) hors points. |
+| `lu_alert_cap` | alerts | official | CC-BY-4.0 | https://data.public.lu/api/1/datasets/67aca67bcaea3ae62308114f/ | — | Une publication = une alerte : seule la plus récente est lue à chaque collecte ; description éditoriale volontairement exclue. |
+| `gtfs_stops_lu` | transit | official | CC-BY-4.0 | https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/ | — | Seul stops.txt est lu (horaires exclus) ; accessibilité 0 = inconnue. |
+| `traffic_flow_cita_a1` | traffic | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/trafficstatus_a1 | — | Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold. |
+| `traffic_flow_cita_a3` | traffic | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/trafficstatus_a3 | — | Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold. |
+| `traffic_flow_cita_a4` | traffic | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/trafficstatus_a4 | — | Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold. |
+| `traffic_flow_cita_a6` | traffic | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/trafficstatus_a6 | — | Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold. |
+| `traffic_flow_cita_a7` | traffic | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/trafficstatus_a7 | — | Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold. |
+| `traffic_flow_cita_a13` | traffic | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/trafficstatus_a13 | — | Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold. |
+| `traffic_flow_cita_b40` | traffic | official | CC0-1.0 | https://www.cita.lu/info_trafic/datex/trafficstatus_b40 | — | Autoroutes et voies express équipées ; sites sans boucle active absents ; agrégé à l'heure en Gold. |
+| `udata_inventory_p1` | catalog | official | CC0-1.0 | https://data.public.lu/api/1/datasets/ | — | Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux. |
+| `udata_inventory_p2` | catalog | official | CC0-1.0 | https://data.public.lu/api/1/datasets/ | — | Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux. |
+| `udata_inventory_p3` | catalog | official | CC0-1.0 | https://data.public.lu/api/1/datasets/ | — | Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux. |
+| `udata_inventory_p4` | catalog | official | CC0-1.0 | https://data.public.lu/api/1/datasets/ | — | Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux. |
+| `udata_inventory_p5` | catalog | official | CC0-1.0 | https://data.public.lu/api/1/datasets/ | — | Métadonnées uniquement (ni description ni contenu) ; page 5 vide tant que le portail compte moins de 4 001 jeux. |

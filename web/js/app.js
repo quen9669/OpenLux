@@ -528,6 +528,7 @@ function openDrawer(datasetName) {
   setText("drawerMcpCode", `call_mcp_tool(server='openlux', tool='query_dataset', arguments={'dataset': '${d.dataset}', 'limit': 20})`);
   document.getElementById("btnDlParquet").href = `/v1/exports/${d.dataset}.parquet`;
   document.getElementById("btnDlCsv").href = `/v1/exports/${d.dataset}.csv`;
+  renderCommunity(d);
   if (isDrawerOpen()) return;
   drawerOpener = document.activeElement;
   for (const id of ["drawerBackdrop", "drawerPanel"]) {
@@ -538,6 +539,28 @@ function openDrawer(datasetName) {
   // POURQUOI : le reste de la page devient inerte (ni focus ni lecteur d'écran) tant que la fiche est ouverte
   for (const el of document.querySelectorAll("body > header, body > main, .skip-link")) el.inert = true;
   document.getElementById("drawerCloseBtn")?.focus();
+}
+
+// Partager, citer, signaler : liens GitHub pré-remplis, aucun backend.
+const REPO = "https://github.com/quen9669/OpenLux";
+const issueUrl = (title, body) => `${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+
+function renderCommunity(d) {
+  const url = datasetPermalink(d);
+  const lic = [...new Set((d.sources || []).map(s => s.license_spdx))].join(", ") || "—";
+  const srcs = `${sourceLabel(d)} ; licences : ${lic}`;
+  const year = (d.last_collected_utc || "").slice(0, 4) || "s. d.";
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById("drawerCiteApa").textContent =
+    `OpenLux Hub. (${year}). ${d.title} [Jeu de données, table ${d.dataset}]. ${url}. Sources : ${srcs}. Consulté le ${today}.`;
+  document.getElementById("drawerCiteBib").textContent =
+    `@misc{openlux_${d.dataset},\n  author = {{OpenLux Hub}},\n  title = {${d.title}},\n  year = {${year}},\n` +
+    `  howpublished = {\\url{${url}}},\n  note = {Table ${d.dataset}. Sources : ${srcs}. Consulté le ${today}}\n}`;
+  document.getElementById("btnReportIssue").href = issueUrl(`[Erreur] ${d.dataset}`,
+    `Jeu : ${d.title} (${d.dataset})\nLien : ${url}\nDernière collecte : ${d.last_collected_utc || "—"}\n` +
+    `Sources : ${srcs}\n\nErreur constatée (ligne, colonne, valeur attendue) :\n`);
+  document.getElementById("btnCopyLink").onclick = () =>
+    navigator.clipboard.writeText(url).then(() => showToast("Lien du jeu copié !"));
 }
 
 function closeDrawer() {
@@ -557,6 +580,8 @@ function closeDrawer() {
 }
 
 function setupDrawer() {
+  const req = document.getElementById("btnRequestDataset");
+  if (req) req.href = issueUrl("[Demande] ", "Données souhaitées :\nProducteur ou URL de la source :\nLicence connue :\nUsage prévu :\n");
   document.getElementById("drawerBackdrop")?.addEventListener("click", closeDrawer);
   document.getElementById("drawerCloseBtn")?.addEventListener("click", closeDrawer);
   window.addEventListener("keydown", e => {

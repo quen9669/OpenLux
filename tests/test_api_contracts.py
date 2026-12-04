@@ -127,3 +127,8 @@ def test_discovery_files(client: TestClient) -> None:
     assert client.get("/favicon.svg").status_code == 200
     page = client.get("/").text
     assert "fonts.googleapis" not in page and 'class="skip-link"' in page
+
+
+def test_feed_never_invents_dates(client: TestClient) -> None:
+    # POURQUOI : la table de test n'a pas de collected_at_utc : aucune date de mise à jour à publier
+    assert client.get("/feed.xml").status_code == 404

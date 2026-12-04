@@ -16,8 +16,9 @@ COPY web web
 COPY infra/collector/sync_gold.sh /usr/local/bin/sync_gold.sh
 # POURQUOI : racine en lecture seule, tout ce que le pipeline écrit pointe vers le volume data/.
 # Un volume nommé neuf reprend le contenu et les droits de /app/data (historique Gold du dépôt).
-RUN mkdir -p data/site data/dbt_target data/dbt_logs web \
+RUN mkdir -p data/site data/dbt_target data/dbt_logs web docs \
     && ln -s data/STATUS.md STATUS.md \
+    && ln -s ../data/DATA_CATALOG.md docs/DATA_CATALOG.md \
     && ln -s ../data/site web/data \
     && ln -s ../data/dbt_target dbt_project/target \
     && chown -R 10001:10001 data
