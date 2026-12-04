@@ -3,13 +3,13 @@
   "dataset": "gold_weather_observations",
   "title": "Météo horaire (station Findel + 12 cantons)",
   "domain": "Environnement",
-  "row_count": 692715,
+  "row_count": 692730,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 08:36:00"
+   "to": "2026-12-04 09:14:00"
   },
-  "last_collected_utc": "2026-12-04 08:42:04",
+  "last_collected_utc": "2026-12-04 09:14:15",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -183,11 +183,11 @@
   "dataset": "gold_air_quality",
   "title": "Qualité de l'air et pollens (modèle CAMS)",
   "domain": "Environnement",
-  "row_count": 3788280,
+  "row_count": 3788400,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 08:00:00"
+   "to": "2026-12-04 09:00:00"
   },
   "last_collected_utc": "2026-12-04 01:59:46",
   "standards": [
@@ -564,13 +564,13 @@
   "dataset": "gold_traffic_events",
   "title": "Événements trafic LU et frontaliers",
   "domain": "Mobilité",
-  "row_count": 423,
+  "row_count": 424,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
    "to": "2026-12-07 06:00:00"
   },
-  "last_collected_utc": "2026-12-04 08:31:36",
+  "last_collected_utc": "2026-12-04 09:07:56",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -920,13 +920,13 @@
   "dataset": "gold_mobility_veloh",
   "title": "Disponibilités Vel'oh",
   "domain": "Mobilité",
-  "row_count": 47032,
+  "row_count": 47312,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-04 08:30:52"
+   "to": "2026-12-04 09:07:50"
   },
-  "last_collected_utc": "2026-12-04 08:31:39",
+  "last_collected_utc": "2026-12-04 09:07:59",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1025,13 +1025,13 @@
   "dataset": "gold_mobility_parkings",
   "title": "Occupation des parkings (Ville)",
   "domain": "Mobilité",
-  "row_count": 9976,
+  "row_count": 10034,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-04 08:30:00"
+   "to": "2026-12-04 09:07:00"
   },
-  "last_collected_utc": "2026-12-04 08:31:39",
+  "last_collected_utc": "2026-12-04 09:07:59",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1129,13 +1129,13 @@
   "dataset": "gold_chargy_stations",
   "title": "Bornes de recharge Chargy",
   "domain": "Mobilité",
-  "row_count": 179144,
+  "row_count": 180190,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-04 08:31:39"
+   "to": "2026-12-04 09:07:59"
   },
-  "last_collected_utc": "2026-12-04 08:31:39",
+  "last_collected_utc": "2026-12-04 09:07:59",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1213,13 +1213,13 @@
   "dataset": "gold_aviation",
   "title": "Aéronefs au-dessus du Luxembourg",
   "domain": "Mobilité",
-  "row_count": 894,
+  "row_count": 902,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-04 08:25:17"
+   "to": "2026-12-04 08:59:19"
   },
-  "last_collected_utc": "2026-12-04 08:25:35",
+  "last_collected_utc": "2026-12-04 08:59:21",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2264,13 +2264,13 @@
   "dataset": "gold_traffic_flow",
   "title": "Trafic mesuré horaire sur autoroutes",
   "domain": "Mobilité",
-  "row_count": 8876,
+  "row_count": 9123,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:59:10",
-   "to": "2026-12-04 08:31:41"
+   "to": "2026-12-04 09:08:02"
   },
-  "last_collected_utc": "2026-12-04 08:31:41",
+  "last_collected_utc": "2026-12-04 09:08:02",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -2600,13 +2600,13 @@
   "dataset": "gold_culture_events",
   "title": "Agenda culturel",
   "domain": "Culture",
-  "row_count": 4392,
+  "row_count": 4394,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-04 04:36:37",
+  "last_collected_utc": "2026-12-04 08:59:27",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2807,13 +2807,13 @@
   "dataset": "gold_events",
   "title": "Événements unifiés multi-sources",
   "domain": "Culture",
-  "row_count": 3389,
+  "row_count": 3390,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-04 04:36:37",
+  "last_collected_utc": "2026-12-04 08:59:27",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
