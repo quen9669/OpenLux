@@ -9,12 +9,12 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "@language": "fr"
   },
-  "@id": "https://github.com/quen9669/OpenLux/catalog",
+  "@id": "https://openlux.tailcbbd58.ts.net/catalog",
   "@type": "dcat:Catalog",
   "dct:title": "OpenLux Hub — Données ouvertes consolidées du Luxembourg",
   "dct:description": "Tables consolidées (couche Gold) issues de sources publiques luxembourgeoises et transfrontalières, collectées automatiquement, rattachées aux 12 cantons et publiées en Parquet, CSV et GeoJSON avec leur provenance et leur licence.",
   "dct:publisher": {
-    "@id": "https://github.com/quen9669/OpenLux/publisher",
+    "@id": "https://openlux.tailcbbd58.ts.net/publisher",
     "@type": "foaf:Agent",
     "foaf:name": "OpenLux Hub (projet personnel, non commercial et indépendant)"
   },
@@ -38,7 +38,7 @@
   },
   "dcat:dataset": [
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_weather_observations",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_weather_observations",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_weather_observations",
       "dct:title": "Météo horaire (station Findel + 12 cantons)",
@@ -53,7 +53,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -67,6 +67,9 @@
       },
       "dcat:distribution": [
         {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
           "dct:rights": {
             "@type": "dct:RightsStatement",
             "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC-BY-4.0, CC0-1.0"
@@ -89,8 +92,66 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "6776708",
+            "@value": "6960999",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC-BY-4.0, CC0-1.0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Météo horaire (station Findel + 12 cantons) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_weather_observations.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_weather_observations.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC-BY-4.0, CC0-1.0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Météo horaire (station Findel + 12 cantons) (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_weather_observations.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_weather_observations.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -114,7 +175,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_air_quality",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_air_quality",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_air_quality",
       "dct:title": "Qualité de l'air et pollens (modèle CAMS)",
@@ -132,7 +193,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -167,8 +228,58 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "9959175",
+            "@value": "9964272",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Qualité de l'air et pollens (modèle CAMS) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_air_quality.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_air_quality.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Qualité de l'air et pollens (modèle CAMS) (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_air_quality.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_air_quality.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -192,7 +303,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_water_levels",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_water_levels",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_water_levels",
       "dct:title": "Niveaux d'eau des rivières (15 min)",
@@ -207,7 +318,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -245,6 +356,56 @@
             "@value": "93272",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Niveaux d'eau des rivières (15 min) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_water_levels.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_water_levels.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Niveaux d'eau des rivières (15 min) (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_water_levels.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_water_levels.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -267,7 +428,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_bathing_water",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_bathing_water",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_bathing_water",
       "dct:title": "Eaux de baignade",
@@ -286,7 +447,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -324,6 +485,56 @@
             "@value": "3090",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Eaux de baignade (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_bathing_water.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_bathing_water.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Eaux de baignade (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_bathing_water.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_bathing_water.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -346,7 +557,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_weather_warnings",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_weather_warnings",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_weather_warnings",
       "dct:title": "Vigilances météo MeteoLux",
@@ -361,7 +572,7 @@
         "CAP 1.2"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -399,6 +610,31 @@
             "@value": "2095",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Vigilances météo MeteoLux (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_weather_warnings.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_weather_warnings.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -421,7 +657,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_traffic_events",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_traffic_events",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_traffic_events",
       "dct:title": "Événements trafic LU et frontaliers",
@@ -437,7 +673,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -473,8 +709,60 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "26292",
+            "@value": "26325",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, etalab-2.0, unspecified"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Événements trafic LU et frontaliers (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_events.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_events.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, etalab-2.0, unspecified"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Événements trafic LU et frontaliers (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_events.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_events.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -498,7 +786,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_roadworks",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_roadworks",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_roadworks",
       "dct:title": "Chantiers routiers",
@@ -514,7 +802,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -549,8 +837,58 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "25766",
+            "@value": "25749",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Chantiers routiers (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_roadworks.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_roadworks.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Chantiers routiers (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_roadworks.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_roadworks.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -574,7 +912,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_transit_disruptions",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_disruptions",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_transit_disruptions",
       "dct:title": "Perturbations bus et trains",
@@ -589,7 +927,7 @@
         "SIRI SX"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -625,6 +963,29 @@
             "@value": "9704",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, ODbL-1.0, unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Perturbations bus et trains (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_disruptions.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_disruptions.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -641,7 +1002,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_mobility_veloh",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_mobility_veloh",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_mobility_veloh",
       "dct:title": "Disponibilités Vel'oh",
@@ -657,7 +1018,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -690,8 +1051,54 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "272672",
+            "@value": "273382",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Disponibilités Vel'oh (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_veloh.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_veloh.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Disponibilités Vel'oh (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_veloh.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_veloh.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -709,7 +1116,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_mobility_parkings",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_mobility_parkings",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_mobility_parkings",
       "dct:title": "Occupation des parkings (Ville)",
@@ -727,7 +1134,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -759,8 +1166,52 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "32145",
+            "@value": "32203",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Occupation des parkings (Ville) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_parkings.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_parkings.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Occupation des parkings (Ville) (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_parkings.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_parkings.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -778,7 +1229,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_chargy_stations",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_chargy_stations",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_chargy_stations",
       "dct:title": "Bornes de recharge Chargy",
@@ -796,7 +1247,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -828,8 +1279,52 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "115496",
+            "@value": "115561",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Bornes de recharge Chargy (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_chargy_stations.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_chargy_stations.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Bornes de recharge Chargy (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_chargy_stations.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_chargy_stations.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -847,7 +1342,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_aviation",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_aviation",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_aviation",
       "dct:title": "Aéronefs au-dessus du Luxembourg",
@@ -862,7 +1357,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -895,8 +1390,54 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "36583",
+            "@value": "36653",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Aéronefs au-dessus du Luxembourg (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_aviation.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_aviation.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Aéronefs au-dessus du Luxembourg (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_aviation.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_aviation.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -914,7 +1455,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_fuel_prices",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_fuel_prices",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_fuel_prices",
       "dct:title": "Prix mensuels des carburants",
@@ -931,7 +1472,7 @@
         "Économie"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -966,6 +1507,28 @@
             "@value": "1632",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Prix mensuels des carburants (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_fuel_prices.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_fuel_prices.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -982,7 +1545,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_inflation",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_inflation",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_inflation",
       "dct:title": "Indice des prix IPCN (STATEC)",
@@ -997,7 +1560,7 @@
         "SDMX"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1035,6 +1598,31 @@
             "@value": "7511",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Indice des prix IPCN (STATEC) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_inflation.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_inflation.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -1057,7 +1645,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_statec_series",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_statec_series",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_statec_series",
       "dct:title": "Séries statistiques STATEC",
@@ -1075,7 +1663,7 @@
         "SDMX"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1110,8 +1698,33 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "191420",
+            "@value": "194196",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Séries statistiques STATEC (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_statec_series.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_statec_series.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -1135,7 +1748,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_electricity_spot",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_electricity_spot",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_electricity_spot",
       "dct:title": "Prix spot électricité DE-LU",
@@ -1152,7 +1765,7 @@
         "Économie"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1187,6 +1800,28 @@
             "@value": "693828",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Prix spot électricité DE-LU (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_electricity_spot.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_electricity_spot.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -1203,7 +1838,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_unemployment",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_unemployment",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_unemployment",
       "dct:title": "Demandeurs d'emploi par commune (ADEM)",
@@ -1220,7 +1855,7 @@
         "Économie"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1255,8 +1890,33 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "65092",
+            "@value": "65080",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Demandeurs d'emploi par commune (ADEM) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_unemployment.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_unemployment.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -1280,7 +1940,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_building_permits",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_building_permits",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_building_permits",
       "dct:title": "Logements autorisés par canton (STATEC)",
@@ -1298,7 +1958,7 @@
         "SDMX"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1333,8 +1993,33 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "3794",
+            "@value": "4079",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Logements autorisés par canton (STATEC) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_building_permits.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_building_permits.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -1358,7 +2043,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_housing_prices",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_housing_prices",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_housing_prices",
       "dct:title": "Prix annoncés par commune (Observatoire)",
@@ -1375,7 +2060,7 @@
         "Logement"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1410,8 +2095,33 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "42315",
+            "@value": "42300",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Prix annoncés par commune (Observatoire) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_housing_prices.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_housing_prices.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -1435,7 +2145,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_holidays",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_holidays",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_holidays",
       "dct:title": "Jours fériés LU/FR/BE/DE et vacances",
@@ -1452,7 +2162,7 @@
         "Calendrier"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1488,6 +2198,29 @@
             "@value": "5174",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Jours fériés LU/FR/BE/DE et vacances (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_holidays.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_holidays.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -1504,7 +2237,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_geoportail_features",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_geoportail_features",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_geoportail_features",
       "dct:title": "Objets Geoportail (musées, gares, éoliennes…)",
@@ -1519,7 +2252,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1557,6 +2290,56 @@
             "@value": "91145",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Objets Geoportail (musées, gares, éoliennes…) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_geoportail_features.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_geoportail_features.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Objets Geoportail (musées, gares, éoliennes…) (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_geoportail_features.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_geoportail_features.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -1579,7 +2362,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_lu_alerts",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_lu_alerts",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_lu_alerts",
       "dct:title": "Alertes LU-Alert (CAP-LU)",
@@ -1597,7 +2380,7 @@
         "CAP 1.2"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1632,6 +2415,28 @@
             "@value": "2666",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Alertes LU-Alert (CAP-LU) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_lu_alerts.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_lu_alerts.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -1648,7 +2453,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_transit_stops",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_stops",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_transit_stops",
       "dct:title": "Arrêts de transport public (GTFS)",
@@ -1664,7 +2469,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1702,6 +2507,56 @@
             "@value": "75075",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Arrêts de transport public (GTFS) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_stops.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_stops.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Arrêts de transport public (GTFS) (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_stops.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_stops.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -1724,7 +2579,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_traffic_flow",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_traffic_flow",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_traffic_flow",
       "dct:title": "Trafic mesuré horaire sur autoroutes",
@@ -1740,7 +2595,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1775,8 +2630,58 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "75840",
+            "@value": "75876",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Trafic mesuré horaire sur autoroutes (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_flow.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_flow.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Trafic mesuré horaire sur autoroutes (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_flow.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_flow.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -1800,7 +2705,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_udata_inventory",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_udata_inventory",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_udata_inventory",
       "dct:title": "Inventaire des jeux de data.public.lu",
@@ -1814,7 +2719,7 @@
         "Catalogue"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1849,6 +2754,28 @@
             "@value": "230609",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Inventaire des jeux de data.public.lu (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_udata_inventory.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_udata_inventory.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -1865,7 +2792,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_equipment",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_equipment",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_equipment",
       "dct:title": "Équipements : recyclage, DAE, vélo",
@@ -1883,7 +2810,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1919,6 +2846,52 @@
             "@value": "32949",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, ODbL-1.0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Équipements : recyclage, DAE, vélo (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_equipment.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_equipment.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, ODbL-1.0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Équipements : recyclage, DAE, vélo (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_equipment.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_equipment.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -1935,7 +2908,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_petitions",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_petitions",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_petitions",
       "dct:title": "Pétitions à la Chambre des Députés",
@@ -1949,7 +2922,7 @@
         "Vie civique"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -1984,6 +2957,28 @@
             "@value": "124904",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Pétitions à la Chambre des Députés (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_petitions.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_petitions.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -2000,7 +2995,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_culture_events",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_culture_events",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_culture_events",
       "dct:title": "Agenda culturel",
@@ -2015,7 +3010,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -2051,6 +3046,52 @@
             "@value": "274847",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Agenda culturel (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_culture_events.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_culture_events.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Agenda culturel (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_culture_events.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_culture_events.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -2067,7 +3108,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_events",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_events",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_events",
       "dct:title": "Événements unifiés multi-sources",
@@ -2082,7 +3123,7 @@
         "GeoJSON (EPSG:4326)"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -2115,8 +3156,54 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "288758",
+            "@value": "288769",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Événements unifiés multi-sources (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_events.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_events.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Événements unifiés multi-sources (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_events.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_events.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -2134,7 +3221,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_strikes_news",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_strikes_news",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_strikes_news",
       "dct:title": "Articles de presse sur les grèves",
@@ -2149,7 +3236,7 @@
         "RSS 2.0"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -2185,6 +3272,29 @@
             "@value": "55592",
             "@type": "xsd:nonNegativeInteger"
           }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Articles de presse sur les grèves (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_strikes_news.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_strikes_news.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
         }
       ],
       "dct:accrualPeriodicity": {
@@ -2201,7 +3311,7 @@
       }
     },
     {
-      "@id": "https://github.com/quen9669/OpenLux/dataset/gold_luxembourg_daily_context",
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_luxembourg_daily_context",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_luxembourg_daily_context",
       "dct:title": "Contexte quotidien par canton",
@@ -2215,7 +3325,7 @@
         "Synthèse"
       ],
       "dct:publisher": {
-        "@id": "https://github.com/quen9669/OpenLux/publisher"
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
       },
       "dct:spatial": {
         "@id": "http://publications.europa.eu/resource/authority/country/LUX"
@@ -2248,8 +3358,31 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "13213",
+            "@value": "13216",
             "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC-BY-4.0, CC0-1.0, unspecified"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Contexte quotidien par canton (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_luxembourg_daily_context.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_luxembourg_daily_context.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
           }
         }
       ],
@@ -2262,5 +3395,114 @@
         "dcat:endDate": "2026-12-04"
       }
     }
-  ]
+  ],
+  "dcat:service": {
+    "@id": "https://openlux.tailcbbd58.ts.net/v1",
+    "@type": "dcat:DataService",
+    "dct:title": "API REST OpenLux Hub",
+    "dcat:endpointURL": {
+      "@id": "https://openlux.tailcbbd58.ts.net/v1"
+    },
+    "dcat:endpointDescription": {
+      "@id": "https://openlux.tailcbbd58.ts.net/openapi.json"
+    },
+    "dcat:servesDataset": [
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_weather_observations"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_air_quality"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_water_levels"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_bathing_water"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_weather_warnings"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_traffic_events"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_roadworks"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_disruptions"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_mobility_veloh"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_mobility_parkings"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_chargy_stations"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_aviation"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_fuel_prices"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_inflation"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_statec_series"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_electricity_spot"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_unemployment"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_building_permits"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_housing_prices"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_holidays"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_geoportail_features"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_lu_alerts"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_stops"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_traffic_flow"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_udata_inventory"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_equipment"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_petitions"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_culture_events"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_events"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_strikes_news"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_luxembourg_daily_context"
+      }
+    ],
+    "dcatap:applicableLegislation": {
+      "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+    }
+  }
 }

@@ -16,8 +16,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 692900,
-      "sha256": "daf0fca15374a114716f3f689f6bd96f7928f50d61cbed7000d562a10cdeeda3",
+      "row_count": 729118,
+      "sha256": "92f33c5174fa9b655646fedb55fa6b88a6c92a852eac5ab934f7adaa72eb1a86",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -167,7 +167,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -194,7 +194,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3789600,
-      "sha256": "da8ca45d72cc8fc23a69357875d1ff745d4f2f48af3b778c33f3ad0fb1586ad0",
+      "sha256": "4e7c0a7b25c5ad2c00e221139b200493eb7d89ec3ec1c202b2c34bd7cf4d284e",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -319,7 +319,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -409,7 +409,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -505,7 +505,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -615,8 +615,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 469,
-      "sha256": "1a3800e7a82c42f89000e55ebfe2ab2bcb28a23827cff32d6febcb9edbed9254",
+      "row_count": 470,
+      "sha256": "7a05e9b1ba35536ee81209f347ebbc1ac3ff55a4deb2ad6fbe99e9bf6d8fab50",
       "licenses": [
         "CC0-1.0",
         "etalab-2.0",
@@ -743,7 +743,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -770,7 +770,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 503,
-      "sha256": "89dab0b5f5c7e4bff9bbde9234d3e13b8e97d65457e41c14f4292af29a60f61b",
+      "sha256": "0cb91da0c42b77b82c4047bcc09a28480d2e843da6319252239b8084943a93d0",
       "licenses": [
         "CC0-1.0"
       ],
@@ -869,7 +869,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -1001,8 +1001,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 52072,
-      "sha256": "67a82ab87eb8f770aaf4807b646cd1bb2e90083f288ee55026cbceae23b5da6a",
+      "row_count": 52212,
+      "sha256": "ede8d543ecef6e28eb69b75fad78315dd5bd8189e97c0f1481271603b1213663",
       "licenses": [
         "unspecified"
       ],
@@ -1113,7 +1113,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -1139,8 +1139,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 11020,
-      "sha256": "499d88110910ade2e48b3c0a201a497db0443dee613001cb7224c4d02f7e7e31",
+      "row_count": 11049,
+      "sha256": "0a399ffcf6c579692dcc3349c8ffbdb2d9a2fbce0a339e91dfa4b353feffdfe7",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1251,7 +1251,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -1277,8 +1277,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 197972,
-      "sha256": "03576c30619733e3e7188e38669fabea6873c3475e139be22fd185aae5afe712",
+      "row_count": 198495,
+      "sha256": "9547d61e654c99a67d6e40c9dd87f7f4f5c73923e7753f3883168b0b78807b48",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1359,7 +1359,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -1385,8 +1385,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 1064,
-      "sha256": "b73cf08ceb2a8c34d3618260e0673516c5eeceb9aff95375ca65bf5b9e39cda8",
+      "row_count": 1066,
+      "sha256": "7520f1ed0d1d1bbc770999486a64e0cb5dc24dec7b5257a0f4d1e78ac3700af9",
       "licenses": [
         "unspecified"
       ],
@@ -1467,7 +1467,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -1614,7 +1614,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 34867,
-      "sha256": "3ecdf1e49a452927d3f3ec62a407cb19453c38358d1b5684201049c80887da3f",
+      "sha256": "f0df396c591275d8b693a8f64c9943e04783343e71c971ad0f2500db7ce0ab70",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -1731,8 +1731,8 @@
           {
             "name": "obs_value",
             "type": "number",
-            "description": "Valeur observée ; unité définie par la série (voir dimensions)",
-            "unit": "voir dimensions"
+            "description": "Valeur observée, dans l'unité de la colonne unit",
+            "unit": "voir unit"
           },
           {
             "name": "collected_at_utc",
@@ -1744,6 +1744,18 @@
             "name": "source_id",
             "type": "string",
             "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+            "unit": ""
+          },
+          {
+            "name": "period_start",
+            "type": "date",
+            "description": "Début de la période SDMX (année, trimestre, mois ou jour)",
+            "unit": ""
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unité publiée par STATEC (série SDMX ou titre du jeu) ; vide si non publiée",
             "unit": ""
           }
         ]
@@ -1820,7 +1832,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 36186,
-      "sha256": "8a0adad47faf2b1741bd6a910b2eb601091ac3c14843f5ea68344ffc56f907a0",
+      "sha256": "e8998f82d4be81f4c99d1598f4f5d479088c23ac38f7c41aefcb31586ce4c43f",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1877,7 +1889,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           }
         ]
@@ -1892,7 +1904,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1040,
-      "sha256": "73a1821b66b9560784a48be873be7e87b989399925faa0b2dc023458fe7ec66a",
+      "sha256": "836c93b40440511c6d0941cbf5e94c11ca92a93fa70485ea8bb76ced6d999156",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -1907,7 +1919,7 @@
           {
             "name": "canton_code",
             "type": "string",
-            "description": "Code STATEC du canton",
+            "description": "Code STATEC du canton (VDL = Ville de Luxembourg)",
             "unit": ""
           },
           {
@@ -1957,6 +1969,12 @@
             "type": "string",
             "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
             "unit": ""
+          },
+          {
+            "name": "area_scope",
+            "type": "string",
+            "description": "Périmètre STATEC : canton entier, Ville de Luxembourg ou canton hors Ville",
+            "unit": ""
           }
         ]
       }
@@ -1970,7 +1988,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3382,
-      "sha256": "3623c6263c87f9f964dabd85259ce749bb056a7a54c3e7fc89f6ccfba151c88e",
+      "sha256": "044aafd3462aa70e5cbb3d7cf4bc68bf235294adbe5cf243cdb55a75330271e4",
       "licenses": [
         "CC0-1.0"
       ],
@@ -2037,7 +2055,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -2252,7 +2270,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -2468,7 +2486,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -2495,7 +2513,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 11602,
-      "sha256": "d9b61ae95011e2b385e5a9c2c6926164a458c3673ae86c750b53ec2025198559",
+      "sha256": "b8c37c2eafc89c6f619c7e502ab0f32a5860450534ad7d5bc76961c162fe60de",
       "licenses": [
         "CC0-1.0"
       ],
@@ -2606,7 +2624,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -2849,7 +2867,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -3091,7 +3109,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -3136,7 +3154,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3426,
-      "sha256": "3899d6c0ded9fa30a89e22b9291765c8d4388dbb19fed112bfe07df7a16dc526",
+      "sha256": "ab7966b382f7c5422a43253986ce19696e94bac8cdd2aa77476627e5206f693c",
       "licenses": [
         "unspecified"
       ],
@@ -3339,7 +3357,7 @@
           {
             "name": "commune_lau",
             "type": "string",
-            "description": "Code LAU de la commune (Eurostat)",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
             "unit": ""
           },
           {
@@ -3438,7 +3456,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1032,
-      "sha256": "d035227f43c2b9d9fdaa31a889bda6e90638f5036f3958651f82c2ef72a86c2e",
+      "sha256": "d623871aae1a7f5676a2ddb43aa520f8060302609e870d55876689bd126ac6d3",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0",

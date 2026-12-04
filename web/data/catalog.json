@@ -9,13 +9,13 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 692899,
+  "row_count": 729118,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-04 19:10:00"
+   "to": "2026-12-04 19:45:00"
   },
-  "last_collected_utc": "2026-12-04 19:10:32",
+  "last_collected_utc": "2026-12-04 19:45:49",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -125,7 +125,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -328,7 +328,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -500,7 +500,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -608,7 +608,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -740,13 +740,13 @@
   ],
   "hvd": "mobility",
   "frequency": "UPDATE_CONT",
-  "row_count": 469,
+  "row_count": 470,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
    "to": "2026-12-07 06:00:00"
   },
-  "last_collected_utc": "2026-12-04 18:53:43",
+  "last_collected_utc": "2026-12-04 19:33:53",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -845,7 +845,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -1015,7 +1015,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -1204,13 +1204,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 51932,
+  "row_count": 52212,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-04 19:04:52"
+   "to": "2026-12-04 19:38:52"
   },
-  "last_collected_utc": "2026-12-04 19:04:58",
+  "last_collected_utc": "2026-12-04 19:39:19",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1315,7 +1315,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -1354,13 +1354,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 10991,
+  "row_count": 11049,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-04 19:03:00"
+   "to": "2026-12-04 19:39:00"
   },
-  "last_collected_utc": "2026-12-04 19:04:58",
+  "last_collected_utc": "2026-12-04 19:39:19",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1464,7 +1464,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -1503,13 +1503,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 197449,
+  "row_count": 198495,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-04 19:04:59"
+   "to": "2026-12-04 19:39:20"
   },
-  "last_collected_utc": "2026-12-04 19:04:59",
+  "last_collected_utc": "2026-12-04 19:39:20",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1583,7 +1583,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -1621,13 +1621,13 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
-  "row_count": 1064,
+  "row_count": 1066,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-04 18:53:30"
+   "to": "2026-12-04 19:26:57"
   },
-  "last_collected_utc": "2026-12-04 18:53:46",
+  "last_collected_utc": "2026-12-04 19:27:03",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1701,7 +1701,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -1935,8 +1935,8 @@
    {
     "name": "obs_value",
     "type": "DOUBLE",
-    "description": "Valeur observée ; unité définie par la série (voir dimensions)",
-    "unit": "voir dimensions"
+    "description": "Valeur observée, dans l'unité de la colonne unit",
+    "unit": "voir unit"
    },
    {
     "name": "collected_at_utc",
@@ -1948,6 +1948,18 @@
     "name": "source_id",
     "type": "VARCHAR",
     "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
+   },
+   {
+    "name": "period_start",
+    "type": "DATE",
+    "description": "Début de la période SDMX (année, trimestre, mois ou jour)",
+    "unit": ""
+   },
+   {
+    "name": "unit",
+    "type": "VARCHAR",
+    "description": "Unité publiée par STATEC (série SDMX ou titre du jeu) ; vide si non publiée",
     "unit": ""
    }
   ],
@@ -2244,7 +2256,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    }
   ],
@@ -2285,7 +2297,7 @@
    {
     "name": "canton_code",
     "type": "VARCHAR",
-    "description": "Code STATEC du canton",
+    "description": "Code STATEC du canton (VDL = Ville de Luxembourg)",
     "unit": ""
    },
    {
@@ -2334,6 +2346,12 @@
     "name": "source_id",
     "type": "VARCHAR",
     "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+    "unit": ""
+   },
+   {
+    "name": "area_scope",
+    "type": "VARCHAR",
+    "description": "Périmètre STATEC : canton entier, Ville de Luxembourg ou canton hors Ville",
     "unit": ""
    }
   ],
@@ -2420,7 +2438,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -2658,7 +2676,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -2950,7 +2968,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -2988,13 +3006,13 @@
   ],
   "hvd": "mobility",
   "frequency": "UPDATE_CONT",
-  "row_count": 11353,
+  "row_count": 11602,
   "time_column": "hour_utc",
   "coverage": {
    "from": "2026-12-02 21:00:00",
-   "to": "2026-12-04 18:00:00"
+   "to": "2026-12-04 19:00:00"
   },
-  "last_collected_utc": "2026-12-04 19:05:03",
+  "last_collected_utc": "2026-12-04 19:39:21",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -3075,7 +3093,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -3397,7 +3415,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -3631,7 +3649,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
@@ -3944,7 +3962,7 @@
    {
     "name": "commune_lau",
     "type": "VARCHAR",
-    "description": "Code LAU de la commune (Eurostat)",
+    "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
     "unit": ""
    },
    {
