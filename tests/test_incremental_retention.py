@@ -53,3 +53,30 @@ def test_zero_deletion_and_latest_version_per_key(tmp_path: Path) -> None:
         con.execute(ddl)
     export_gold_parquets(db, gold)
     assert _count(pq) == 3
+
+
+def test_recomputed_row_wins_tie_and_weather_key_is_the_requested_point(tmp_path: Path) -> None:
+    db, gold = tmp_path / "t.duckdb", tmp_path / "gold"
+    gold.mkdir()
+    pq = gold / "gold_weather_observations.parquet"
+    # Historique : Luxembourg (0) et Capellen (2) partagent une maille, Capellen a été écrasé
+    with duckdb.connect(str(db)) as con:
+        con.execute(
+            "CREATE TABLE gold_weather_observations AS SELECT * FROM (VALUES "
+            "('OM_49.596_6.062', 0, TIMESTAMP '2024-01-01 00:00', TIMESTAMP '2026-12-03 20:00')"
+            ") t(station_id, location_index, observed_at_utc, collected_at_utc)"
+        )
+    export_gold_parquets(db, gold)
+    # Recalcul : même maille et même collecte, mais deux points demandés, avec une colonne en plus
+    with duckdb.connect(str(db)) as con:
+        con.execute(
+            "CREATE OR REPLACE TABLE gold_weather_observations AS SELECT * FROM (VALUES "
+            "('OM_49.596_6.062', 0, TIMESTAMP '2024-01-01 00:00', "
+            "TIMESTAMP '2026-12-03 20:00', 's'), "
+            "('OM_49.596_6.062', 2, TIMESTAMP '2024-01-01 00:00', "
+            "TIMESTAMP '2026-12-03 20:00', 's')"
+            ") t(station_id, location_index, observed_at_utc, collected_at_utc, source_id)"
+        )
+    export_gold_parquets(db, gold)
+    assert _count(pq) == 2  # les deux chefs-lieux, plus un seul pour la maille
+    assert _count(pq, "source_id IS NULL") == 0  # à égalité, la ligne recalculée l'emporte

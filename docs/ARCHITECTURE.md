@@ -34,7 +34,7 @@ flowchart LR
 | Bronze | `data/bronze/{source_id}/…/*.json.gz` (non versionné) | Sortie du parser, sanitisée (Zero-PII, Factual-Only). Un payload identique (`UNCHANGED`) n'écrit rien. Une source jamais collectée reçoit `empty.json.gz` = `[]` (0 ligne). |
 | Staging | `dbt_project/models/staging/stg_<domaine>.sql` (vues) | Union des sources d'un domaine via la macro `bronze(source_id, columns)` : schéma explicite, `collected_at_utc` extrait du nom d'archive. |
 | Gold | `dbt_project/models/gold/gold_<domaine>.sql` (tables) | Horodatages en UTC, rattachement commune/canton (`with_commune`), dernière version par clé métier. |
-| Parquet | `data/gold/*.parquet` (versionné) | `core/gold.py` fusionne l'historique Parquet et la table du run : pour chaque clé de `GOLD_KEYS`, la version au `collected_at_utc` le plus récent ; aucune clé passée n'est supprimée. Écriture dans `.tmp/` puis `os.replace()`. |
+| Parquet | `data/gold/*.parquet` (versionné) | `core/gold.py` fusionne l'historique Parquet et la table du run : pour chaque clé de `GOLD_KEYS`, la version au `collected_at_utc` le plus récent ; aucune clé passée n'est supprimée ; à date de collecte égale, la ligne recalculée par dbt l'emporte. La clé météo est le point demandé (`location_index`), pas la maille. Écriture dans `.tmp/` puis `os.replace()`. |
 
 dbt s'exécute **depuis `dbt_project/`** (`cwd`), car dbt-duckdb résout `seeds/` et `../data/` depuis le
 répertoire courant. Exécuté depuis la racine, `dbt seed` échouait sans bruit (régression corrigée en v3).
@@ -46,6 +46,15 @@ proche, si elle est à 8 km ou moins ; sinon `NULL` (point hors Luxembourg). Le 
 est régénéré par `scripts/build_reference_seeds.py` depuis les limites administratives officielles
 (CC0, 100 communes, 12 cantons). Les points modèle Open-Meteo sont rattachés au chef-lieu demandé
 (`ref_model_points.csv`) ; la maille réelle reste dans `grid_lat` et `grid_lon`.
+
+### Référentiel communes et cantons (MDM)
+
+Les tables publiées par nom de commune (`gold_housing_prices`, `gold_unemployment`) se rattachent via
+`ref_commune_names` (modèle staging) : noms officiels de `ref_communes_lu.csv` + alias de
+`ref_commune_aliases.csv` (communes d'avant fusion, graphies), comparés par la clé `name_key()`
+(minuscules, sans accents ni ponctuation). Une commune fusionnée garde son nom d'origine et reçoit le LAU
+de la commune actuelle. Les codes canton STATEC passent par `ref_cantons_statec.csv` (12 cantons ;
+`area_scope` garde le découpage Ville de Luxembourg / reste du canton).
 
 ## 4. Modules Python (`src/openlux/`)
 
@@ -105,7 +114,7 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 - `pytest` (107 tests, 100 % hors ligne) sur de **vraies réponses réduites** (`tests/fixtures/`, capturées le 24/11/2026).
 - `dbt test` : unicité des clés Gold, absence d'e-mail ou de téléphone dans les textes, points rattachés à un canton situés dans l'emprise du Luxembourg (bloquants) ; `not_in_future` sur `observed_at_utc` des 6 tables d'observation (`models/gold/_gold_quality.yml`, `severity: warn`, non bloquant).
-- Trust Score = 0,35 × fraîcheur + 0,25 × complétude (`min_rows`) + 0,20 × validité + 0,20 × source (backup 80) ; échec de collecte ⇒ `ERROR` (< 60). Le pipeline collecte, lance dbt, **puis** note : la validité = % de nœuds dbt réussis touchant les tables Gold de la source. Validité < 100, champ requis vide ou chute de volume ⇒ `ATTENTION` (score ≤ 84), avec le constat dans `error_message` (« Anomalie » du site). Un `dbt seed/run/test` en erreur arrête l'export, mais `STATUS.md` est d'abord régénéré.
+- Trust Score = 0,35 × fraîcheur + 0,25 × complétude (`min_rows`) + 0,20 × validité + 0,20 × source (backup 80) ; échec de collecte ⇒ `ERROR` (< 60). Le pipeline collecte, lance dbt, **puis** note : la validité = % de nœuds dbt réussis touchant les tables Gold de la source. Validité < 100, champ requis vide, chute de volume ou donnée trop vieille (`max_data_age_days` sur `freshness_column` : « Données figées », ou « Flux muet » si la source ne renvoie plus rien) ⇒ `ATTENTION` (score ≤ 84), avec le constat dans `error_message` (« Anomalie » du site). Un `dbt seed/run/test` en erreur arrête l'export, mais `STATUS.md` est d'abord régénéré.
 - Fraîcheur de la donnée : le drawer du site affiche le max de la colonne temporelle (`coverage.to`) et son âge, distinct de la date de collecte.
 - `gold_luxembourg_daily_context` ne recalcule que la veille et le jour courant ; les jours antérieurs restent figés dans le Parquet.
 

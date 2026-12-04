@@ -1,4 +1,4 @@
-"""Rôle : Contrôles qualité transverses (validité dbt par source, chute de volume, champs requis).
+"""Rôle : Contrôles qualité transverses (validité dbt, chute de volume, champs requis, âge réel).
 Entrées/Sorties : Lit dbt_project/target/*.json, les tables Gold DuckDB et les payloads Bronze.
 Hors-scope : Ne calcule pas le Trust Score (core/quality.py) et n'écrit rien.
 """
@@ -6,6 +6,7 @@ Hors-scope : Ne calcule pas le Trust Score (core/quality.py) et n'écrit rien.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from statistics import median
 
@@ -73,14 +74,62 @@ def missing_required(fields: list[str], payload: bytes) -> list[str]:
     return [f for f in fields if any(r.get(f) in (None, "") for r in recs if isinstance(r, dict))]
 
 
+def data_age_days(
+    con: duckdb.DuckDBPyConnection, freshness_column: str, source_id: str
+) -> float | None:
+    """Âge (jours) de la donnée la plus récente d'une source dans Gold ; None si aucune date."""
+    # POURQUOI : `table.colonne` vient de config/sources.toml ; la regex bloque tout autre contenu
+    if not re.fullmatch(r"gold_\w+\.\w+", freshness_column):
+        raise ValueError(f"freshness_column invalide : {freshness_column!r}")
+    table, col = freshness_column.split(".")
+    # POURQUOI : 'YYYY' et 'YYYY-MM' (périodes STATEC/ADEM) sont ramenés au 1er de la période ;
+    # les dates futures (prévisions, day-ahead) sont ignorées pour ne pas masquer une source figée
+    v = f'CAST("{col}" AS VARCHAR)'
+    now = "CAST(current_timestamp AT TIME ZONE 'UTC' AS TIMESTAMP)"
+    sql = f"""
+        SELECT date_diff('second', MAX(d), {now}) FROM (
+            SELECT TRY_CAST(CASE LENGTH({v}) WHEN 4 THEN {v} || '-01-01'
+                WHEN 7 THEN {v} || '-01' ELSE {v} END AS TIMESTAMP) AS d
+            FROM "{table}" WHERE source_id = ?
+        ) WHERE d <= {now}
+    """  # noqa: S608
+    try:
+        secs = con.execute(sql, [source_id]).fetchone()
+    except duckdb.Error:
+        return None
+    return None if not secs or secs[0] is None else secs[0] / 86400.0
+
+
+def _stale_note(
+    res: CollectorResult, quality: QualityConfig, con: duckdb.DuckDBPyConnection | None
+) -> str | None:
+    """Constat « données figées » ou « flux muet » si la donnée Gold dépasse max_data_age_days."""
+    max_age = quality.max_data_age_days
+    if max_age is None or con is None or res.status not in ("SUCCESS", "UNCHANGED"):
+        return None
+    age = data_age_days(con, quality.freshness_column or "", res.source_id)
+    if age is not None and age <= max_age:
+        return None
+    res.status = "ATTENTION"
+    # POURQUOI : 0 ligne est légitime pour un flux d'événements tant qu'il a produit récemment ;
+    # au-delà du seuil, on ne sait plus distinguer « rien à signaler » d'un flux cassé
+    if res.row_count == 0:
+        since = "jamais" if age is None else f"depuis {age:.0f} j"
+        return f"Flux muet : aucune ligne {since} (max {max_age:g} j)"
+    if age is None:
+        return "Âge des données inconnu : aucune ligne datée dans Gold"
+    return f"Données figées : plus récente il y a {age:.0f} j (max {max_age:g} j)"
+
+
 def run_checks(
     res: CollectorResult,
     quality: QualityConfig,
     past_rows: list[int],
     validity: dict[str, tuple[float, list[str]]],
+    con: duckdb.DuckDBPyConnection | None = None,
 ) -> tuple[float, bool, list[str]]:
     """Contrôles d'une collecte -> (note de validité, champs requis OK, constats lisibles).
-    Une chute de volume fait passer `res.status` de SUCCESS à ATTENTION."""
+    Une chute de volume ou des données figées font passer `res.status` à ATTENTION."""
     v_score, v_bad = validity.get(res.source_id, (100.0, []))
     notes = [res.error_message] if res.error_message else []
     # POURQUOI : sans min_rows, le flux est une liste d'événements (alertes, bouchons) dont le
@@ -92,6 +141,8 @@ def run_checks(
     if quality.max_rows is not None and res.row_count > quality.max_rows:
         res.status = "ATTENTION" if res.status == "SUCCESS" else res.status
         notes.append(f"Plafond atteint : {res.row_count} lignes, collecte probablement tronquée")
+    if stale := _stale_note(res, quality, con):
+        notes.append(stale)
     if miss := missing_required(quality.required_fields, res.raw_bytes):
         notes.append(f"Champs requis vides : {', '.join(miss)}")
     if v_bad:
