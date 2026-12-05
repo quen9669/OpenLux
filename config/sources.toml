@@ -453,6 +453,104 @@ url = "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServe
 [sources.quality]
 required_fields = ["work_id", "start_time_utc"]
 
+# ── Tronçons de chantiers (KML Ponts et Chaussées : tracé complet + période + restriction) ──
+
+[[sources]]
+id = "roadworks_segments_current"
+domain = "roadworks"
+description = "Chantiers en cours (tracés) sur le réseau routier national (Ponts et Chaussées, KML)"
+semantic_summary = "Tronçons de chantiers actuels avec tracé, période et restriction (route barrée, feux, déviation)."
+known_limitations = "Un seul intervalle par chantier (pas de calendrier jour par jour) ; la zone de chantier n'est pas toujours la zone effectivement fermée."
+parser = "cita_kml_roadworks"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/kml/chantiers_actuel.kml"
+[sources.quality]
+required_fields = ["work_id", "geometry", "start_time_utc"]
+
+[[sources]]
+id = "roadworks_segments_planned"
+domain = "roadworks"
+description = "Chantiers planifiés (tracés) sur le réseau routier national (Ponts et Chaussées, KML)"
+semantic_summary = "Tronçons de chantiers à venir avec tracé, période et restriction."
+known_limitations = "Un seul intervalle par chantier (pas de calendrier jour par jour) ; la zone de chantier n'est pas toujours la zone effectivement fermée."
+parser = "cita_kml_roadworks"
+cadence_minutes = 720
+sla_minutes = 2880
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/kml/chantiers_futur.kml"
+[sources.quality]
+required_fields = ["work_id", "geometry", "start_time_utc"]
+
+[[sources]]
+id = "roadworks_segments_cycle_current"
+domain = "roadworks"
+description = "Chantiers en cours sur les pistes cyclables nationales (Ponts et Chaussées, KML)"
+semantic_summary = "Tronçons de pistes cyclables en chantier avec tracé et période."
+known_limitations = "Un seul intervalle par chantier (pas de calendrier jour par jour) ; la zone de chantier n'est pas toujours la zone effectivement fermée."
+parser = "cita_kml_cycle_roadworks"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/kml/chantiers_actuel_PC.kml"
+[sources.quality]
+required_fields = ["work_id", "geometry", "start_time_utc"]
+
+[[sources]]
+id = "roadworks_segments_cycle_planned"
+domain = "roadworks"
+description = "Chantiers planifiés sur les pistes cyclables nationales (Ponts et Chaussées, KML)"
+semantic_summary = "Tronçons de pistes cyclables à venir en chantier avec tracé et période."
+known_limitations = "Un seul intervalle par chantier (pas de calendrier jour par jour) ; la zone de chantier n'est pas toujours la zone effectivement fermée."
+parser = "cita_kml_cycle_roadworks"
+cadence_minutes = 720
+sla_minutes = 2880
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://www.cita.lu/kml/chantiers_futur_PC.kml"
+[sources.quality]
+required_fields = ["work_id", "geometry", "start_time_utc"]
+
+[[sources]]
+id = "roadworks_esch"
+domain = "roadworks"
+description = "Chantiers de la Ville d'Esch-sur-Alzette (fil RSS officiel)"
+semantic_summary = "Rues barrées ou en travaux à Esch-sur-Alzette, avec la période annoncée."
+known_limitations = "Aucune coordonnée publiée (rue dans le titre) ; période lue dans le texte, car les champs de date du flux sont décalés."
+parser = "esch_rss_roadworks"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://esch.lu/feed/chantier"
+[sources.quality]
+required_fields = ["work_id", "start_time_utc"]
+
+[[sources]]
+id = "regulations_cita"
+domain = "roadworks"
+description = "Réglementations de circulation permanentes (tunnels, ponts, vitesses, dépassement ; Ponts et Chaussées)"
+semantic_summary = "Arrêtés permanents avec tracé, règles (accès, vitesse maximale, interdiction de dépasser) et conditions de véhicule."
+known_limitations = "Régimes permanents, pas des chantiers : table séparée de gold_roadwork_segments. Conditions de véhicule en clair, non interprétées."
+parser = "cita_traffic_regulations"
+cadence_minutes = 1440
+sla_minutes = 4320
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://cita.lu/info_trafic/datex/trafficregulation36"
+[sources.quality]
+required_fields = ["order_id", "geometry"]
+
 [[sources]]
 id = "fuel_prices_lu"
 domain = "economy"

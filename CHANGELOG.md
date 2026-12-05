@@ -6,6 +6,11 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added (chantiers routiers)
+- `gold_roadwork_segments` : table nationale des chantiers (PCH KML + DATEX, Ville de Luxembourg, Esch-sur-Alzette) avec tracé GeoJSON A→B, période, restriction et commune. Doublons DATEX/KML repérés dans `duplicate_of` (KML = source principale, DATEX = backup).
+- `gold_traffic_regulations` : réglementations permanentes (tunnels, ponts, vitesses, dépassement), séparées des chantiers.
+- Parser DATEX : extrémités A et B, restriction de voies, sens. Parsers `cita_kml_roadworks`, `esch_rss_roadworks`, `cita_traffic_regulations`.
+
 ### Added
 - Site 3D (refonte Antigravity) en parallèle du site actuel : `/3d/` et `https://openlux-3d.<tailnet>.ts.net`, branché sur l'API `/v1`.
 - Horaires GTFS : `gold_transit_stop_times` (passages par course et arrêt, ligne, sens, opérateur) et `gold_transit_service_dates` (jours de circulation), sources `gtfs_trips_lu` et `gtfs_calendar_lu`.

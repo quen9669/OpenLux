@@ -142,6 +142,17 @@ def _centroid(g: dict) -> tuple[float | None, float | None]:
     return sum(p[1] for p in pts) / len(pts), sum(p[0] for p in pts) / len(pts)
 
 
+def _geojson(g: dict) -> str | None:
+    """Polygone ou point ArcGIS (WGS84) en GeoJSON compact, à ~1 m près."""
+    rings = [[[round(x, 5), round(y, 5)] for x, y in r] for r in g.get("rings", [])]
+    if rings:
+        return json.dumps({"type": "Polygon", "coordinates": rings}, separators=(",", ":"))
+    if "x" in g:
+        pt = {"type": "Point", "coordinates": [round(g["x"], 5), round(g["y"], 5)]}
+        return json.dumps(pt, separators=(",", ":"))
+    return None
+
+
 def vdl_roadworks(raw: bytes) -> list[dict]:
     """Parse les chantiers ArcGIS de la Ville de Luxembourg (couches 1 polygones / 5 points)."""
     out = []
@@ -158,6 +169,7 @@ def vdl_roadworks(raw: bytes) -> list[dict]:
                 "end_time_utc": _utc(a.get("END_DATE") or a.get("DATE_END")),
                 "lat": round(la, 6) if la else None,
                 "lon": round(lo, 6) if lo else None,
+                "geometry": _geojson(f.get("geometry") or {}),
             }
         )
     return out

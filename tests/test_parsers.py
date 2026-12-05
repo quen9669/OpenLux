@@ -4,6 +4,7 @@ Chaque test vérifie une règle de fiabilité : aucune valeur inventée, filtres
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -32,6 +33,10 @@ def run(parser: str, fixture: str) -> list[dict]:
         ("chargy_kml", "chargy.kml", "site_name"),
         ("vdl_roadworks", "vdl_roadworks_layer1.json", "work_id"),
         ("vdl_roadworks", "vdl_roadworks_layer5.json", "work_id"),
+        ("cita_kml_roadworks", "cita_kml_chantiers.kml", "work_id"),
+        ("cita_kml_cycle_roadworks", "cita_kml_chantiers_pc.kml", "work_id"),
+        ("esch_rss_roadworks", "esch_chantiers.rss", "work_id"),
+        ("cita_traffic_regulations", "cita_trafficregulation.xml", "order_id"),
         ("mymaps_routes", "mymaps_bike_routes.json", "route_id"),
         ("holidays_lu_json", "holidays_lu.json", "holiday_date"),
         ("meteoalarm_json", "meteoalarm_lu.json", "alert_id"),
@@ -186,6 +191,48 @@ def test_opderschmelz_local_time_status_and_festival_range() -> None:
         "2027-03-11T00:00:00+00:00",
         "2027-03-14T00:00:00+00:00",
     )
+
+
+def test_kml_roadworks_geometry_period_and_closure() -> None:
+    recs = run("cita_kml_roadworks", "cita_kml_chantiers.kml")
+    assert all(r["kind"] == "road" and r["length_m"] > 0 for r in recs)
+    for r in recs:
+        line = json.loads(r["geometry"])
+        assert line["type"] == "LineString" and len(line["coordinates"]) >= 2
+        assert all(
+            len(p) == 2 and 5.7 < p[0] < 6.6 and 49.4 < p[1] < 50.2 for p in line["coordinates"]
+        )
+        assert r["start_time_utc"] <= r["end_time_utc"]
+    one_day = next(r for r in recs if r["start_time_utc"][:10] == "2026-12-05")
+    assert one_day["end_time_utc"][:10] == "2026-12-05" and one_day["full_closure"]
+    assert any(r["period_note"] for r in recs)
+    assert {r["kind"] for r in run("cita_kml_cycle_roadworks", "cita_kml_chantiers_pc.kml")} == {
+        "cycle"
+    }
+
+
+def test_esch_period_comes_from_text_not_shifted_rss_fields() -> None:
+    first, second = run("esch_rss_roadworks", "esch_chantiers.rss")
+    assert first["start_time_utc"].startswith("2026-08-24") and second["start_time_utc"].startswith(
+        "2026-11-04"
+    )
+    assert all(r["full_closure"] for r in (first, second))
+
+
+def test_datex_keeps_both_ends_and_vdl_keeps_polygon() -> None:
+    for r in run("datex2_lu", "cita_chantiers.xml"):
+        assert (r["lat_from"] is None) == (r["lat_to"] is None)
+    geo = [r["geometry"] for r in run("vdl_roadworks", "vdl_roadworks_layer1.json")]
+    assert all(json.loads(g)["type"] == "Polygon" for g in geo if g)
+    pts = [r["geometry"] for r in run("vdl_roadworks", "vdl_roadworks_layer5.json")]
+    assert all(json.loads(g)["type"] == "Point" for g in pts if g)
+
+
+def test_regulations_are_not_roadworks() -> None:
+    recs = run("cita_traffic_regulations", "cita_trafficregulation.xml")
+    assert {r["item_type"] for r in recs} == {"tunnel", None}
+    tunnel = next(r for r in recs if r["item_type"] == "tunnel")
+    assert "MaxSpeedLimit" in tunnel["rule_types"] and json.loads(tunnel["geometry"])["coordinates"]
 
 
 def test_gtfs_trips_ordered_passages_and_feed_id() -> None:

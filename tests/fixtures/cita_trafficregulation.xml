@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<d2:payload xsi:type="tro:TrafficRegulationPublication" id="TrafficRegulation-2026-02-16T13:40:32+01:00" lang="fr" modelBaseVersion="3" xmlns:com="http://datex2.eu/schema/3/common" xmlns:tro="http://datex2.eu/schema/3/trafficRegulation" xmlns:ext="http://datex2.eu/schema/3/extension" xmlns:loc="http://datex2.eu/schema/3/locationReferencing" xmlns:gns="http://datex2.eu/schema/3/gnssExtension" xmlns:d2="http://datex2.eu/schema/3/d2Payload" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <com:feedDescription>
+        <com:values>
+            <com:value lang="de">Zufahrtsbedingungen für Tunnel in Luxemburg, Zufahrtsbedingungen für Brücken in Luxemburg, Überholverbote für Lkw in Luxemburg, Zufahrtsbeschränkungen für Fahrzeuge in Luxemburg</com:value>
+            <com:value lang="en">Access conditions for tunnels in Luxembourg, Access conditions for bridges in Luxembourg, Overtaking bans for trucks in Luxembourg, Vehicle access restrictions in Luxembourg</com:value>
+            <com:value lang="fr">Conditions d’accès aux tunnels au Luxembourg, Conditions d'accès aux ponts au Luxembourg, Interdictions de dépassement pour poids lourds au Luxembourg, Restrictions d’accès pour véhicules au Luxembourg</com:value>
+        </com:values>
+    </com:feedDescription>
+    <com:publicationTime>2026-12-05T12:25:02+01:00</com:publicationTime>
+    <com:publicationCreator>
+        <com:country>LU</com:country>
+        <com:nationalIdentifier>PCH</com:nationalIdentifier>
+    </com:publicationCreator>
+    <tro:trafficRegulationsFromCompetentAuthorities>
+        
+        <tro:trafficRegulationOrder id="2022dr670-ar-acft-1-tro" version="7">
+            <tro:description>
+                <com:values>
+                    <com:value lang="en">tunnel access conditions</com:value>
+                </com:values>
+            </tro:description>
+            <tro:issuingAuthority>
+                <com:values>
+                    <com:value lang="fr">Administration des ponts et chaussées</com:value>
+                </com:values>
+            </tro:issuingAuthority>
+            <tro:regulationId>2022dr670-ar-acft-1</tro:regulationId>
+            <tro:status>madeAndImplemented</tro:status>
+            <tro:implementedValidity>
+                <com:validityStatus>active</com:validityStatus>
+                <com:validityTimeSpecification>
+                    <com:overallStartTime>2025-09-16T00:00:00+02:00</com:overallStartTime>
+                </com:validityTimeSpecification>
+            </tro:implementedValidity>
+            <tro:implementedLocation xsi:type="loc:LinearLocation">
+                <loc:supplementaryPositionalDescription>
+                    <loc:lengthAffected>1580.0</loc:lengthAffected>
+                    <loc:roadInformation>
+                        <loc:roadDestination>A13 vers Pétange</loc:roadDestination>
+                        <loc:roadName>Autoroute de la Sarre / Collectrice Sud</loc:roadName>
+                        <loc:roadNumber>A13</loc:roadNumber>
+                    </loc:roadInformation>
+                </loc:supplementaryPositionalDescription>
+                <loc:gmlLineString srsDimension="3" srsName="urn:ogc:def:crs:EPSG::4937)">
+                    <loc:posList>6.360230 49.477830 226.3 6.358970 49.477750 229.5 6.358150 49.477720 232.0 6.356590 49.477720 237.2 6.355450 49.477740 241.4 6.354790 49.477760 243.8 6.354010 49.477810 246.6 6.352380 49.477960 252.7 6.350960 49.478150 258.0 6.349560 49.478390 263.3 6.348000 49.478730 269.3 6.346460 49.479140 275.4 6.344980 49.479620 281.3 6.344360 49.479840 283.9 6.342960 49.480400 289.9 6.341660 49.480980 295.4 6.340830 49.481400 298.5 6.340210 49.481730 300.6 6.339490 49.482150 302.5</loc:posList>
+                </loc:gmlLineString>
+                <loc:_linearLocationExtension>
+                    <loc:linearLocationExtended>
+                        <ext:gmlLineString srsDimension="3" srsName="urn:ogc:def:crs:EPSG::9895)">
+                            <loc:posList>60359.2 93922.3 178.5 60350.1 93830.8 181.7 60346.6 93771.5 184.2 60346.3 93658.7 189.4 60347.8 93576.1 193.6 60350.7 93528.1 196.0 60355.6 93471.6 198.8 60371.9 93353.3 204.9 60392.7 93250.2 210.2 60419.4 93148.9 215.5 60457.2 93035.2 221.5 60502.8 92923.8 227.6 60555.3 92816.2 233.5 60579.8 92771.8 236.1 60641.6 92669.8 242.1 60706.3 92575.6 247.6 60752.2 92515.6 250.7 60789.7 92470.4 252.8 60836.2 92418.4 254.7</loc:posList>
+                        </ext:gmlLineString>
+                        <ext:roadItem>
+                            <ext:netType>motorway</ext:netType>
+                            <ext:type>tunnel</ext:type>
+                            <ext:name>Tunnel Markusberg</ext:name>
+                            <ext:shortCode>TMA</ext:shortCode>
+                            <ext:bearing>287</ext:bearing>
+                        </ext:roadItem>
+                    </loc:linearLocationExtended>
+                </loc:_linearLocationExtension>
+            </tro:implementedLocation>
+            <tro:trafficRegulation id="2022dr670-ar-acft-1-tr-ar" version="7">
+                <tro:typeOfRegulation xsi:type="tro:AccessRestriction">
+                    <tro:accessRestrictionType>noEntry</tro:accessRestrictionType>
+                </tro:typeOfRegulation>
+                <tro:condition xsi:type="tro:ConditionSet">
+                    <tro:operator>or</tro:operator>
+                    <tro:conditions xsi:type="tro:VehicleCondition">
+                        <tro:vehicleCharacteristics>
+                            <com:grossWeightCharacteristic>
+                                <com:comparisonOperator>greaterThan</com:comparisonOperator>
+                                <com:grossVehicleWeight>44.0</com:grossVehicleWeight>
+                                <com:typeOfWeight>maximumPermitted</com:typeOfWeight>
+                            </com:grossWeightCharacteristic>
+                        </tro:vehicleCharacteristics>
+                    </tro:conditions>
+                    <tro:conditions xsi:type="tro:VehicleCondition">
+                        <tro:vehicleCharacteristics>
+                            <com:heightCharacteristic>
+                                <com:comparisonOperator>greaterThan</com:comparisonOperator>
+                                <com:vehicleHeight>4.0</com:vehicleHeight>
+                            </com:heightCharacteristic>
+                        </tro:vehicleCharacteristics>
+                    </tro:conditions>
+                    <tro:conditions xsi:type="tro:VehicleCondition">
+                        <tro:vehicleCharacteristics>
+                            <com:widthCharacteristic>
+                                <com:comparisonOperator>greaterThan</com:comparisonOperator>
+                                <com:vehicleWidth>2.55</com:vehicleWidth>
+                            </com:widthCharacteristic>
+                        </tro:vehicleCharacteristics>
+                    </tro:conditions>
+                    <tro:conditions xsi:type="tro:VehicleCondition">
+                        <tro:vehicleCharacteristics>
+                            <com:heaviestAxleWeightCharacteristic>
+                                <com:comparisonOperator>greaterThan</com:comparisonOperator>
+                                <com:heaviestAxleWeight>12.0</com:heaviestAxleWeight>
+                            </com:heaviestAxleWeightCharacteristic>
+                        </tro:vehicleCharacteristics>
+                    </tro:conditions>
+                    <tro:conditions xsi:type="tro:TunnelCategoryCondition">
+                        <tro:negate>true</tro:negate>
+                        <tro:tunnelCategoryType>categoryA</tro:tunnelCategoryType>
+                    </tro:conditions>
+                </tro:condition>
+            </tro:trafficRegulation>
+            <tro:trafficRegulation id="2022dr670-ar-acft-1-tr-speed-hdv" version="7">
+                <tro:typeOfRegulation xsi:type="tro:MaxSpeedLimit">
+                    <tro:numericalValue>90</tro:numericalValue>
+                    <tro:unitOfMeasure>kilometresPerHour</tro:unitOfMeasure>
+                </tro:typeOfRegulation>
+                <tro:condition xsi:type="tro:VehicleCondition">
+                    <tro:vehicleCharacteristics>
+                        <com:grossWeightCharacteristic>
+                            <com:comparisonOperator>greaterThan</com:comparisonOperator>
+                            <com:grossVehicleWeight>7.5</com:grossVehicleWeight>
+                            <com:typeOfWeight>maximumPermitted</com:typeOfWeight>
+                        </com:grossWeightCharacteristic>
+                    </tro:vehicleCharacteristics>
+                </tro:condition>
+            </tro:trafficRegulation>
+            <tro:trafficRegulation id="2022dr670-ar-acft-1-tr-speed-other" version="7">
+                <tro:typeOfRegulation xsi:type="tro:MaxSpeedLimit">
+                    <tro:numericalValue>90</tro:numericalValue>
+                    <tro:unitOfMeasure>kilometresPerHour</tro:unitOfMeasure>
+                </tro:typeOfRegulation>
+                <tro:condition xsi:type="tro:VehicleCondition">
+                    <tro:vehicleCharacteristics>
+                        <com:grossWeightCharacteristic>
+                            <com:comparisonOperator>lessThanOrEqualTo</com:comparisonOperator>
+                            <com:grossVehicleWeight>7.5</com:grossVehicleWeight>
+                            <com:typeOfWeight>maximumPermitted</com:typeOfWeight>
+                        </com:grossWeightCharacteristic>
+                    </tro:vehicleCharacteristics>
+                </tro:condition>
+            </tro:trafficRegulation>
+            <tro:trafficRegulation id="2022dr670-ar-acft-1-tr-otb" version="7">
+                <tro:typeOfRegulation xsi:type="tro:ProhibitionOfOvertaking"/>
+                <tro:condition xsi:type="tro:VehicleCondition">
+                    <tro:vehicleCharacteristics>
+                        <com:grossWeightCharacteristic>
+                            <com:comparisonOperator>greaterThan</com:comparisonOperator>
+                            <com:grossVehicleWeight>7.5</com:grossVehicleWeight>
+                            <com:typeOfWeight>maximumPermitted</com:typeOfWeight>
+                        </com:grossWeightCharacteristic>
+                    </tro:vehicleCharacteristics>
+                </tro:condition>
+            </tro:trafficRegulation>
+            <tro:trafficRegulation id="2022dr670-ar-acft-1-tr-mindist" version="7">
+                <tro:typeOfRegulation xsi:type="tro:MinimumDistanceRestriction">
+                    <tro:value>5.0</tro:value>
+                </tro:typeOfRegulation>
+            </tro:trafficRegulation>
+            <tro:legalBasis>
+                <tro:name>
+                    <com:values>
+                        <com:value lang="fr">Arrêté modifié grand-ducal du 23 novembre 1955 portant règlement de la circulation sur toutes les voies publiques Art. 3, Art. 6, Art.12,  Art. 107, Art. 126, Art. 139, Art. 141</com:value>
+                    </com:values>
+                </tro:name>
+            </tro:legalBasis>
+        </tro:trafficRegulationOrder>
+        <tro:trafficRegulationOrder id="2022dr670-ar-obohgv-1-tro" version="2">
+            <tro:description>
+                <com:values>
+                    <com:value lang="en">overtaking ban for heavy goods vehicles</com:value>
+                </com:values>
+            </tro:description>
+            <tro:issuingAuthority>
+                <com:values>
+                    <com:value lang="fr">Administration des ponts et chaussées</com:value>
+                </com:values>
+            </tro:issuingAuthority>
+            <tro:regulationId>2022dr670-ar-obohgv-1</tro:regulationId>
+            <tro:status>madeAndImplemented</tro:status>
+            <tro:implementedValidity>
+                <com:validityStatus>active</com:validityStatus>
+                <com:validityTimeSpecification>
+                    <com:overallStartTime>2025-01-04T00:00:00+01:00</com:overallStartTime>
+                </com:validityTimeSpecification>
+            </tro:implementedValidity>
+            <tro:implementedLocation xsi:type="loc:LinearLocation">
+                <loc:supplementaryPositionalDescription>
+                    <loc:roadInformation>
+                        <loc:roadDestination>A1 vers Trèves</loc:roadDestination>
+                        <loc:roadName>Autoroute de Trèves</loc:roadName>
+                        <loc:roadNumber>A1</loc:roadNumber>
+                    </loc:roadInformation>
+                </loc:supplementaryPositionalDescription>
+                <loc:gmlLineString srsDimension="3" srsName="urn:ogc:def:crs:EPSG::4937)">
+                    <loc:posList>6.124840 49.576750 346.8 6.130240 49.575550 345.9 6.131450 49.575320 346.5 6.132450 49.575160 346.7 6.133040 49.575080 346.9 6.133890 49.574980 347.0 6.134710 49.574910 347.1 6.135960 49.574840 347.3 6.137160 49.574820 347.5 6.138850 49.574870 347.7 6.140160 49.574970 348.1 6.141130 49.575080 348.4 6.141560 49.575140 348.5 6.142350 49.575260 348.7 6.143160 49.575410 348.7 6.144390 49.575670 348.4 6.145110 49.575850 348.1 6.146190 49.576130 347.6 6.146780 49.576290 347.2 6.148030 49.576710 346.5 6.149140 49.577140 345.8 6.150180 49.577590 345.1 6.150850 49.577900 344.7 6.151670 49.578320 344.6 6.152710 49.578920 345.6 6.153510 49.579420 346.7 6.154120 49.579840 348.2 6.154980 49.580480 351.2 6.155470 49.580900 353.5 6.155930 49.581310 355.7 6.156640 49.581990 358.7 6.157620 49.583040 362.2 6.158500 49.584090 364.5 6.160630 49.586700 366.3 6.161670 49.587870 367.0 6.162600 49.588810 367.6 6.163520 49.589660 368.2 6.164530 49.590540 368.8 6.167620 49.593060 368.0 6.168480 49.593800 367.0 6.169360 49.594590 365.9 6.169910 49.595120 365.2 6.170680 49.595920 364.2 6.171100 49.596400 363.6 6.171590 49.597030 362.8 6.172090 49.597760 361.9 6.172480 49.598430 361.2 6.172780 49.599030 360.5 6.173030 49.599640 359.8 6.173230 49.600200 359.1 6.173440 49.600990 358.2 6.173540 49.601510 357.7 6.173610 49.602060 357.0 6.173640 49.602590 356.5 6.173640 49.603410 355.5 6.173470 49.605150 353.4 6.173450 49.605570 353.1 6.173450 49.605970 353.0 6.173490 49.606360 353.2 6.173540 49.606770 353.5 6.173620 49.607170 354.0 6.173790 49.607710 355.0 6.173980 49.608200 356.1 6.174120 49.608510 357.0 6.174380 49.608990 358.6 6.174710 49.609490 360.4 6.175090 49.609980 362.2 6.175700 49.610650 364.9 6.177100 49.612000 370.1 6.177500 49.612450 371.4 6.177900 49.612960 372.9 6.178210 49.613420 374.0 6.178530 49.614000 375.3 6.178790 49.614580 376.6 6.178910 49.614910 377.2 6.179100 49.615600 378.4 6.179150 49.615880 379.0 6.179210 49.616560 380.0 6.179200 49.617370 380.6 6.179010 49.619250 381.5 6.178990 49.619660 381.6 6.179020 49.620270 381.6 6.179160 49.621070 381.6 6.179400 49.621860 381.4 6.179810 49.622810 381.0 6.180070 49.623320 380.4 6.181000 49.624990 380.1 6.181420 49.625780 380.8 6.181570 49.626110 381.2 6.181800 49.626650 382.1 6.181930 49.627030 382.9 6.182030 49.627410 383.7 6.182140 49.627900 384.8 6.182210 49.628570 386.3 6.182210 49.629090 387.5 6.182190 49.629500 388.4 6.182100 49.630240 389.9 6.181840 49.631930 393.5 6.181780 49.632440 394.6 6.181740 49.632990 395.8 6.181760 49.633540 397.0 6.181790 49.633900 397.7 6.181900 49.634430 398.9 6.182070 49.634980 400.2 6.182310 49.635510 401.4 6.182440 49.635750 402.0 6.182850 49.636370 403.5 6.183220 49.636830 404.6 6.183440 49.637060 405.3 6.183910 49.637510 406.4 6.184440 49.637940 407.7 6.184720 49.638140 408.4 6.185000 49.638330 408.9 6.185620 49.638700 410.2 6.186590 49.639180 412.1 6.187300 49.639490 413.3 6.188020 49.639750 414.5 6.188790 49.640010 415.8 6.189930 49.640330 417.4 6.190890 49.640570 418.5 6.192420 49.640900 419.9 6.193660 49.641120 420.8 6.194770 49.641300 421.5 6.196350 49.641510 422.4 6.198030 49.641680 423.9 6.200100 49.641860 425.7 6.209230 49.642630 433.7 6.210620 49.642700 434.8 6.212180 49.642740 435.5 6.214030 49.642720 435.7 6.215460 49.642670 435.5 6.216520 49.642610 435.0 6.217760 49.642520 434.1 6.219390 49.642340 432.4 6.220630 49.642180 431.0 6.222010 49.641980 429.5 6.222850 49.641830 428.5 6.224240 49.641560 426.9 6.225720 49.641230 425.1 6.227300 49.640830 423.2 6.228690 49.640430 421.6 6.229770 49.640100 420.2 6.231630 49.639460 417.9 6.234740 49.638320 414.1 6.236370 49.637780 411.2 6.237180 49.637550 409.5 6.237730 49.637410 408.1 6.238640 49.637210 405.7 6.240500 49.636900 400.1 6.241760 49.636780 395.6 6.242360 49.636750 393.4 6.243220 49.636720 390.1 6.244630 49.636740 384.2 6.245890 49.636820 378.7 6.246530 49.636880 375.9 6.248160 49.637070 368.7 6.250400 49.637400 359.0 6.252550 49.637770 350.4 6.254560 49.638170 343.0 6.256090 49.638520 337.9 6.260790 49.639700 324.6 6.263410 49.640300 318.8 6.265510 49.640720 314.9 6.267090 49.641020 312.8 6.270400 49.641570 309.5 6.272170 49.641830 308.6 6.274560 49.642150 307.5 6.276300 49.642350 306.8 6.279050 49.642620 305.5 6.281320 49.642800 305.2 6.283350 49.642930 306.0 6.285700 49.643030 307.6 6.287520 49.643090 308.9</loc:posList>
+                </loc:gmlLineString>
+                <loc:_linearLocationExtension>
+                    <loc:linearLocationExtended>
+                        <ext:gmlLineString srsDimension="3" srsName="urn:ogc:def:crs:EPSG::9895)">
+                            <loc:posList>71343.4 76869.4 299.0 71210.7 77260.4 298.2 71184.9 77347.8 298.7 71166.7 77419.9 299.0 71157.4 77462.5 299.1 71146.7 77524.0 299.2 71138.7 77583.2 299.3 71131.0 77673.6 299.5 71128.9 77760.9 299.7 71134.4 77882.6 299.9 71145.5 77977.3 300.3 71157.5 78047.8 300.6 71164.3 78079.2 300.8 71177.9 78135.9 300.9 71194.4 78194.8 300.9 71223.4 78283.7 300.6 71242.7 78335.8 300.4 71273.8 78413.9 299.8 71292.6 78456.5 299.5 71339.0 78546.6 298.7 71386.6 78627.2 298.0 71436.2 78702.1 297.3 71471.5 78750.7 296.9 71518.1 78809.9 296.9 71584.4 78885.6 297.8 71639.8 78943.2 298.9 71686.4 78987.6 300.4 71758.0 79049.8 303.5 71804.3 79085.1 305.7 71850.1 79118.1 307.9 71926.3 79169.4 310.9 72043.2 79240.5 314.5 72159.2 79304.5 316.7 72450.0 79458.0 318.5 72579.4 79533.3 319.2 72684.2 79600.4 319.9 72779.0 79667.1 320.4 72876.4 79740.4 321.1 73157.6 79963.5 320.2 73239.2 80025.9 319.2 73327.4 80089.5 318.1 73385.7 80128.9 317.5 73475.2 80184.8 316.4 73529.1 80215.1 315.8 73598.3 80250.3 315.1 73679.7 80286.7 314.1 73754.2 80315.0 313.4 73820.7 80336.5 312.7 73888.6 80355.1 312.0 73950.9 80369.1 311.3 74039.4 80384.5 310.4 74097.2 80391.6 309.9 74158.0 80396.5 309.3 74216.6 80398.9 308.7 74308.5 80398.6 307.8 74501.3 80386.9 305.6 74548.1 80385.4 305.4 74592.5 80385.4 305.2 74636.0 80387.7 305.4 74681.6 80391.6 305.7 74726.7 80397.7 306.2 74786.8 80409.7 307.2 74841.5 80423.4 308.3 74875.7 80433.7 309.2 74928.8 80452.6 310.8 74984.0 80476.4 312.6 75038.6 80503.4 314.4 75113.6 80548.0 317.1 75263.6 80648.8 322.3 75313.3 80677.7 323.6 75370.2 80706.7 325.1 75422.2 80729.1 326.2 75485.8 80752.3 327.5 75550.7 80771.2 328.8 75587.9 80779.8 329.4 75663.6 80792.9 330.6 75695.5 80796.8 331.2 75770.9 80801.4 332.2 75860.6 80800.4 332.9 76070.3 80786.8 333.7 76115.4 80785.5 333.8 76183.0 80787.7 333.8 76272.0 80797.5 333.8 76360.2 80815.0 333.6 76466.6 80844.6 333.1 76522.9 80863.5 332.6 76708.2 80930.5 332.3 76796.8 80960.8 333.0 76833.3 80971.8 333.4 76892.6 80987.8 334.3 76935.2 80997.5 335.1 76977.6 81005.1 335.9 77032.0 81012.4 337.0 77106.6 81017.7 338.5 77165.1 81017.8 339.7 77210.6 81016.1 340.6 77292.5 81009.9 342.1 77480.3 80990.7 345.6 77536.7 80986.4 346.8 77598.0 80984.0 348.0 77659.3 80985.0 349.1 77699.3 80987.5 349.9 77758.8 80995.3 351.1 77819.4 81007.8 352.4 77878.5 81024.8 353.6 77905.3 81034.3 354.2 77973.9 81063.5 355.7 78025.0 81090.5 356.8 78051.4 81106.4 357.5 78101.1 81140.5 358.6 78148.7 81178.5 359.9 78171.2 81198.8 360.5 78192.0 81219.0 361.1 78233.6 81263.9 362.4 78287.1 81333.7 364.3 78320.9 81385.2 365.5 78350.6 81437.2 366.7 78378.9 81493.0 367.9 78414.9 81574.9 369.5 78441.4 81644.2 370.7 78477.8 81754.6 372.1 78502.8 81844.3 373.0 78522.9 81924.7 373.6 78546.2 82038.9 374.6 78565.5 82160.2 376.1 78585.6 82309.3 377.9 78671.5 82968.9 385.8 78679.1 83069.6 386.9 78683.3 83181.7 387.7 78681.3 83315.4 387.9 78675.5 83418.6 387.6 78669.0 83495.6 387.1 78659.2 83585.1 386.3 78639.7 83702.8 384.6 78622.1 83792.3 383.2 78599.0 83892.3 381.6 78582.8 83952.6 380.7 78552.8 84053.3 379.1 78516.8 84160.1 377.3 78472.4 84274.2 375.4 78428.0 84374.9 373.7 78390.6 84453.0 372.4 78319.7 84587.2 370.1 78193.3 84811.9 366.3 78133.1 84929.4 363.4 78107.4 84988.0 361.6 78091.8 85028.2 360.3 78069.8 85093.6 357.8 78035.9 85228.0 352.2 78022.9 85319.0 347.8 78018.6 85362.2 345.6 78015.9 85424.4 342.2 78017.8 85526.8 336.4 78026.8 85617.7 330.9 78033.5 85663.6 328.0 78055.3 85781.4 320.9 78091.9 85942.9 311.1 78133.4 86098.6 302.5 78178.3 86243.6 295.2 78216.9 86354.2 290.0 78348.2 86693.5 276.7 78415.4 86882.4 271.0 78463.1 87034.2 267.1 78496.0 87148.1 264.9 78557.7 87387.4 261.7 78586.8 87515.4 260.7 78622.5 87687.8 259.7 78645.1 87813.1 258.9 78675.6 88012.0 257.7 78695.8 88175.6 257.4 78710.1 88322.4 258.2 78721.9 88491.8 259.8 78728.6 88623.4 261.0</loc:posList>
+                        </ext:gmlLineString>
+                        <ext:roadItem>
+                            <ext:netType>motorway</ext:netType>
+                            <ext:bearing>57</ext:bearing>
+                        </ext:roadItem>
+                    </loc:linearLocationExtended>
+                </loc:_linearLocationExtension>
+            </tro:implementedLocation>
+            <tro:trafficRegulation id="2022dr670-ar-obohgv-1-tr-otb" version="2">
+                <tro:typeOfRegulation xsi:type="tro:ProhibitionOfOvertaking"/>
+                <tro:condition xsi:type="tro:VehicleCondition">
+                    <tro:vehicleCharacteristics>
+                        <com:grossWeightCharacteristic>
+                            <com:comparisonOperator>greaterThan</com:comparisonOperator>
+                            <com:grossVehicleWeight>7.5</com:grossVehicleWeight>
+                            <com:typeOfWeight>maximumPermitted</com:typeOfWeight>
+                        </com:grossWeightCharacteristic>
+                    </tro:vehicleCharacteristics>
+                </tro:condition>
+            </tro:trafficRegulation>
+            <tro:legalBasis>
+                <tro:name>
+                    <com:values>
+                        <com:value lang="fr">Règlement grand-ducal modifié du 31 octobre 2007 concernant l’interdiction de dépassement pour les poids lourds sur une partie du réseau autoroutier Art. 1, Art. 2</com:value>
+                    </com:values>
+                </tro:name>
+            </tro:legalBasis>
+        </tro:trafficRegulationOrder>
+        <tro:_trafficRegulationsFromCompetentAuthoritiesExtension/>
+    </tro:trafficRegulationsFromCompetentAuthorities>
+</d2:payload>

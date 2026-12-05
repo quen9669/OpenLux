@@ -150,6 +150,34 @@ columns.authority = ["Autorité responsable", ""]
 columns.work_type = ["Type de travaux", ""]
 columns.contractor = ["Entreprise exécutante", ""]
 
+[tables.gold_roadwork_segments]
+title = "Chantiers routiers du pays (tronçons)"
+domain = "Mobilité"
+standards = ["DATEX II (CEN/TS 16157)", "GeoJSON (EPSG:4326)"]
+description = "Tous les chantiers publiés (Ponts et Chaussées, Ville de Luxembourg, Esch-sur-Alzette) avec tracé de l'extrémité A à l'extrémité B, période et restriction. Les doublons entre sources sont repérés dans duplicate_of (filtrer duplicate_of IS NULL pour la liste sans doublon)."
+themes = ["TRAN"]
+hvd = "mobility"
+columns.work_id = ["Identifiant du chantier chez la source", ""]
+columns.origin = ["Source du chantier : pch_kml, pch_datex, vdl_works, vdl_permits, esch_rss", ""]
+columns.kind = ["road ou cycle (piste cyclable)", ""]
+columns.geometry = ["Tracé GeoJSON (LineString, Polygon ou Point, WGS84)", ""]
+columns.restriction = ["Restriction de circulation publiée (route barrée, feux, déviation, voies)", ""]
+columns.full_closure = ["Route entièrement barrée", ""]
+columns.duplicate_of = ["Identifiant (origin:work_id) de la ligne principale dont celle-ci est un doublon", ""]
+columns.length_m = ["Longueur du tracé", "m"]
+
+[tables.gold_traffic_regulations]
+title = "Réglementations de circulation permanentes"
+domain = "Mobilité"
+standards = ["DATEX II v3 (traffic regulation)", "GeoJSON (EPSG:4326)"]
+description = "Arrêtés permanents des Ponts et Chaussées : accès aux tunnels et ponts, vitesses maximales, interdictions de dépasser, avec tracé et conditions de véhicule. Ne concerne pas les chantiers."
+themes = ["TRAN"]
+hvd = "mobility"
+columns.order_id = ["Identifiant de l'arrêté", ""]
+columns.rule_types = ["Types de règles de l'arrêté", ""]
+columns.rules = ["Règles et conditions de véhicule (JSON)", ""]
+columns.geometry = ["Tracé GeoJSON (LineString, WGS84)", ""]
+
 [tables.gold_transit_disruptions]
 title = "Perturbations bus et trains"
 domain = "Mobilité"

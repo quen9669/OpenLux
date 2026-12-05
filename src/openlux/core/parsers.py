@@ -63,6 +63,12 @@ def _datex_road(rec: ET.Element) -> str | None:
     return None
 
 
+def _datex_end(rec: ET.Element, side: str) -> tuple[float | None, float | None]:
+    """Coordonnées (lat, lon) de l'extrémité `from` ou `to` d'un tronçon DATEX II."""
+    el = next((e for e in rec.iter() if e.tag.split("}")[-1] == side), None)
+    return (_f(_x(el, "latitude")), _f(_x(el, "longitude"))) if el is not None else (None, None)
+
+
 def _datex_rec(rec: ET.Element, country: str) -> dict:
     vals = [v for c in rec.iter() if c.tag.endswith("generalPublicComment") for v in _texts(c)]
     vals = [v for v in dict.fromkeys(vals) if v]
@@ -80,6 +86,15 @@ def _datex_rec(rec: ET.Element, country: str) -> dict:
         "description": " | ".join(vals)[:300] or None,
         "lat": _f(_x(rec, "latitude")),
         "lon": _f(_x(rec, "longitude")),
+        # POURQUOI : un chantier DATEX est un tronçon A→B (lat/lon = une seule extrémité)
+        "lat_from": _datex_end(rec, "from")[0],
+        "lon_from": _datex_end(rec, "from")[1],
+        "lat_to": _datex_end(rec, "to")[0],
+        "lon_to": _datex_end(rec, "to")[1],
+        "constriction": _x(rec, "trafficConstrictionType"),
+        "lanes_open": _f(_x(rec, "numberOfOperationalLanes")),
+        "lanes_total": _f(_x(rec, "originalNumberOfLanes")),
+        "direction": _x(rec, "tpegDirection"),
     }
 
 
