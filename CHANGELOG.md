@@ -13,6 +13,7 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ### Added
 - Site 3D (refonte Antigravity) en parallèle du site actuel : `/3d/` et `https://openlux-3d.<tailnet>.ts.net`, branché sur l'API `/v1`.
+- Horaires GTFS : `gold_transit_stop_times` (passages par course et arrêt, ligne, sens, opérateur) et `gold_transit_service_dates` (jours de circulation), sources `gtfs_trips_lu` et `gtfs_calendar_lu`.
 
 ### Fixed (audit qualité du 04/12/2026)
 - Météo : Luxembourg et Capellen ne s'écrasent plus (clé Gold = point demandé) et l'archive ne double plus la prévision.

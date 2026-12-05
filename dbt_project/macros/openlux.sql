@@ -3,11 +3,19 @@
   - bronze(source_id, columns) : lit toutes les archives Bronze d'une source avec un schéma EXPLICITE
     (une source jamais collectée a un fichier '[]' => 0 ligne, jamais de donnée de substitution),
     et ajoute collected_at_utc déduit du nom d'archive (horodatage de collecte réel).
+    latest=true : seule la dernière archive est lue (flux volumineux dont l'historique vit déjà
+    dans le Parquet Gold, ex. horaires GTFS).
   - with_commune(rel) : rattache chaque point (lat, lon) à la commune dont le centroïde officiel
     est le plus proche (<= 8 km, sinon NULL : point hors Luxembourg).
 #}
 
-{% macro bronze(source_id, columns) %}
+{% macro bronze(source_id, columns, latest=false) %}
+    {% set path = '../data/bronze/' ~ source_id ~ '/**/*.json.gz' %}
+    {% if latest and execute %}
+        {# POURQUOI : dossiers AAAA/MM/JJ + horodatage => ordre lexical = ordre chronologique #}
+        {% set q = "SELECT MAX(file) FROM glob('../data/bronze/" ~ source_id ~ "/**/*T*Z_*.json.gz')" %}
+        {% set path = run_query(q).columns[0].values()[0] or path %}
+    {% endif %}
     (
         SELECT
             * EXCLUDE (filename),
@@ -16,7 +24,7 @@
             )::TIMESTAMP AS collected_at_utc,
             '{{ source_id }}' AS source_id
         FROM read_json(
-            '../data/bronze/{{ source_id }}/**/*.json.gz',
+            '{{ path }}',
             format = 'array',
             columns = {{ columns }},
             filename = true
