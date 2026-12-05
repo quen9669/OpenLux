@@ -33,7 +33,7 @@ GOLD_KEYS: dict[str, str] = {
     "gold_inflation": "reference_month",
     "gold_geoportail_features": "collection_id, feature_id",
     "gold_lu_alerts": "alert_id",
-    "gold_transit_stops": "stop_id",
+    "gold_transit_stops": "stop_id, stop_name, lat, lon",
     "gold_transit_stop_times": "feed_start_date, trip_id, stop_sequence",
     "gold_transit_service_dates": "feed_start_date, service_id, service_date",
     "gold_traffic_flow": "site_id, hour_utc",
