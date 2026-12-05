@@ -92,7 +92,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "6963710",
+            "@value": "6962593",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -228,7 +228,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "9967603",
+            "@value": "9966894",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -709,7 +709,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "26970",
+            "@value": "26969",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -837,7 +837,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "26121",
+            "@value": "26130",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -912,6 +912,258 @@
       }
     },
     {
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_roadwork_segments",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_roadwork_segments",
+      "dct:title": "Chantiers routiers du pays (tronçons)",
+      "dct:description": "Tous les chantiers publiés (Ponts et Chaussées, Ville de Luxembourg, Esch-sur-Alzette) avec tracé de l'extrémité A à l'extrémité B, période et restriction. Les doublons entre sources sont repérés dans duplicate_of (filtrer duplicate_of IS NULL pour la liste sans doublon).",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "DATEX II (CEN/TS 16157)",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : roadworks_cita_current (https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml), roadworks_cita_planned (https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml), roadworks_esch (https://esch.lu/feed/chantier), roadworks_segments_current (https://www.cita.lu/kml/chantiers_actuel.kml), roadworks_segments_cycle_current (https://www.cita.lu/kml/chantiers_actuel_PC.kml), roadworks_segments_cycle_planned (https://www.cita.lu/kml/chantiers_futur_PC.kml), roadworks_segments_planned (https://www.cita.lu/kml/chantiers_futur.kml), roadworks_vdl (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query), roadworks_vdl_permits (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Chantiers routiers du pays (tronçons) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_roadwork_segments.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_roadwork_segments.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "126185",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Chantiers routiers du pays (tronçons) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_roadwork_segments.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_roadwork_segments.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Chantiers routiers du pays (tronçons) (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_roadwork_segments.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_roadwork_segments.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-05",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2020-05-28",
+        "dcat:endDate": "2027-11-11"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_b79e35eb"
+      }
+    },
+    {
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_traffic_regulations",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_traffic_regulations",
+      "dct:title": "Réglementations de circulation permanentes",
+      "dct:description": "Arrêtés permanents des Ponts et Chaussées : accès aux tunnels et ponts, vitesses maximales, interdictions de dépasser, avec tracé et conditions de véhicule. Ne concerne pas les chantiers.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "DATEX II v3 (traffic regulation)",
+        "GeoJSON (EPSG:4326)"
+      ],
+      "dct:publisher": {
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : regulations_cita (https://cita.lu/info_trafic/datex/trafficregulation36)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Réglementations de circulation permanentes (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_regulations.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_traffic_regulations.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "31986",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Réglementations de circulation permanentes (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_regulations.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_regulations.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Réglementations de circulation permanentes (GEOJSON)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_regulations.geojson"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_traffic_regulations.geojson"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/GEOJSON"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/geo+json"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-05",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-05",
+        "dcat:endDate": "2026-12-05"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_b79e35eb"
+      }
+    },
+    {
       "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_disruptions",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_transit_disruptions",
@@ -960,7 +1212,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "9932",
+            "@value": "9919",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1051,7 +1303,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "314274",
+            "@value": "315672",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1166,7 +1418,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "36103",
+            "@value": "36296",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1279,7 +1531,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "124695",
+            "@value": "125327",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1390,7 +1642,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "40559",
+            "@value": "40897",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2457,7 +2709,7 @@
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_transit_stops",
       "dct:title": "Arrêts de transport public (GTFS)",
-      "dct:description": "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel.",
+      "dct:description": "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel. Historisé (SCD2) : un changement de nom ou de position crée une nouvelle version ; la version en vigueur d'un stop_id est celle collectée le plus récemment.",
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
@@ -2504,7 +2756,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "75075",
+            "@value": "75247",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2579,6 +2831,206 @@
       }
     },
     {
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_stop_times",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_transit_stop_times",
+      "dct:title": "Horaires de passage du transport public (GTFS)",
+      "dct:description": "Chaque passage d'une course à un arrêt : ligne, opérateur, destination, sens et heures, extraits du GTFS officiel hebdomadaire. Croiser service_id et feed_start_date avec le calendrier de circulation pour connaître les jours.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "GTFS"
+      ],
+      "dct:publisher": {
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : gtfs_trips_lu (https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Horaires de passage du transport public (GTFS) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_transit_stop_times.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_transit_stop_times.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "3504059",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Horaires de passage du transport public (GTFS) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_stop_times.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_stop_times.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-05",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-05",
+        "dcat:endDate": "2026-12-05"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_b79e35eb"
+      }
+    },
+    {
+      "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_service_dates",
+      "@type": "dcat:Dataset",
+      "dct:identifier": "gold_transit_service_dates",
+      "dct:title": "Calendrier de circulation du transport public (GTFS)",
+      "dct:description": "Jours où chaque service GTFS circule, exceptions (fériés, vacances) appliquées. Se joint aux horaires de passage par feed_start_date et service_id.",
+      "dcat:theme": [
+        {
+          "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+        }
+      ],
+      "dcat:keyword": [
+        "Mobilité",
+        "GTFS"
+      ],
+      "dct:publisher": {
+        "@id": "https://openlux.tailcbbd58.ts.net/publisher"
+      },
+      "dct:spatial": {
+        "@id": "http://publications.europa.eu/resource/authority/country/LUX"
+      },
+      "dct:language": {
+        "@id": "http://publications.europa.eu/resource/authority/language/FRA"
+      },
+      "dct:provenance": {
+        "@type": "dct:ProvenanceStatement",
+        "rdfs:label": "Sources : gtfs_calendar_lu (https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/)"
+      },
+      "dcat:distribution": [
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Calendrier de circulation du transport public (GTFS) (Parquet)",
+          "dcat:accessURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_transit_service_dates.parquet"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_transit_service_dates.parquet"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/PARQUET"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
+          },
+          "dcat:byteSize": {
+            "@value": "12407",
+            "@type": "xsd:nonNegativeInteger"
+          }
+        },
+        {
+          "dct:license": {
+            "@id": "http://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+          },
+          "dcatap:applicableLegislation": {
+            "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+          },
+          "@type": "dcat:Distribution",
+          "dct:title": "Calendrier de circulation du transport public (GTFS) (CSV)",
+          "dcat:accessURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_service_dates.csv"
+          },
+          "dcat:downloadURL": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_transit_service_dates.csv"
+          },
+          "dct:format": {
+            "@id": "http://publications.europa.eu/resource/authority/file-type/CSV"
+          },
+          "dcat:mediaType": {
+            "@id": "https://www.iana.org/assignments/media-types/text/csv"
+          },
+          "dcat:accessService": {
+            "@id": "https://openlux.tailcbbd58.ts.net/v1"
+          }
+        }
+      ],
+      "dct:accrualPeriodicity": {
+        "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+      },
+      "dct:modified": {
+        "@value": "2026-12-05",
+        "@type": "xsd:date"
+      },
+      "dct:temporal": {
+        "@type": "dct:PeriodOfTime",
+        "dcat:startDate": "2026-12-05",
+        "dcat:endDate": "2026-12-05"
+      },
+      "dcatap:applicableLegislation": {
+        "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
+      },
+      "dcatap:hvdCategory": {
+        "@id": "http://data.europa.eu/bna/c_b79e35eb"
+      }
+    },
+    {
       "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_traffic_flow",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_traffic_flow",
@@ -2630,7 +3082,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "101031",
+            "@value": "100940",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3156,7 +3608,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "290035",
+            "@value": "290069",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3358,7 +3810,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "13339",
+            "@value": "13335",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3429,6 +3881,12 @@
         "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_roadworks"
       },
       {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_roadwork_segments"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_traffic_regulations"
+      },
+      {
         "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_disruptions"
       },
       {
@@ -3475,6 +3933,12 @@
       },
       {
         "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_stops"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_stop_times"
+      },
+      {
+        "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_transit_service_dates"
       },
       {
         "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_traffic_flow"

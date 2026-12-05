@@ -16,8 +16,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 729426,
-      "sha256": "cfcc4ca85d647ae12ea70edb71be03d29124498e8eb42933d773b3414216fbaf",
+      "row_count": 729429,
+      "sha256": "f48daf2f22f71398f2e531885fbb9aa18f5e5a2a2deabf7e1ba592e307813524",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -194,7 +194,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3791760,
-      "sha256": "2344187c590f592f9d8d2766437723d746225c3545ac1b3a666d06b9102fd119",
+      "sha256": "6974fa668de4fd2f79b4ab35098cce9e6cadc64a3e48d71278b79e5d0b6be21b",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -616,7 +616,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 487,
-      "sha256": "3693d3e02518d5f57feb424f9452ccb0dc32109b4448b0c55a11a5f8469d54e7",
+      "sha256": "ce39a2a4998db6a10919e6ae29572c47daf30d05f2b3c8b36a63fe5fe374dc21",
       "licenses": [
         "CC0-1.0",
         "etalab-2.0",
@@ -770,7 +770,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 510,
-      "sha256": "33b04f3d6671efd41dd2f7653451aa2bee6d3713485b826987acd5cfd0cc89ed",
+      "sha256": "e7b48126819df42ac79e2be9bd0cee82e945f5959da7db2865ca57cab52eb9c6",
       "licenses": [
         "CC0-1.0"
       ],
@@ -888,6 +888,386 @@
       }
     },
     {
+      "name": "gold_roadwork_segments",
+      "title": "Chantiers routiers du pays (tronçons)",
+      "description": "Tous les chantiers publiés (Ponts et Chaussées, Ville de Luxembourg, Esch-sur-Alzette) avec tracé de l'extrémité A à l'extrémité B, période et restriction. Les doublons entre sources sont repérés dans duplicate_of (filtrer duplicate_of IS NULL pour la liste sans doublon).",
+      "path": "gold_roadwork_segments.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 584,
+      "sha256": "208304b3e9fe39b85707e554c8aa3a31763bda91d6866c4d41effe93bb049d0e",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "title": "roadworks_cita_current",
+          "path": "https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml"
+        },
+        {
+          "title": "roadworks_cita_planned",
+          "path": "https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml"
+        },
+        {
+          "title": "roadworks_esch",
+          "path": "https://esch.lu/feed/chantier"
+        },
+        {
+          "title": "roadworks_segments_current",
+          "path": "https://www.cita.lu/kml/chantiers_actuel.kml"
+        },
+        {
+          "title": "roadworks_segments_cycle_current",
+          "path": "https://www.cita.lu/kml/chantiers_actuel_PC.kml"
+        },
+        {
+          "title": "roadworks_segments_cycle_planned",
+          "path": "https://www.cita.lu/kml/chantiers_futur_PC.kml"
+        },
+        {
+          "title": "roadworks_segments_planned",
+          "path": "https://www.cita.lu/kml/chantiers_futur.kml"
+        },
+        {
+          "title": "roadworks_vdl",
+          "path": "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query"
+        },
+        {
+          "title": "roadworks_vdl_permits",
+          "path": "https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "work_id",
+            "type": "string",
+            "description": "Identifiant du chantier chez la source",
+            "unit": ""
+          },
+          {
+            "name": "kind",
+            "type": "string",
+            "description": "road ou cycle (piste cyclable)",
+            "unit": ""
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "road_name",
+            "type": "string",
+            "description": "Route concernée",
+            "unit": ""
+          },
+          {
+            "name": "route_text",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "restriction",
+            "type": "string",
+            "description": "Restriction de circulation publiée (route barrée, feux, déviation, voies)",
+            "unit": ""
+          },
+          {
+            "name": "full_closure",
+            "type": "boolean",
+            "description": "Route entièrement barrée",
+            "unit": ""
+          },
+          {
+            "name": "mobility",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "work_type",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "period_note",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "geometry",
+            "type": "string",
+            "description": "Tracé GeoJSON (LineString, Polygon ou Point, WGS84)",
+            "unit": ""
+          },
+          {
+            "name": "length_m",
+            "type": "integer",
+            "description": "Longueur du tracé",
+            "unit": "m"
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Latitude WGS 84",
+            "unit": "degré décimal (EPSG:4326)"
+          },
+          {
+            "name": "lon",
+            "type": "number",
+            "description": "Longitude WGS 84",
+            "unit": "degré décimal (EPSG:4326)"
+          },
+          {
+            "name": "lat_a",
+            "type": "number",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "lon_a",
+            "type": "number",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "lat_b",
+            "type": "number",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "lon_b",
+            "type": "number",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime",
+            "description": "Horodatage de la collecte par OpenLux",
+            "unit": "UTC"
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+            "unit": ""
+          },
+          {
+            "name": "origin",
+            "type": "string",
+            "description": "Source du chantier : pch_kml, pch_datex, vdl_works, vdl_permits, esch_rss",
+            "unit": ""
+          },
+          {
+            "name": "authority",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "contractor",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "start_time_utc",
+            "type": "datetime",
+            "description": "Début de validité",
+            "unit": "UTC"
+          },
+          {
+            "name": "end_time_utc",
+            "type": "datetime",
+            "description": "Fin de validité prévue",
+            "unit": "UTC"
+          },
+          {
+            "name": "duplicate_of",
+            "type": "string",
+            "description": "Identifiant (origin:work_id) de la ligne principale dont celle-ci est un doublon",
+            "unit": ""
+          },
+          {
+            "name": "commune_lau",
+            "type": "string",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
+            "unit": ""
+          },
+          {
+            "name": "commune_name",
+            "type": "string",
+            "description": "Nom de la commune",
+            "unit": ""
+          },
+          {
+            "name": "canton",
+            "type": "string",
+            "description": "Canton luxembourgeois (12 cantons)",
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
+      "name": "gold_traffic_regulations",
+      "title": "Réglementations de circulation permanentes",
+      "description": "Arrêtés permanents des Ponts et Chaussées : accès aux tunnels et ponts, vitesses maximales, interdictions de dépasser, avec tracé et conditions de véhicule. Ne concerne pas les chantiers.",
+      "path": "gold_traffic_regulations.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 94,
+      "sha256": "27ea0a01286e79a48cf6f4aef7d4c7a363a60702d5e7eea7d0ec835a9d990eca",
+      "licenses": [
+        "CC0-1.0"
+      ],
+      "sources": [
+        {
+          "title": "regulations_cita",
+          "path": "https://cita.lu/info_trafic/datex/trafficregulation36"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "order_id",
+            "type": "string",
+            "description": "Identifiant de l'arrêté",
+            "unit": ""
+          },
+          {
+            "name": "version",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "authority",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Statut déclaré par la source",
+            "unit": ""
+          },
+          {
+            "name": "road_number",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "road_name",
+            "type": "string",
+            "description": "Route concernée",
+            "unit": ""
+          },
+          {
+            "name": "item_type",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "item_name",
+            "type": "string",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "length_m",
+            "type": "number",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "rule_types",
+            "type": "string",
+            "description": "Types de règles de l'arrêté",
+            "unit": ""
+          },
+          {
+            "name": "rules",
+            "type": "string",
+            "description": "Règles et conditions de véhicule (JSON)",
+            "unit": ""
+          },
+          {
+            "name": "geometry",
+            "type": "string",
+            "description": "Tracé GeoJSON (LineString, WGS84)",
+            "unit": ""
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Latitude WGS 84",
+            "unit": "degré décimal (EPSG:4326)"
+          },
+          {
+            "name": "lon",
+            "type": "number",
+            "description": "Longitude WGS 84",
+            "unit": "degré décimal (EPSG:4326)"
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime",
+            "description": "Horodatage de la collecte par OpenLux",
+            "unit": "UTC"
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+            "unit": ""
+          },
+          {
+            "name": "valid_from_utc",
+            "type": "datetime",
+            "description": "",
+            "unit": ""
+          },
+          {
+            "name": "commune_lau",
+            "type": "string",
+            "description": "Code LAU de la commune actuelle (Eurostat) ; une commune fusionnée reçoit celui de son successeur",
+            "unit": ""
+          },
+          {
+            "name": "commune_name",
+            "type": "string",
+            "description": "Nom de la commune",
+            "unit": ""
+          },
+          {
+            "name": "canton",
+            "type": "string",
+            "description": "Canton luxembourgeois (12 cantons)",
+            "unit": ""
+          }
+        ]
+      }
+    },
+    {
       "name": "gold_transit_disruptions",
       "title": "Perturbations bus et trains",
       "description": "Perturbations publiées par les opérateurs de transport public (Mobiliteit, CFL, SNCB via iRail).",
@@ -896,7 +1276,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 118,
-      "sha256": "892fba5b372d42750f71314ec3c6fb9f97c4bfe3e284ca990190f93ad7ed8bbc",
+      "sha256": "ad2a871257bb6b974b97ff2fa94097a1ee7816032f5c1cded819a3abd50f283c",
       "licenses": [
         "CC0-1.0",
         "ODbL-1.0",
@@ -1001,8 +1381,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 60803,
-      "sha256": "c62580f4c223220e35269f9bb5a5a93c0994ada895ed9b6952a6486a3e66dffe",
+      "row_count": 61083,
+      "sha256": "e3d47bc971696c9cbf19b23923ddd50d149dda48be2426d8941789d5813de277",
       "licenses": [
         "unspecified"
       ],
@@ -1139,8 +1519,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 12847,
-      "sha256": "7c3f021839d9c442ff64c41df886ff8575e3e613ec6cca2416eb1495b21a7ec1",
+      "row_count": 12905,
+      "sha256": "2b8b65ea7ef7019929cf5cc58c5a2d704106f1d833ba868b8252e17096b84841",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1277,8 +1657,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 230398,
-      "sha256": "37e4b8771ee009f77cf3f7e4729656594c2123c5ca1efa203b2578695e281825",
+      "row_count": 231444,
+      "sha256": "32863e4d206d6be9351a79d62382ca2d7c085a2fa12731eb34e88ae4e091340d",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1385,8 +1765,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 1207,
-      "sha256": "2a10ef5b7b8f9e7fdd153fea22b25daa05df7d0a70c95d155386fd3539a5d9a5",
+      "row_count": 1220,
+      "sha256": "c0a8ad2905bff0dacbd6eaced10b104fc7b7aa3ca7a56d6d105e1fd899493337",
       "licenses": [
         "unspecified"
       ],
@@ -2405,13 +2785,13 @@
     {
       "name": "gold_transit_stops",
       "title": "Arrêts de transport public (GTFS)",
-      "description": "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel.",
+      "description": "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel. Historisé (SCD2) : un changement de nom ou de position crée une nouvelle version ; la version en vigueur d'un stop_id est celle collectée le plus récemment.",
       "path": "gold_transit_stops.parquet",
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 2805,
-      "sha256": "3291b84c47b56b159a0665578d8a806b8d11a37c853d260fe8de96a0cabbc526",
+      "sha256": "da84e747c0e789d03b1d070ab97fe1542bd1dd85c2a90a2d51eee9683a90afe2",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -2500,6 +2880,174 @@
             "type": "string",
             "description": "Canton luxembourgeois (12 cantons)",
             "unit": ""
+          },
+          {
+            "name": "first_seen_utc",
+            "type": "datetime",
+            "description": "Première collecte où l'élément est apparu",
+            "unit": "UTC"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gold_transit_stop_times",
+      "title": "Horaires de passage du transport public (GTFS)",
+      "description": "Chaque passage d'une course à un arrêt : ligne, opérateur, destination, sens et heures, extraits du GTFS officiel hebdomadaire. Croiser service_id et feed_start_date avec le calendrier de circulation pour connaître les jours.",
+      "path": "gold_transit_stop_times.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 769936,
+      "sha256": "49c0035aab8bfd3e3b874f3d1fe5543eca0f2da87b48aaa403b1069d03c99110",
+      "licenses": [
+        "CC-BY-4.0"
+      ],
+      "sources": [
+        {
+          "title": "gtfs_trips_lu",
+          "path": "https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "feed_start_date",
+            "type": "date",
+            "description": "Début de validité du fichier GTFS (identifie la version des horaires)",
+            "unit": ""
+          },
+          {
+            "name": "trip_id",
+            "type": "string",
+            "description": "Identifiant GTFS de la course (propre au fichier)",
+            "unit": ""
+          },
+          {
+            "name": "service_id",
+            "type": "string",
+            "description": "Service GTFS (jours de circulation, propre au fichier)",
+            "unit": ""
+          },
+          {
+            "name": "route_short_name",
+            "type": "string",
+            "description": "Ligne",
+            "unit": ""
+          },
+          {
+            "name": "route_type",
+            "type": "integer",
+            "description": "Mode GTFS : 0 tram, 2 train, 3 bus",
+            "unit": ""
+          },
+          {
+            "name": "agency_name",
+            "type": "string",
+            "description": "Opérateur",
+            "unit": ""
+          },
+          {
+            "name": "trip_headsign",
+            "type": "string",
+            "description": "Destination affichée",
+            "unit": ""
+          },
+          {
+            "name": "direction_id",
+            "type": "integer",
+            "description": "Sens GTFS : 0 aller, 1 retour",
+            "unit": ""
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime",
+            "description": "Horodatage de la collecte par OpenLux",
+            "unit": "UTC"
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+            "unit": ""
+          },
+          {
+            "name": "stop_sequence",
+            "type": "integer",
+            "description": "Rang du passage dans la course (à partir de 1)",
+            "unit": ""
+          },
+          {
+            "name": "stop_id",
+            "type": "string",
+            "description": "Identifiant GTFS de l'arrêt (nom et position : gold_transit_stops)",
+            "unit": ""
+          },
+          {
+            "name": "arrival_time",
+            "type": "string",
+            "description": "Heure d'arrivée locale HH:MM:SS (peut dépasser 24:00:00)",
+            "unit": "Europe/Luxembourg"
+          },
+          {
+            "name": "departure_time",
+            "type": "string",
+            "description": "Heure de départ locale HH:MM:SS (peut dépasser 24:00:00)",
+            "unit": "Europe/Luxembourg"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gold_transit_service_dates",
+      "title": "Calendrier de circulation du transport public (GTFS)",
+      "description": "Jours où chaque service GTFS circule, exceptions (fériés, vacances) appliquées. Se joint aux horaires de passage par feed_start_date et service_id.",
+      "path": "gold_transit_service_dates.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "compression": "zstd",
+      "row_count": 33924,
+      "sha256": "e3cd3f9c15b814a664b6a52791fd51eee5d4bb5ea13aa947b87a9729e2ba619b",
+      "licenses": [
+        "CC-BY-4.0"
+      ],
+      "sources": [
+        {
+          "title": "gtfs_calendar_lu",
+          "path": "https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "feed_start_date",
+            "type": "date",
+            "description": "Début de validité du fichier GTFS",
+            "unit": ""
+          },
+          {
+            "name": "service_id",
+            "type": "string",
+            "description": "Service GTFS (propre au fichier)",
+            "unit": ""
+          },
+          {
+            "name": "service_date",
+            "type": "date",
+            "description": "Jour de circulation",
+            "unit": ""
+          },
+          {
+            "name": "collected_at_utc",
+            "type": "datetime",
+            "description": "Horodatage de la collecte par OpenLux",
+            "unit": "UTC"
+          },
+          {
+            "name": "source_id",
+            "type": "string",
+            "description": "Identifiant de la source (config/sources.toml) : provenance et licence de la ligne",
+            "unit": ""
           }
         ]
       }
@@ -2513,7 +3061,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 16084,
-      "sha256": "0340cce3fb202a208bb207fc26edfaebf143a93ad6acb257021dc833b556d4c7",
+      "sha256": "5f13d68d5d677a9bd0deaab22495dae5eee1b8749f09f07f633147bb938327e4",
       "licenses": [
         "CC0-1.0"
       ],
@@ -3154,7 +3702,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3427,
-      "sha256": "d532d0e222452cf98b1d157c0fe1386603fe0f63872eafff6fba7628e9a8422c",
+      "sha256": "0f457bd29bf7195864547710561aae10779d48a47117fcc704a146ca8392d741",
       "licenses": [
         "unspecified"
       ],
@@ -3456,7 +4004,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1044,
-      "sha256": "9d11894889af882ec689dcdea925695740389eeaaedc14a152b267151ac60bbb",
+      "sha256": "236b84076270daef8f1c8b367443dc73a13a9a453e5050318be49778a3aa0914",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0",
