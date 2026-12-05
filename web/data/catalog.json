@@ -9,13 +9,13 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 729584,
+  "row_count": 729598,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-05 22:51:00"
+   "to": "2026-12-05 23:14:00"
   },
-  "last_collected_utc": "2026-12-05 22:51:56",
+  "last_collected_utc": "2026-12-05 23:14:51",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -143,6 +143,15 @@
   ],
   "sources": [
    {
+    "source_id": "meteo_cantons_openmeteo",
+    "description": "Météo horaire modélisée sur les 12 chefs-lieux de canton (Open-Meteo)",
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées."
+   },
+   {
     "source_id": "meteo_findel_meteolux",
     "description": "Observation officielle MeteoLux à la station Luxembourg-Findel (ELLX)",
     "url": "https://metapi.ana.lu/api/v1/hvd/observations",
@@ -227,11 +236,11 @@
   ],
   "hvd": "environment",
   "frequency": "DAILY",
-  "row_count": 3792840,
+  "row_count": 3792960,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-05 22:00:00"
+   "to": "2026-12-05 23:00:00"
   },
   "last_collected_utc": "2026-12-05 20:57:46",
   "standards": [
@@ -420,13 +429,13 @@
   ],
   "hvd": "environment",
   "frequency": "HOURLY",
-  "row_count": 69199,
+  "row_count": 69326,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-18 17:45:00",
-   "to": "2026-12-05 22:00:00"
+   "to": "2026-12-05 22:45:00"
   },
-  "last_collected_utc": "2026-12-05 22:02:32",
+  "last_collected_utc": "2026-12-05 23:02:52",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -728,7 +737,7 @@
    "from": "2023-03-24 17:30:00",
    "to": "2026-12-09 06:00:00"
   },
-  "last_collected_utc": "2026-12-05 22:48:26",
+  "last_collected_utc": "2026-12-05 23:04:20",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -1628,13 +1637,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 65560,
+  "row_count": 65840,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-05 22:47:52"
+   "to": "2026-12-05 23:20:52"
   },
-  "last_collected_utc": "2026-12-05 22:48:28",
+  "last_collected_utc": "2026-12-05 23:21:51",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1778,13 +1787,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 13833,
+  "row_count": 13891,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-05 22:47:00"
+   "to": "2026-12-05 23:21:00"
   },
-  "last_collected_utc": "2026-12-05 22:48:28",
+  "last_collected_utc": "2026-12-05 23:21:52",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1927,13 +1936,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 248180,
+  "row_count": 249226,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-05 22:48:28"
+   "to": "2026-12-05 23:21:52"
   },
-  "last_collected_utc": "2026-12-05 22:48:28",
+  "last_collected_utc": "2026-12-05 23:21:52",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2045,13 +2054,13 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
-  "row_count": 1299,
+  "row_count": 1300,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-05 22:44:32"
+   "to": "2026-12-05 23:14:48"
   },
-  "last_collected_utc": "2026-12-05 22:44:47",
+  "last_collected_utc": "2026-12-05 23:14:52",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -3618,13 +3627,13 @@
   ],
   "hvd": "mobility",
   "frequency": "UPDATE_CONT",
-  "row_count": 18325,
+  "row_count": 18574,
   "time_column": "hour_utc",
   "coverage": {
    "from": "2026-12-02 21:00:00",
-   "to": "2026-12-05 22:00:00"
+   "to": "2026-12-05 23:00:00"
   },
-  "last_collected_utc": "2026-12-05 22:48:30",
+  "last_collected_utc": "2026-12-05 23:21:53",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -4959,6 +4968,15 @@
     "data_origin": "official",
     "commercial_use_safe": true,
     "known_limitations": "Les jours de congé d'usage (non légaux) ne sont pas inclus."
+   },
+   {
+    "source_id": "meteo_cantons_openmeteo",
+    "description": "Météo horaire modélisée sur les 12 chefs-lieux de canton (Open-Meteo)",
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées."
    },
    {
     "source_id": "meteo_openmeteo_archive_2020",
