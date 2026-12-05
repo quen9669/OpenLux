@@ -520,6 +520,38 @@ url = "https://www.cita.lu/kml/chantiers_futur_PC.kml"
 required_fields = ["work_id", "geometry", "start_time_utc"]
 
 [[sources]]
+id = "roadworks_esch"
+domain = "roadworks"
+description = "Chantiers de la Ville d'Esch-sur-Alzette (fil RSS officiel)"
+semantic_summary = "Rues barrées ou en travaux à Esch-sur-Alzette, avec la période annoncée."
+known_limitations = "Aucune coordonnée publiée (rue dans le titre) ; période lue dans le texte, car les champs de date du flux sont décalés."
+parser = "esch_rss_roadworks"
+cadence_minutes = 360
+sla_minutes = 1440
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://esch.lu/feed/chantier"
+[sources.quality]
+required_fields = ["work_id", "start_time_utc"]
+
+[[sources]]
+id = "regulations_cita"
+domain = "roadworks"
+description = "Réglementations de circulation permanentes (tunnels, ponts, vitesses, dépassement ; Ponts et Chaussées)"
+semantic_summary = "Arrêtés permanents avec tracé, règles (accès, vitesse maximale, interdiction de dépasser) et conditions de véhicule."
+known_limitations = "Régimes permanents, pas des chantiers : table séparée de gold_roadwork_segments. Conditions de véhicule en clair, non interprétées."
+parser = "cita_traffic_regulations"
+cadence_minutes = 1440
+sla_minutes = 4320
+license_spdx = "CC0-1.0"
+data_origin = "official"
+[sources.primary]
+url = "https://cita.lu/info_trafic/datex/trafficregulation36"
+[sources.quality]
+required_fields = ["order_id", "geometry"]
+
+[[sources]]
 id = "fuel_prices_lu"
 domain = "economy"
 description = "Prix moyens mensuels des carburants et de la recharge électrique (Direction générale Énergie)"

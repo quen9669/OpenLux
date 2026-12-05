@@ -5,6 +5,7 @@ Hors-scope : Aucun appel réseau ; le rattachement aux communes et le dédoublon
 
 from __future__ import annotations
 
+import hashlib
 import html
 import itertools
 import json
@@ -90,6 +91,10 @@ def _placemark(pm: ET.Element, kind: str, ns: str) -> dict | None:
         "length_m": _length_m(pts),
         "lat": mid[1],
         "lon": mid[0],
+        "lon_a": pts[0][0],
+        "lat_a": pts[0][1],
+        "lon_b": pts[-1][0],
+        "lat_b": pts[-1][1],
     }
 
 
@@ -105,7 +110,46 @@ def cita_kml_cycle_roadworks(raw: bytes) -> list[dict]:
     return cita_kml_roadworks(raw, kind="cycle")
 
 
+_MOIS = (
+    "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+)
+_FR_DATE = r"(?:\w+ )?(\d{1,2})(?:er)? (\w+) (\d{4})(?: à (\d{1,2})h(\d{2})?)?"
+_FR_PERIOD = re.compile(rf"du {_FR_DATE} au {_FR_DATE}")
+
+
+def _fr_dt(day: str, mois: str, year: str, h: str | None, m: str | None, end: bool) -> str | None:
+    if mois.lower() not in _MOIS:
+        return None
+    hm = f"{h or ('23' if end else '00')}:{m or ('59' if end and not h else '00')}"
+    iso = f"{year}-{_MOIS.index(mois.lower()) + 1:02d}-{int(day):02d} {hm}"
+    return _utc(iso, "%Y-%m-%d %H:%M")
+
+
+def esch_rss_roadworks(raw: bytes) -> list[dict]:
+    """Parse le fil RSS d'Esch-sur-Alzette ; période lue dans le texte (pas de coordonnées)."""
+    out = []
+    for it in ET.fromstring(raw).iter("chantier"):
+        title = it.findtext("title", "").strip()
+        # POURQUOI : les champs chantierStart/End du flux sont décalés (-1 jour, voire -1 mois) par
+        # rapport au texte publié : seule la période écrite dans le texte est reprise.
+        per = _FR_PERIOD.search(it.findtext("description", ""))
+        if not (title and per):
+            continue
+        g = per.groups()
+        out.append(
+            {
+                "work_id": hashlib.sha1(f"{title}|{g[:3]}".encode()).hexdigest()[:12],
+                "name": title[:140],
+                "start_time_utc": _fr_dt(*g[:5], end=False),
+                "end_time_utc": _fr_dt(*g[5:], end=True),
+                "full_closure": "barr" in title.lower(),
+            }
+        )
+    return out
+
+
 ROADWORK_PARSERS: dict[str, Callable[[bytes], list[dict]]] = {
     "cita_kml_roadworks": cita_kml_roadworks,
     "cita_kml_cycle_roadworks": cita_kml_cycle_roadworks,
+    "esch_rss_roadworks": esch_rss_roadworks,
 }

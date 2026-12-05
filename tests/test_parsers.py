@@ -35,6 +35,8 @@ def run(parser: str, fixture: str) -> list[dict]:
         ("vdl_roadworks", "vdl_roadworks_layer5.json", "work_id"),
         ("cita_kml_roadworks", "cita_kml_chantiers.kml", "work_id"),
         ("cita_kml_cycle_roadworks", "cita_kml_chantiers_pc.kml", "work_id"),
+        ("esch_rss_roadworks", "esch_chantiers.rss", "work_id"),
+        ("cita_traffic_regulations", "cita_trafficregulation.xml", "order_id"),
         ("mymaps_routes", "mymaps_bike_routes.json", "route_id"),
         ("holidays_lu_json", "holidays_lu.json", "holiday_date"),
         ("meteoalarm_json", "meteoalarm_lu.json", "alert_id"),
@@ -205,3 +207,27 @@ def test_kml_roadworks_geometry_period_and_closure() -> None:
     assert {r["kind"] for r in run("cita_kml_cycle_roadworks", "cita_kml_chantiers_pc.kml")} == {
         "cycle"
     }
+
+
+def test_esch_period_comes_from_text_not_shifted_rss_fields() -> None:
+    first, second = run("esch_rss_roadworks", "esch_chantiers.rss")
+    assert first["start_time_utc"].startswith("2026-08-24") and second["start_time_utc"].startswith(
+        "2026-11-04"
+    )
+    assert all(r["full_closure"] for r in (first, second))
+
+
+def test_datex_keeps_both_ends_and_vdl_keeps_polygon() -> None:
+    for r in run("datex2_lu", "cita_chantiers.xml"):
+        assert (r["lat_from"] is None) == (r["lat_to"] is None)
+    geo = [r["geometry"] for r in run("vdl_roadworks", "vdl_roadworks_layer1.json")]
+    assert all(json.loads(g)["type"] == "Polygon" for g in geo if g)
+    pts = [r["geometry"] for r in run("vdl_roadworks", "vdl_roadworks_layer5.json")]
+    assert all(json.loads(g)["type"] == "Point" for g in pts if g)
+
+
+def test_regulations_are_not_roadworks() -> None:
+    recs = run("cita_traffic_regulations", "cita_trafficregulation.xml")
+    assert {r["item_type"] for r in recs} == {"tunnel", None}
+    tunnel = next(r for r in recs if r["item_type"] == "tunnel")
+    assert "MaxSpeedLimit" in tunnel["rule_types"] and json.loads(tunnel["geometry"])["coordinates"]
