@@ -1,7 +1,7 @@
 # Catalogue des données OpenLux
 
 > Fichier **généré** par `openlux run` et `openlux publish` à partir de `data/gold/*.parquet`
-> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2026-12-05 06:15 UTC.
+> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2026-12-05 06:47 UTC.
 > Version vivante : `GET /v1/datasets` et le site `/`. Domaines écartés faute de source fiable :
 > [BACKLOG.md](BACKLOG.md#domaines-sans-source-fiable-retirés).
 
@@ -9,7 +9,7 @@
 
 | Table | Titre | Domaine | Lignes | Couverture | Sources | Licences |
 | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
-| `gold_weather_observations` | Météo horaire (station Findel + 12 cantons) | Environnement | 729,306 | 2020-01-01 00:00:00 → 2026-12-05 06:12:00 | `meteo_cantons_openmeteo`, `meteo_findel_meteolux`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent` | CC-BY-4.0, CC0-1.0 |
+| `gold_weather_observations` | Météo horaire (station Findel + 12 cantons) | Environnement | 729,309 | 2020-01-01 00:00:00 → 2026-12-05 06:43:00 | `meteo_cantons_openmeteo`, `meteo_findel_meteolux`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent` | CC-BY-4.0, CC0-1.0 |
 | `gold_air_quality` | Qualité de l'air et pollens (modèle CAMS) | Environnement | 3,790,920 | 2020-01-01 00:00:00 → 2026-12-05 06:00:00 | `air_quality_openmeteo`, `air_quality_openmeteo_2020`, `air_quality_openmeteo_2021`, `air_quality_openmeteo_2022`, `air_quality_openmeteo_2023`, `air_quality_openmeteo_2024`, `air_quality_openmeteo_2025`, `air_quality_openmeteo_recent`, `pollen_openmeteo` | CC-BY-4.0 |
 | `gold_water_levels` | Niveaux d'eau des rivières (15 min) | Environnement | 66,389 | 2026-11-18 17:45:00 → 2026-12-05 05:15:00 | `water_levels_age` | CC0-1.0 |
 | `gold_bathing_water` | Eaux de baignade | Environnement | 15 | 2026-11-30 16:00:15 → 2026-11-30 16:00:15 | `bathing_status_age` | CC0-1.0 |
@@ -17,10 +17,10 @@
 | `gold_traffic_events` | Événements trafic LU et frontaliers | Mobilité | 484 | 2023-03-24 17:30:00 → 2026-12-09 06:00:00 | `traffic_cita_datex2`, `traffic_de_a1`, `traffic_de_a64`, `traffic_de_a8`, `traffic_fr_dir_est`, `traffic_vdl_info` | CC0-1.0, etalab-2.0, unspecified |
 | `gold_roadworks` | Chantiers routiers | Mobilité | 507 | 2020-05-28 22:00:00 → 2027-11-11 14:30:00 | `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_vdl`, `roadworks_vdl_permits` | CC0-1.0 |
 | `gold_transit_disruptions` | Perturbations bus et trains | Mobilité | 115 | 2025-11-16 23:00:00 → 2026-12-05 04:30:00 | `bus_vdl_messages`, `rail_sncb_irail`, `rail_sncf_siri` | CC0-1.0, ODbL-1.0, unspecified |
-| `gold_mobility_veloh` | Disponibilités Vel'oh | Mobilité | 57,443 | 0001-01-01 00:00:00 → 2026-12-05 06:11:52 | `veloh_stations` | unspecified |
-| `gold_mobility_parkings` | Occupation des parkings (Ville) | Mobilité | 12,151 | 2026-11-25 17:47:00 → 2026-12-05 06:12:00 | `parkings_vdl` | CC0-1.0 |
-| `gold_chargy_stations` | Bornes de recharge Chargy | Mobilité | 217,846 | 2026-11-25 17:47:54 → 2026-12-05 06:12:17 | `chargy_stations` | CC0-1.0 |
-| `gold_aviation` | Aéronefs au-dessus du Luxembourg | Mobilité | 1,119 | 2026-11-25 17:47:39 → 2026-12-05 06:12:09 | `aviation_opensky` | unspecified |
+| `gold_mobility_veloh` | Disponibilités Vel'oh | Mobilité | 57,723 | 0001-01-01 00:00:00 → 2026-12-05 06:46:52 | `veloh_stations` | unspecified |
+| `gold_mobility_parkings` | Occupation des parkings (Ville) | Mobilité | 12,209 | 2026-11-25 17:47:00 → 2026-12-05 06:46:00 | `parkings_vdl` | CC0-1.0 |
+| `gold_chargy_stations` | Bornes de recharge Chargy | Mobilité | 218,892 | 2026-11-25 17:47:54 → 2026-12-05 06:47:09 | `chargy_stations` | CC0-1.0 |
+| `gold_aviation` | Aéronefs au-dessus du Luxembourg | Mobilité | 1,122 | 2026-11-25 17:47:39 → 2026-12-05 06:43:48 | `aviation_opensky` | unspecified |
 | `gold_fuel_prices` | Prix mensuels des carburants | Économie | 77 | 2026-01 → 2026-11 | `fuel_prices_lu` | CC0-1.0 |
 | `gold_inflation` | Indice des prix IPCN (STATEC) | Économie | 946 | 1948-01 → 2026-10 | `inflation_ipcn_statec` | CC-BY-4.0 |
 | `gold_statec_series` | Séries statistiques STATEC | Économie | 34,867 | 2026-12-02 21:42:34 → 2026-12-02 21:42:48 | `statec_a3207`, `statec_a4203`, `statec_b1100`, `statec_b1115`, `statec_b2112`, `statec_b2400`, `statec_b3010`, `statec_b3019`, `statec_b3201`, `statec_c1202`, `statec_c1600`, `statec_c5201`, `statec_d6120`, `statec_d6130`, `statec_e2100`, `statec_e2500` | CC-BY-4.0 |
