@@ -1716,7 +1716,7 @@ id = "gtfs_stops_lu"
 domain = "transit"
 description = "Arrêts et gares du réseau de transport public luxembourgeois (GTFS Mobiliteit.lu)"
 semantic_summary = "Arrêts de bus, tram et train avec position, gare parente, quai et accessibilité PMR."
-known_limitations = "Seul stops.txt est lu (horaires exclus) ; accessibilité 0 = inconnue."
+known_limitations = "Seul stops.txt est lu (horaires : gtfs_trips_lu et gtfs_calendar_lu) ; accessibilité 0 = inconnue."
 parser = "gtfs_stops"
 cadence_minutes = 10080
 sla_minutes = 43200
@@ -1728,6 +1728,42 @@ follow = "resources.0.url"
 [sources.quality]
 required_fields = ["stop_id", "stop_name", "lat", "lon"]
 min_rows = 1000
+
+[[sources]]
+id = "gtfs_trips_lu"
+domain = "transit"
+description = "Courses et horaires de passage du réseau de transport public (GTFS Mobiliteit.lu)"
+semantic_summary = "Pour chaque course : ligne, opérateur, destination, sens, service et heures de passage à chaque arrêt."
+known_limitations = "trips, routes, agency et stop_times lus ; shapes, transfers et frequencies exclus. Heures locales GTFS (peuvent dépasser 24:00:00)."
+parser = "gtfs_trips"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/"
+follow = "resources.0.url"
+[sources.quality]
+required_fields = ["feed_start_date", "trip_id", "service_id", "stop_ids"]
+min_rows = 1000
+
+[[sources]]
+id = "gtfs_calendar_lu"
+domain = "transit"
+description = "Calendrier de circulation des services du réseau de transport public (GTFS Mobiliteit.lu)"
+semantic_summary = "Jours de circulation de chaque service : jours de semaine, période de validité, ajouts et suppressions."
+known_limitations = "calendar et calendar_dates lus ; un service n'a de sens qu'avec le fichier (feed_start_date) qui le définit."
+parser = "gtfs_calendar"
+cadence_minutes = 10080
+sla_minutes = 43200
+license_spdx = "CC-BY-4.0"
+data_origin = "official"
+[sources.primary]
+url = "https://data.public.lu/api/1/datasets/5a2a58b9111e9b7f34fc6606/"
+follow = "resources.0.url"
+[sources.quality]
+required_fields = ["feed_start_date", "service_id"]
+min_rows = 10
 
 [[sources]]
 id = "traffic_flow_cita_a1"

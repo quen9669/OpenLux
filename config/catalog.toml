@@ -352,7 +352,7 @@ columns.expires_at_utc = ["Expiration", "UTC"]
 title = "Arrêts de transport public (GTFS)"
 domain = "Mobilité"
 standards = ["GTFS", "GeoJSON (EPSG:4326)"]
-description = "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel."
+description = "Arrêts et gares du réseau national de transport public, extraits du GTFS officiel. Historisé (SCD2) : un changement de nom ou de position crée une nouvelle version ; la version en vigueur d'un stop_id est celle collectée le plus récemment."
 themes = ["TRAN"]
 hvd = "mobility"
 columns.stop_id = ["Identifiant GTFS de l'arrêt", ""]
@@ -361,6 +361,37 @@ columns.location_type = ["Type GTFS : 0 arrêt, 1 station", ""]
 columns.parent_station = ["Station parente GTFS", ""]
 columns.wheelchair_boarding = ["Accessibilité fauteuil GTFS : 0 inconnu, 1 oui, 2 non", ""]
 columns.platform_code = ["Quai", ""]
+
+[tables.gold_transit_stop_times]
+title = "Horaires de passage du transport public (GTFS)"
+domain = "Mobilité"
+standards = ["GTFS"]
+description = "Chaque passage d'une course à un arrêt : ligne, opérateur, destination, sens et heures, extraits du GTFS officiel hebdomadaire. Croiser service_id et feed_start_date avec le calendrier de circulation pour connaître les jours."
+themes = ["TRAN"]
+hvd = "mobility"
+columns.feed_start_date = ["Début de validité du fichier GTFS (identifie la version des horaires)", ""]
+columns.trip_id = ["Identifiant GTFS de la course (propre au fichier)", ""]
+columns.service_id = ["Service GTFS (jours de circulation, propre au fichier)", ""]
+columns.route_short_name = ["Ligne", ""]
+columns.route_type = ["Mode GTFS : 0 tram, 2 train, 3 bus", ""]
+columns.agency_name = ["Opérateur", ""]
+columns.trip_headsign = ["Destination affichée", ""]
+columns.direction_id = ["Sens GTFS : 0 aller, 1 retour", ""]
+columns.stop_sequence = ["Rang du passage dans la course (à partir de 1)", ""]
+columns.stop_id = ["Identifiant GTFS de l'arrêt (nom et position : gold_transit_stops)", ""]
+columns.arrival_time = ["Heure d'arrivée locale HH:MM:SS (peut dépasser 24:00:00)", "Europe/Luxembourg"]
+columns.departure_time = ["Heure de départ locale HH:MM:SS (peut dépasser 24:00:00)", "Europe/Luxembourg"]
+
+[tables.gold_transit_service_dates]
+title = "Calendrier de circulation du transport public (GTFS)"
+domain = "Mobilité"
+standards = ["GTFS"]
+description = "Jours où chaque service GTFS circule, exceptions (fériés, vacances) appliquées. Se joint aux horaires de passage par feed_start_date et service_id."
+themes = ["TRAN"]
+hvd = "mobility"
+columns.feed_start_date = ["Début de validité du fichier GTFS", ""]
+columns.service_id = ["Service GTFS (propre au fichier)", ""]
+columns.service_date = ["Jour de circulation", ""]
 
 [tables.gold_traffic_flow]
 title = "Trafic mesuré horaire sur autoroutes"

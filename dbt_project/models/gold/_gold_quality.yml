@@ -299,6 +299,18 @@ models:
         data_tests:
           - not_null:
               config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_transit_stop_times
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
+  - name: gold_transit_service_dates
+    columns:
+      - name: source_id
+        data_tests:
+          - not_null:
+              config: {severity: warn}  # provenance : licence et Trust Score
   - name: gold_udata_inventory
     columns:
       - name: source_id

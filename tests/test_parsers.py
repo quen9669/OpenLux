@@ -43,6 +43,8 @@ def run(parser: str, fixture: str) -> list[dict]:
         ("lu_alert_cap", "lu_alert_cap.xml", "alert_id"),
         ("cita_trafficstatus", "cita_trafficstatus.xml", "site_id"),
         ("gtfs_stops", "gtfs_stops.zip", "stop_id"),
+        ("gtfs_trips", "gtfs_mini.zip", "trip_id"),
+        ("gtfs_calendar", "gtfs_mini.zip", "service_id"),
         ("udata_datasets", "udata_datasets.json", "dataset_id"),
         ("lustat_series", "lustat_b1100.csv", "series_key"),
         ("fuel_prices_csv", "fuel_prices.csv", "energy_type"),
@@ -184,3 +186,19 @@ def test_opderschmelz_local_time_status_and_festival_range() -> None:
         "2027-03-11T00:00:00+00:00",
         "2027-03-14T00:00:00+00:00",
     )
+
+
+def test_gtfs_trips_ordered_passages_and_feed_id() -> None:
+    trips = run("gtfs_trips", "gtfs_mini.zip")
+    tram = next(t for t in trips if t["route_short_name"] == "T1")
+    # stop_times.txt du fixture est inversé : les passages doivent revenir dans l'ordre de la course
+    assert tram["departure_times"] == sorted(tram["departure_times"], key=lambda h: h.zfill(8))
+    assert len(tram["stop_ids"]) == len(tram["arrival_times"]) == len(tram["departure_times"]) > 1
+    assert {t["feed_start_date"] for t in trips} == {"20261202"}
+    assert tram["route_type"] == 0 and tram["direction_id"] in (0, 1)
+
+
+def test_gtfs_calendar_keeps_exceptions() -> None:
+    cal = {c["service_id"]: c for c in run("gtfs_calendar", "gtfs_mini.zip")}
+    # service 1 : aucun jour régulier, circule seulement aux dates ajoutées
+    assert cal["1"]["weekdays"] == "0000000" and cal["1"]["added_dates"]
