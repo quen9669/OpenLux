@@ -81,11 +81,11 @@ de la commune actuelle. Les codes canton STATEC passent par `ref_cantons_statec.
 | `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/datasets/{id}`, `/v1/data`, `/v1/exports`, `/v1/status`, `/catalog.jsonld`, `/datapackage.json`) et 4 outils MCP. |
 | `api/web.py` | Politique HTTP (CORS lecture seule, ETag/Last-Modified/Cache-Control, 304), métadonnées OpenAPI, `/robots.txt`, `/sitemap.xml` et `/feed.xml` (Atom). |
 
-## 5. Tables Gold (25)
+## 5. Tables Gold (26)
 
 Environnement : `gold_weather_observations`, `gold_air_quality` (+ pollens), `gold_water_levels`,
 `gold_bathing_water`, `gold_weather_warnings`. Mobilité : `gold_traffic_events` (LU, FR, DE),
-`gold_roadworks`, `gold_transit_disruptions`, `gold_mobility_veloh`, `gold_mobility_parkings`,
+`gold_roadworks`, `gold_roadwork_segments` (tronçons : tracé GeoJSON, période, restriction), `gold_transit_disruptions`, `gold_mobility_veloh`, `gold_mobility_parkings`,
 `gold_chargy_stations`, `gold_aviation`, `gold_transit_stops` (GTFS), `gold_traffic_flow` (trafic mesuré Cita, moyenne horaire, avec `source_id` et commune/canton). Vie civique : `gold_lu_alerts` (LU-Alert). Économie : `gold_fuel_prices`, `gold_inflation`, `gold_statec_series` (16 séries STATEC en format long),
 `gold_electricity_spot`, `gold_unemployment`. Logement : `gold_building_permits`, `gold_housing_prices`.
 Catalogue : `gold_udata_inventory` (3 224 jeux data.public.lu). Calendrier : `gold_holidays`. Territoire : `gold_equipment`, `gold_geoportail_features` (7 collections OGC API Features, parser `ogc_features`). Vie civique : `gold_petitions`.

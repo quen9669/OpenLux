@@ -4,6 +4,7 @@ Chaque test vérifie une règle de fiabilité : aucune valeur inventée, filtres
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -32,6 +33,8 @@ def run(parser: str, fixture: str) -> list[dict]:
         ("chargy_kml", "chargy.kml", "site_name"),
         ("vdl_roadworks", "vdl_roadworks_layer1.json", "work_id"),
         ("vdl_roadworks", "vdl_roadworks_layer5.json", "work_id"),
+        ("cita_kml_roadworks", "cita_kml_chantiers.kml", "work_id"),
+        ("cita_kml_cycle_roadworks", "cita_kml_chantiers_pc.kml", "work_id"),
         ("mymaps_routes", "mymaps_bike_routes.json", "route_id"),
         ("holidays_lu_json", "holidays_lu.json", "holiday_date"),
         ("meteoalarm_json", "meteoalarm_lu.json", "alert_id"),
@@ -184,3 +187,21 @@ def test_opderschmelz_local_time_status_and_festival_range() -> None:
         "2027-03-11T00:00:00+00:00",
         "2027-03-14T00:00:00+00:00",
     )
+
+
+def test_kml_roadworks_geometry_period_and_closure() -> None:
+    recs = run("cita_kml_roadworks", "cita_kml_chantiers.kml")
+    assert all(r["kind"] == "road" and r["length_m"] > 0 for r in recs)
+    for r in recs:
+        line = json.loads(r["geometry"])
+        assert line["type"] == "LineString" and len(line["coordinates"]) >= 2
+        assert all(
+            len(p) == 2 and 5.7 < p[0] < 6.6 and 49.4 < p[1] < 50.2 for p in line["coordinates"]
+        )
+        assert r["start_time_utc"] <= r["end_time_utc"]
+    one_day = next(r for r in recs if r["start_time_utc"][:10] == "2026-12-05")
+    assert one_day["end_time_utc"][:10] == "2026-12-05" and one_day["full_closure"]
+    assert any(r["period_note"] for r in recs)
+    assert {r["kind"] for r in run("cita_kml_cycle_roadworks", "cita_kml_chantiers_pc.kml")} == {
+        "cycle"
+    }
