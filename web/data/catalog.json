@@ -9,13 +9,13 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 729274,
+  "row_count": 729288,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-05 04:44:00"
+   "to": "2026-12-05 05:10:00"
   },
-  "last_collected_utc": "2026-12-05 04:44:21",
+  "last_collected_utc": "2026-12-05 05:10:48",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -236,11 +236,11 @@
   ],
   "hvd": "environment",
   "frequency": "HOURLY",
-  "row_count": 3790680,
+  "row_count": 3790800,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-05 04:00:00"
+   "to": "2026-12-05 05:00:00"
   },
   "last_collected_utc": "2026-12-05 02:13:52",
   "standards": [
@@ -1204,13 +1204,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 56743,
+  "row_count": 56883,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-05 04:46:52"
+   "to": "2026-12-05 05:02:52"
   },
-  "last_collected_utc": "2026-12-05 04:47:48",
+  "last_collected_utc": "2026-12-05 05:03:46",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1354,13 +1354,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 12006,
+  "row_count": 12035,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-05 04:46:00"
+   "to": "2026-12-05 05:02:00"
   },
-  "last_collected_utc": "2026-12-05 04:47:48",
+  "last_collected_utc": "2026-12-05 05:03:46",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1503,13 +1503,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 215231,
+  "row_count": 215754,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-05 04:47:48"
+   "to": "2026-12-05 05:03:46"
   },
-  "last_collected_utc": "2026-12-05 04:47:48",
+  "last_collected_utc": "2026-12-05 05:03:46",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -3006,13 +3006,13 @@
   ],
   "hvd": "mobility",
   "frequency": "UPDATE_CONT",
-  "row_count": 13843,
+  "row_count": 13960,
   "time_column": "hour_utc",
   "coverage": {
    "from": "2026-12-02 21:00:00",
-   "to": "2026-12-05 04:00:00"
+   "to": "2026-12-05 05:00:00"
   },
-  "last_collected_utc": "2026-12-05 04:47:49",
+  "last_collected_utc": "2026-12-05 05:07:26",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
