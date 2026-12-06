@@ -9,13 +9,13 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 729960,
+  "row_count": 729974,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-06 20:57:00"
+   "to": "2026-12-06 21:26:00"
   },
-  "last_collected_utc": "2026-12-06 20:57:23",
+  "last_collected_utc": "2026-12-06 21:27:05",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -235,14 +235,14 @@
    "HEAL"
   ],
   "hvd": "environment",
-  "frequency": "HOURLY",
-  "row_count": 3795480,
+  "frequency": "DAILY",
+  "row_count": 3795600,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-06 20:00:00"
+   "to": "2026-12-06 21:00:00"
   },
-  "last_collected_utc": "2026-12-06 12:24:07",
+  "last_collected_utc": "2026-12-06 21:01:55",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -345,15 +345,6 @@
    }
   ],
   "sources": [
-   {
-    "source_id": "air_quality_openmeteo",
-    "description": "Qualité de l'air horaire modélisée (CAMS) sur les 12 chefs-lieux de canton",
-    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
-    "license_spdx": "CC-BY-4.0",
-    "data_origin": "model",
-    "commercial_use_safe": true,
-    "known_limitations": "Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025."
-   },
    {
     "source_id": "air_quality_openmeteo_2020",
     "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020",
@@ -740,13 +731,13 @@
   ],
   "hvd": "mobility",
   "frequency": "UPDATE_CONT",
-  "row_count": 550,
+  "row_count": 551,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
    "to": "2026-12-09 06:00:00"
   },
-  "last_collected_utc": "2026-12-06 20:30:24",
+  "last_collected_utc": "2026-12-06 21:27:05",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -1646,13 +1637,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 76340,
+  "row_count": 76620,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-06 20:47:41"
+   "to": "2026-12-06 21:26:41"
   },
-  "last_collected_utc": "2026-12-06 20:48:36",
+  "last_collected_utc": "2026-12-06 21:27:07",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1796,13 +1787,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 16066,
+  "row_count": 16124,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-06 20:48:00"
+   "to": "2026-12-06 21:26:01"
   },
-  "last_collected_utc": "2026-12-06 20:48:36",
+  "last_collected_utc": "2026-12-06 21:27:07",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1945,13 +1936,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 288451,
+  "row_count": 289497,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-06 20:48:36"
+   "to": "2026-12-06 21:27:08"
   },
-  "last_collected_utc": "2026-12-06 20:48:36",
+  "last_collected_utc": "2026-12-06 21:27:08",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2063,13 +2054,13 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
-  "row_count": 1509,
+  "row_count": 1518,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-06 20:48:20"
+   "to": "2026-12-06 21:20:39"
   },
-  "last_collected_utc": "2026-12-06 20:48:37",
+  "last_collected_utc": "2026-12-06 21:20:40",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -3636,13 +3627,13 @@
   ],
   "hvd": "mobility",
   "frequency": "UPDATE_CONT",
-  "row_count": 23803,
+  "row_count": 24052,
   "time_column": "hour_utc",
   "coverage": {
    "from": "2026-12-02 21:00:00",
-   "to": "2026-12-06 20:00:00"
+   "to": "2026-12-06 21:00:00"
   },
-  "last_collected_utc": "2026-12-06 20:48:38",
+  "last_collected_utc": "2026-12-06 21:27:09",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -4181,13 +4172,13 @@
   ],
   "hvd": null,
   "frequency": "DAILY",
-  "row_count": 4490,
+  "row_count": 4493,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-06 15:13:52",
+  "last_collected_utc": "2026-12-06 21:15:35",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -4434,13 +4425,13 @@
   ],
   "hvd": null,
   "frequency": "DAILY",
-  "row_count": 3437,
+  "row_count": 3440,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-04-16 18:00:00"
   },
-  "last_collected_utc": "2026-12-06 15:13:52",
+  "last_collected_utc": "2026-12-06 21:15:35",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -4906,15 +4897,6 @@
    }
   ],
   "sources": [
-   {
-    "source_id": "air_quality_openmeteo",
-    "description": "Qualité de l'air horaire modélisée (CAMS) sur les 12 chefs-lieux de canton",
-    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
-    "license_spdx": "CC-BY-4.0",
-    "data_origin": "model",
-    "commercial_use_safe": true,
-    "known_limitations": "Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025."
-   },
    {
     "source_id": "air_quality_openmeteo_2020",
     "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020",
