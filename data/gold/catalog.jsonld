@@ -92,7 +92,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "6965714",
+            "@value": "6965387",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -228,7 +228,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "9965197",
+            "@value": "9969549",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -709,7 +709,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "28130",
+            "@value": "28136",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -837,7 +837,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "26166",
+            "@value": "26124",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -963,7 +963,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "152371",
+            "@value": "152264",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1022,7 +1022,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-05",
+        "@value": "2026-12-06",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -1303,7 +1303,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "343385",
+            "@value": "344717",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1418,7 +1418,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "38920",
+            "@value": "39085",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1531,7 +1531,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "137301",
+            "@value": "137283",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2881,7 +2881,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "3494737",
+            "@value": "3488792",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3082,7 +3082,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "115517",
+            "@value": "116728",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3608,7 +3608,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "290624",
+            "@value": "290685",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3721,7 +3721,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "55930",
+            "@value": "55919",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3810,7 +3810,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "13343",
+            "@value": "13476",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3844,7 +3844,7 @@
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-09-10",
-        "dcat:endDate": "2026-12-05"
+        "dcat:endDate": "2026-12-06"
       }
     }
   ],
