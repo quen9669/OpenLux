@@ -9,13 +9,13 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 730389,
+  "row_count": 730392,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-07 22:00:00"
+   "to": "2026-12-07 22:37:00"
   },
-  "last_collected_utc": "2026-12-07 22:03:56",
+  "last_collected_utc": "2026-12-07 22:41:53",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -142,6 +142,15 @@
    }
   ],
   "sources": [
+   {
+    "source_id": "meteo_cantons_openmeteo",
+    "description": "Météo horaire modélisée sur les 12 chefs-lieux de canton (Open-Meteo)",
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées."
+   },
    {
     "source_id": "meteo_findel_meteolux",
     "description": "Observation officielle MeteoLux à la station Luxembourg-Findel (ELLX)",
@@ -420,13 +429,13 @@
   ],
   "hvd": "environment",
   "frequency": "HOURLY",
-  "row_count": 77175,
+  "row_count": 77339,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-18 17:45:00",
-   "to": "2026-12-07 21:30:00"
+   "to": "2026-12-07 22:30:00"
   },
-  "last_collected_utc": "2026-12-07 21:38:34",
+  "last_collected_utc": "2026-12-07 22:41:55",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1628,13 +1637,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 88516,
+  "row_count": 88796,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-07 22:08:41"
+   "to": "2026-12-07 22:41:41"
   },
-  "last_collected_utc": "2026-12-07 22:08:54",
+  "last_collected_utc": "2026-12-07 22:42:02",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1778,13 +1787,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 18589,
+  "row_count": 18647,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-07 22:08:00"
+   "to": "2026-12-07 22:40:00"
   },
-  "last_collected_utc": "2026-12-07 22:08:54",
+  "last_collected_utc": "2026-12-07 22:42:03",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1927,13 +1936,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 333952,
+  "row_count": 334998,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-07 22:08:54"
+   "to": "2026-12-07 22:42:03"
   },
-  "last_collected_utc": "2026-12-07 22:08:54",
+  "last_collected_utc": "2026-12-07 22:42:03",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2045,13 +2054,13 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
-  "row_count": 1754,
+  "row_count": 1760,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-07 22:08:47"
+   "to": "2026-12-07 22:41:58"
   },
-  "last_collected_utc": "2026-12-07 22:08:54",
+  "last_collected_utc": "2026-12-07 22:42:04",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -3624,7 +3633,7 @@
    "from": "2026-12-02 21:00:00",
    "to": "2026-12-07 22:00:00"
   },
-  "last_collected_utc": "2026-12-07 22:08:57",
+  "last_collected_utc": "2026-12-07 22:42:07",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -4717,7 +4726,7 @@
    "from": "2012-10-02 07:00:00",
    "to": "2026-11-10 08:00:00"
   },
-  "last_collected_utc": "2026-12-07 21:38:36",
+  "last_collected_utc": "2026-12-07 22:42:04",
   "standards": [
    "RSS 2.0"
   ],
@@ -4959,6 +4968,15 @@
     "data_origin": "official",
     "commercial_use_safe": true,
     "known_limitations": "Les jours de congé d'usage (non légaux) ne sont pas inclus."
+   },
+   {
+    "source_id": "meteo_cantons_openmeteo",
+    "description": "Météo horaire modélisée sur les 12 chefs-lieux de canton (Open-Meteo)",
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "license_spdx": "CC-BY-4.0",
+    "data_origin": "model",
+    "commercial_use_safe": true,
+    "known_limitations": "Données de modèle (point de grille), pas des mesures de station ; heures sans valeur ignorées."
    },
    {
     "source_id": "meteo_openmeteo_archive_2020",
