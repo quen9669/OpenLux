@@ -4,25 +4,25 @@
 
 | Domaine | Source ID | État | Trust Score | Source Active | Lignes | Dernier contrôle (UTC) | Dernière mutation (UTC) | Licence |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- | :--- |
-| *weather* | `meteo_findel_meteolux` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-07T15:38:26.000720+00:00 | 2026-12-07T15:38:26.000720+00:00 | `CC0-1.0` |
+| *weather* | `meteo_findel_meteolux` | 🟢 `GOOD` | 100.0 | primary | 1 | 2026-12-07T15:49:41.452486+00:00 | 2026-12-07T15:49:41.452486+00:00 | `CC0-1.0` |
 | *weather* | `meteo_cantons_openmeteo` | 🟢 `GOOD` | 100.0 | primary | 2304 | 2026-12-07T15:21:54.515599+00:00 | 2026-12-07T15:21:54.515599+00:00 | `CC-BY-4.0` |
 | *air_quality* | `air_quality_openmeteo` | 🟢 `GOOD` | 100.0 | primary | 11520 | 2026-12-07T15:26:56.350833+00:00 | 2026-12-07T12:18:28.333019+00:00 | `CC-BY-4.0` |
 | *air_quality* | `pollen_openmeteo` | 🟢 `GOOD` | 100.0 | primary | 11520 | 2026-12-07T14:54:13.775192+00:00 | 2026-12-07T02:41:34.129988+00:00 | `CC-BY-4.0` |
 | *water_levels* | `water_levels_age` | 🟢 `GOOD` | 100.0 | primary | 28165 | 2026-12-07T15:26:58.166349+00:00 | 2026-12-07T15:26:58.166349+00:00 | `CC0-1.0` |
 | *bathing_water* | `bathing_status_age` | 🟢 `GOOD` | 100.0 | primary | 15 | 2026-12-07T04:26:53.855844+00:00 | 2026-11-30T16:00:15.484516+00:00 | `CC0-1.0` |
 | *bathing_water* | `bathing_quality_age` | 🟢 `GOOD` | 100.0 | primary | 15 | 2026-12-06T16:09:26.904584+00:00 | 2026-11-30T16:00:15.631785+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_cita_datex2` | 🟢 `GOOD` | 100.0 | primary | 27 | 2026-12-07T15:32:31.667082+00:00 | 2026-12-07T15:32:31.667082+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_cita_datex2` | 🟢 `GOOD` | 100.0 | primary | 27 | 2026-12-07T15:49:41.938824+00:00 | 2026-12-07T15:32:31.667082+00:00 | `CC0-1.0` |
 | *traffic* | `traffic_vdl_info` | 🟢 `GOOD` | 100.0 | primary | 30 | 2026-12-07T15:27:00.722354+00:00 | 2026-12-06T23:49:38.537558+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_fr_dir_est` | 🟢 `GOOD` | 100.0 | primary | 3 | 2026-12-07T15:27:01.208561+00:00 | 2026-12-07T15:27:01.208561+00:00 | `etalab-2.0` |
-| *traffic* | `traffic_de_a1` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-07T15:32:32.830624+00:00 | 2026-12-05T22:48:27.064955+00:00 | `unspecified` |
-| *traffic* | `traffic_de_a8` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-07T15:32:33.015023+00:00 | 2026-12-05T19:55:45.872524+00:00 | `unspecified` |
-| *traffic* | `traffic_de_a64` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-07T15:32:33.162109+00:00 | 2026-11-30T17:40:14.929993+00:00 | `unspecified` |
-| *transit* | `rail_sncf_siri` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-07T15:32:33.320276+00:00 | 2026-12-07T15:32:33.320276+00:00 | `ODbL-1.0` |
+| *traffic* | `traffic_fr_dir_est` | 🟢 `GOOD` | 100.0 | primary | 3 | 2026-12-07T15:59:23.727057+00:00 | 2026-12-07T15:27:01.208561+00:00 | `etalab-2.0` |
+| *traffic* | `traffic_de_a1` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-07T15:49:42.242352+00:00 | 2026-12-05T22:48:27.064955+00:00 | `unspecified` |
+| *traffic* | `traffic_de_a8` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-07T15:49:42.425923+00:00 | 2026-12-05T19:55:45.872524+00:00 | `unspecified` |
+| *traffic* | `traffic_de_a64` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-07T15:49:42.625134+00:00 | 2026-11-30T17:40:14.929993+00:00 | `unspecified` |
+| *transit* | `rail_sncf_siri` | 🟢 `GOOD` | 100.0 | primary | 0 | 2026-12-07T15:49:42.903051+00:00 | 2026-12-07T15:32:33.320276+00:00 | `ODbL-1.0` |
 | *transit* | `rail_sncb_irail` | 🟢 `GOOD` | 100.0 | primary | 2 | 2026-12-07T15:38:26.307126+00:00 | 2026-12-07T15:38:26.307126+00:00 | `unspecified` |
 | *transit* | `bus_vdl_messages` | 🟢 `GOOD` | 100.0 | primary | 6 | 2026-12-07T15:38:26.691926+00:00 | 2026-12-06T16:05:12.749112+00:00 | `CC0-1.0` |
-| *mobility_veloh* | `veloh_stations` | 🟢 `GOOD` | 100.0 | primary | 140 | 2026-12-07T15:32:35.121138+00:00 | 2026-12-07T15:32:35.121138+00:00 | `unspecified` |
-| *mobility_parkings* | `parkings_vdl` | 🟢 `GOOD` | 100.0 | primary | 29 | 2026-12-07T15:32:35.442304+00:00 | 2026-12-07T15:32:35.442304+00:00 | `CC0-1.0` |
-| *mobility_charging* | `chargy_stations` | 🟢 `GOOD` | 100.0 | primary | 523 | 2026-12-07T15:32:35.758351+00:00 | 2026-12-07T15:32:35.758351+00:00 | `CC0-1.0` |
+| *mobility_veloh* | `veloh_stations` | 🟢 `GOOD` | 100.0 | primary | 140 | 2026-12-07T15:49:46.639915+00:00 | 2026-12-07T15:49:46.639915+00:00 | `unspecified` |
+| *mobility_parkings* | `parkings_vdl` | 🟢 `GOOD` | 100.0 | primary | 29 | 2026-12-07T15:49:46.825562+00:00 | 2026-12-07T15:49:46.825562+00:00 | `CC0-1.0` |
+| *mobility_charging* | `chargy_stations` | 🟢 `GOOD` | 100.0 | primary | 523 | 2026-12-07T15:49:47.031455+00:00 | 2026-12-07T15:49:47.031455+00:00 | `CC0-1.0` |
 | *aviation* | `aviation_opensky` | 🟢 `GOOD` | 100.0 | primary | 3 | 2026-12-07T15:38:27.043335+00:00 | 2026-12-07T15:38:27.043335+00:00 | `unspecified` |
 | *roadworks* | `roadworks_cita_current` | 🟢 `GOOD` | 100.0 | primary | 208 | 2026-12-07T11:00:26.397610+00:00 | 2026-12-07T11:00:26.397610+00:00 | `CC0-1.0` |
 | *roadworks* | `roadworks_cita_planned` | 🟢 `GOOD` | 100.0 | primary | 96 | 2026-12-07T04:26:54.751520+00:00 | 2026-12-07T04:26:54.751520+00:00 | `CC0-1.0` |
@@ -107,13 +107,13 @@
 | *transit* | `gtfs_stops_lu` | 🟢 `GOOD` | 100.0 | primary | 2805 | 2026-12-02T21:43:11.567929+00:00 | 2026-12-02T21:43:11.567929+00:00 | `CC-BY-4.0` |
 | *transit* | `gtfs_trips_lu` | 🟢 `GOOD` | 100.0 | primary | 35524 | 2026-12-05T13:22:52.988264+00:00 | 2026-12-05T13:22:52.988264+00:00 | `CC-BY-4.0` |
 | *transit* | `gtfs_calendar_lu` | 🟢 `GOOD` | 100.0 | primary | 543 | 2026-12-05T13:23:12.246899+00:00 | 2026-12-05T13:23:12.246899+00:00 | `CC-BY-4.0` |
-| *traffic* | `traffic_flow_cita_a1` | 🟢 `GOOD` | 100.0 | primary | 40 | 2026-12-07T15:32:36.728197+00:00 | 2026-12-07T15:32:36.728197+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_flow_cita_a3` | 🟢 `GOOD` | 100.0 | primary | 31 | 2026-12-07T15:32:37.261185+00:00 | 2026-12-07T15:32:37.261185+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_flow_cita_a4` | 🟢 `GOOD` | 100.0 | primary | 25 | 2026-12-07T15:32:37.652000+00:00 | 2026-12-07T15:32:37.652000+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_flow_cita_a6` | 🟢 `GOOD` | 100.0 | primary | 36 | 2026-12-07T15:32:37.835248+00:00 | 2026-12-07T15:32:37.835248+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_flow_cita_a7` | 🟢 `GOOD` | 100.0 | primary | 48 | 2026-12-07T15:32:38.547295+00:00 | 2026-12-07T15:32:38.547295+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_flow_cita_a13` | 🟢 `GOOD` | 100.0 | primary | 51 | 2026-12-07T15:32:38.735928+00:00 | 2026-12-07T15:32:38.735928+00:00 | `CC0-1.0` |
-| *traffic* | `traffic_flow_cita_b40` | 🟢 `GOOD` | 100.0 | primary | 18 | 2026-12-07T15:32:38.996355+00:00 | 2026-12-07T15:32:38.996355+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_flow_cita_a1` | 🟢 `GOOD` | 100.0 | primary | 40 | 2026-12-07T15:49:47.373405+00:00 | 2026-12-07T15:49:47.373405+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_flow_cita_a3` | 🟢 `GOOD` | 100.0 | primary | 31 | 2026-12-07T15:49:47.804903+00:00 | 2026-12-07T15:49:47.804903+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_flow_cita_a4` | 🟢 `GOOD` | 100.0 | primary | 25 | 2026-12-07T15:49:48.108282+00:00 | 2026-12-07T15:49:48.108282+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_flow_cita_a6` | 🟢 `GOOD` | 100.0 | primary | 36 | 2026-12-07T15:49:48.356319+00:00 | 2026-12-07T15:49:48.356319+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_flow_cita_a7` | 🟢 `GOOD` | 100.0 | primary | 48 | 2026-12-07T15:49:48.547139+00:00 | 2026-12-07T15:49:48.547139+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_flow_cita_a13` | 🟢 `GOOD` | 100.0 | primary | 51 | 2026-12-07T15:49:48.972333+00:00 | 2026-12-07T15:49:48.972333+00:00 | `CC0-1.0` |
+| *traffic* | `traffic_flow_cita_b40` | 🟢 `GOOD` | 100.0 | primary | 18 | 2026-12-07T15:49:49.219327+00:00 | 2026-12-07T15:49:49.219327+00:00 | `CC0-1.0` |
 | *catalog* | `udata_inventory_p1` | 🟢 `GOOD` | 100.0 | primary | 1000 | 2026-12-02T21:43:14.150931+00:00 | 2026-12-02T21:43:14.150931+00:00 | `CC0-1.0` |
 | *catalog* | `udata_inventory_p2` | 🟢 `GOOD` | 100.0 | primary | 1000 | 2026-12-02T21:43:24.766328+00:00 | 2026-12-02T21:43:24.766328+00:00 | `CC0-1.0` |
 | *catalog* | `udata_inventory_p3` | 🟢 `GOOD` | 100.0 | primary | 1000 | 2026-12-02T21:43:35.146675+00:00 | 2026-12-02T21:43:35.146675+00:00 | `CC0-1.0` |
