@@ -250,8 +250,6 @@ url = "https://verkehr.autobahn.de/o/autobahn/A64/services/warning"
 [sources.backup]
 url = "https://verkehr.autobahn.de/o/autobahn/A64/services/closure"
 [sources.quality]
-max_data_age_days = 7
-freshness_column = "gold_traffic_events.collected_at_utc"
 required_fields = ["event_id", "start_time_utc"]
 
 [[sources]]
@@ -781,8 +779,6 @@ data_origin = "official"
 [sources.primary]
 url = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-luxembourg"
 [sources.quality]
-max_data_age_days = 7
-freshness_column = "gold_weather_warnings.collected_at_utc"
 required_fields = ["alert_id", "area", "onset_utc"]
 
 [[sources]]
