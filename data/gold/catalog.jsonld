@@ -92,7 +92,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "6978032",
+            "@value": "6977894",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -203,7 +203,7 @@
       },
       "dct:provenance": {
         "@type": "dct:ProvenanceStatement",
-        "rdfs:label": "Sources : air_quality_openmeteo_2020 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2021 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2022 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2023 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2024 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2025 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_recent (https://air-quality-api.open-meteo.com/v1/air-quality), pollen_openmeteo (https://air-quality-api.open-meteo.com/v1/air-quality)"
+        "rdfs:label": "Sources : air_quality_openmeteo (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2020 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2021 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2022 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2023 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2024 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2025 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_recent (https://air-quality-api.open-meteo.com/v1/air-quality), pollen_openmeteo (https://air-quality-api.open-meteo.com/v1/air-quality)"
       },
       "dcat:distribution": [
         {
@@ -228,7 +228,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "9990034",
+            "@value": "9989249",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -284,7 +284,7 @@
         }
       ],
       "dct:accrualPeriodicity": {
-        "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+        "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
       },
       "dct:modified": {
         "@value": "2026-12-09",
@@ -709,7 +709,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "34891",
+            "@value": "34895",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -837,7 +837,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "27646",
+            "@value": "27613",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -963,7 +963,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "164503",
+            "@value": "164336",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1303,7 +1303,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "512587",
+            "@value": "513471",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1418,7 +1418,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "54789",
+            "@value": "54835",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1531,7 +1531,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "186929",
+            "@value": "187047",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2881,7 +2881,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "3503628",
+            "@value": "3507694",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3082,7 +3082,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "212756",
+            "@value": "212749",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3608,7 +3608,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "300980",
+            "@value": "301089",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3721,7 +3721,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "55930",
+            "@value": "55934",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3753,7 +3753,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
       },
       "dct:modified": {
-        "@value": "2026-12-08",
+        "@value": "2026-12-09",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -3787,7 +3787,7 @@
       },
       "dct:provenance": {
         "@type": "dct:ProvenanceStatement",
-        "rdfs:label": "Sources : air_quality_openmeteo_2020 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2021 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2022 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2023 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2024 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2025 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_recent (https://air-quality-api.open-meteo.com/v1/air-quality), holidays_lu (https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335), meteo_cantons_openmeteo (https://api.open-meteo.com/v1/forecast), meteo_openmeteo_archive_2020 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2021 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2022 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2023 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2024 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2025 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_recent (https://archive-api.open-meteo.com/v1/archive), roadworks_cita_current (https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml), roadworks_cita_planned (https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml), roadworks_vdl (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query), roadworks_vdl_permits (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query), school_holidays_lu (https://openholidaysapi.org/SchoolHolidays), traffic_cita_datex2 (https://www.cita.lu/info_trafic/datex/situationrecord), traffic_vdl_info (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/0/query)"
+        "rdfs:label": "Sources : air_quality_openmeteo (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2020 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2021 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2022 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2023 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2024 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_2025 (https://air-quality-api.open-meteo.com/v1/air-quality), air_quality_openmeteo_recent (https://air-quality-api.open-meteo.com/v1/air-quality), holidays_lu (https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335), meteo_cantons_openmeteo (https://api.open-meteo.com/v1/forecast), meteo_openmeteo_archive_2020 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2021 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2022 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2023 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2024 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_2025 (https://archive-api.open-meteo.com/v1/archive), meteo_openmeteo_archive_recent (https://archive-api.open-meteo.com/v1/archive), roadworks_cita_current (https://www.cita.lu/info_trafic/datex/chantierActuelDatex.xml), roadworks_cita_planned (https://www.cita.lu/info_trafic/datex/chantierFuturDatex.xml), roadworks_vdl (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/1/query), roadworks_vdl_permits (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/5/query), school_holidays_lu (https://openholidaysapi.org/SchoolHolidays), traffic_cita_datex2 (https://www.cita.lu/info_trafic/datex/situationrecord), traffic_vdl_info (https://maps.vdl.lu/arcgis/rest/services/DYNDATA/TRAFIC_INFO/FeatureServer/0/query)"
       },
       "dcat:distribution": [
         {
@@ -3810,7 +3810,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "13761",
+            "@value": "13870",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3844,7 +3844,7 @@
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-09-10",
-        "dcat:endDate": "2026-12-08"
+        "dcat:endDate": "2026-12-09"
       }
     }
   ],
