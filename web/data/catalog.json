@@ -2312,13 +2312,13 @@
   ],
   "hvd": "statistics",
   "frequency": "DAILY",
-  "row_count": 34867,
+  "row_count": 34904,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-12-02 21:42:34",
-   "to": "2026-12-02 21:42:48"
+   "to": "2026-12-09 21:43:23"
   },
-  "last_collected_utc": "2026-12-02 21:42:48",
+  "last_collected_utc": "2026-12-09 21:43:23",
   "standards": [
    "SDMX"
   ],
@@ -4172,13 +4172,13 @@
   ],
   "hvd": null,
   "frequency": "DAILY",
-  "row_count": 4770,
+  "row_count": 4788,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-05-20 00:00:00"
   },
-  "last_collected_utc": "2026-12-09 16:39:48",
+  "last_collected_utc": "2026-12-09 21:43:11",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -4425,13 +4425,13 @@
   ],
   "hvd": null,
   "frequency": "DAILY",
-  "row_count": 3591,
+  "row_count": 3607,
   "time_column": "start_utc",
   "coverage": {
    "from": "2022-06-19 10:00:00",
    "to": "2028-05-20 00:00:00"
   },
-  "last_collected_utc": "2026-12-09 16:39:48",
+  "last_collected_utc": "2026-12-09 21:43:11",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],

@@ -1,7 +1,7 @@
 # Catalogue des données OpenLux
 
 > Fichier **généré** par `openlux run` et `openlux publish` à partir de `data/gold/*.parquet`
-> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2026-12-09 21:37 UTC.
+> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2026-12-09 21:43 UTC.
 > Version vivante : `GET /v1/datasets` et le site `/`. Domaines écartés faute de source fiable :
 > [BACKLOG.md](BACKLOG.md#domaines-sans-source-fiable-retirés).
 
@@ -25,7 +25,7 @@
 | `gold_aviation` | Aéronefs au-dessus du Luxembourg | Mobilité | 2,179 | 2026-11-25 17:47:39 → 2026-12-09 21:31:30 | `aviation_opensky` | unspecified |
 | `gold_fuel_prices` | Prix mensuels des carburants | Économie | 77 | 2026-01 → 2026-11 | `fuel_prices_lu` | CC0-1.0 |
 | `gold_inflation` | Indice des prix IPCN (STATEC) | Économie | 947 | 1948-01 → 2026-11 | `inflation_ipcn_statec` | CC-BY-4.0 |
-| `gold_statec_series` | Séries statistiques STATEC | Économie | 34,867 | 2026-12-02 21:42:34 → 2026-12-02 21:42:48 | `statec_a3207`, `statec_a4203`, `statec_b1100`, `statec_b1115`, `statec_b2112`, `statec_b2400`, `statec_b3010`, `statec_b3019`, `statec_b3201`, `statec_c1202`, `statec_c1600`, `statec_c5201`, `statec_d6120`, `statec_d6130`, `statec_e2100`, `statec_e2500` | CC-BY-4.0 |
+| `gold_statec_series` | Séries statistiques STATEC | Économie | 34,904 | 2026-12-02 21:42:34 → 2026-12-09 21:43:23 | `statec_a3207`, `statec_a4203`, `statec_b1100`, `statec_b1115`, `statec_b2112`, `statec_b2400`, `statec_b3010`, `statec_b3019`, `statec_b3201`, `statec_c1202`, `statec_c1600`, `statec_c5201`, `statec_d6120`, `statec_d6130`, `statec_e2100`, `statec_e2500` | CC-BY-4.0 |
 | `gold_electricity_spot` | Prix spot électricité DE-LU | Économie | 103,132 | 2018-09-30 22:00:00 → 2026-12-09 22:45:00 | `electricity_spot_delu`, `electricity_spot_delu_2018_2021`, `electricity_spot_delu_2022_2024` | CC-BY-4.0 |
 | `gold_unemployment` | Demandeurs d'emploi par commune (ADEM) | Économie | 36,186 | 2012-01 → 2026-10 | `unemployment_adem` | CC0-1.0 |
 | `gold_building_permits` | Logements autorisés par canton (STATEC) | Logement | 1,040 | 2010 → 2025 | `building_permits_statec` | CC-BY-4.0 |
@@ -40,8 +40,8 @@
 | `gold_udata_inventory` | Inventaire des jeux de data.public.lu | Catalogue | 3,224 | 2026-12-02 21:43:14 → 2026-12-02 21:43:42 | `udata_inventory_p1`, `udata_inventory_p2`, `udata_inventory_p3`, `udata_inventory_p4` | CC0-1.0 |
 | `gold_equipment` | Équipements : recyclage, DAE, vélo | Territoire | 1,024 | 2026-11-30 16:04:18 → 2026-12-07 17:13:05 | `aed_osm`, `bike_routes_regional`, `recycling_centers` | CC0-1.0, ODbL-1.0 |
 | `gold_petitions` | Pétitions à la Chambre des Députés | Vie civique | 3,146 | 2006-07-17 → 2025-03-11 | `petitions_chd` | CC0-1.0 |
-| `gold_culture_events` | Agenda culturel | Culture | 4,770 | 2022-06-19 10:00:00 → 2028-05-20 00:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
-| `gold_events` | Événements unifiés multi-sources | Culture | 3,591 | 2022-06-19 10:00:00 → 2028-05-20 00:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
+| `gold_culture_events` | Agenda culturel | Culture | 4,788 | 2022-06-19 10:00:00 → 2028-05-20 00:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
+| `gold_events` | Événements unifiés multi-sources | Culture | 3,607 | 2022-06-19 10:00:00 → 2028-05-20 00:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
 | `gold_strikes_news` | Articles de presse sur les grèves | Actualité | 149 | 2012-10-02 07:00:00 → 2026-11-10 08:00:00 | `strikes_news` | unspecified |
 | `gold_luxembourg_daily_context` | Contexte quotidien par canton | Synthèse | 1,092 | 2026-09-10 → 2026-12-09 | `air_quality_openmeteo_2020`, `air_quality_openmeteo_2021`, `air_quality_openmeteo_2022`, `air_quality_openmeteo_2023`, `air_quality_openmeteo_2024`, `air_quality_openmeteo_2025`, `air_quality_openmeteo_recent`, `holidays_lu`, `meteo_cantons_openmeteo`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent`, `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_vdl`, `roadworks_vdl_permits`, `school_holidays_lu`, `traffic_cita_datex2`, `traffic_vdl_info` | CC-BY-4.0, CC0-1.0, unspecified |
 
