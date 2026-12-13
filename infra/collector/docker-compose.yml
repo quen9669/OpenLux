@@ -50,7 +50,8 @@ services:
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 256m
+    # POURQUOI : 256m provoquait un OOM du git repack (Gold à 100 Mo+, arrêt de la synchro depuis le 09/12)
+    mem_limit: 1g
 
   tailscale:
     # Accès privé au site : https://openlux.<tailnet>.ts.net -> openlux-collector:8000, sans port publié (R-02).

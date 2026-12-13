@@ -8,6 +8,8 @@ export GIT_SSH_COMMAND="ssh -i /tmp/key -o IdentitiesOnly=yes -o StrictHostKeyCh
 export HOME=/sync/.home; mkdir -p "$HOME"; cd /sync
 [ -d repo/.git ] || git clone -q "$PUSH_URL" repo || exit 1
 cd repo
+# POURQUOI : le gc auto (repack des Parquet) dépassait la limite mémoire (OOM signal 9, 09/12) et bloquait chaque cycle ; le dépôt est jetable
+rm -f .git/gc.log; git config gc.auto 0
 git config user.name "openlux-vps"; git config user.email "openlux-vps@users.noreply.github.com"
 while true; do
   # POURQUOI : reset sur origin/main = jamais de conflit de rebase sur des Parquet binaires
