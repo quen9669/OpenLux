@@ -9,6 +9,8 @@ export HOME=/sync/.home; mkdir -p "$HOME"; cd /sync
 [ -d repo/.git ] || git clone -q "$PUSH_URL" repo || exit 1
 cd repo
 git config user.name "openlux-vps"; git config user.email "openlux-vps@users.noreply.github.com"
+# POURQUOI : le gc auto (repack) dépassait la limite mémoire et tuait le service (OOM 09/12)
+git config gc.auto 0
 while true; do
   # POURQUOI : reset sur origin/main = jamais de conflit de rebase sur des Parquet binaires
   git fetch -q origin main && git reset -q --hard origin/main
