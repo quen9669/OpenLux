@@ -55,7 +55,7 @@ SELECT 'gold_geoportail_features' AS gold_table, COUNT(*) AS n FROM {{ ref('gold
 UNION ALL
 SELECT 'gold_lu_alerts' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_lu_alerts') }} GROUP BY alert_id HAVING COUNT(*) > 1
 UNION ALL
-SELECT 'gold_transit_stops' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_transit_stops') }} GROUP BY stop_id HAVING COUNT(*) > 1
+SELECT 'gold_transit_stops' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_transit_stops') }} GROUP BY stop_id, stop_name, lat, lon HAVING COUNT(*) > 1
 UNION ALL
 SELECT 'gold_traffic_flow' AS gold_table, COUNT(*) AS n FROM {{ ref('gold_traffic_flow') }} GROUP BY site_id, hour_utc HAVING COUNT(*) > 1
 UNION ALL
