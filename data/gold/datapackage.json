@@ -16,17 +16,13 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 734345,
-      "sha256": "3692094877a68e1b7c90afc65d336f1ba79801f0a1a79e8fcb900cb256a7e652",
+      "row_count": 734347,
+      "sha256": "cf50ba2b5f966d8e691baa2911bf20015c3933b66e7a3af99b3f496b1a1f8c46",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0"
       ],
       "sources": [
-        {
-          "title": "meteo_cantons_openmeteo",
-          "path": "https://api.open-meteo.com/v1/forecast"
-        },
         {
           "title": "meteo_findel_meteolux",
           "path": "https://metapi.ana.lu/api/v1/hvd/observations"
@@ -194,7 +190,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 3827400,
-      "sha256": "0b1b54ff4bf719c74f089688c2279169b33f6449d02d5cd41f5afb9e60232c10",
+      "sha256": "d1a8746fdcca4a58dcd2a3e50181009a174bb678ce01fccc160b833f4a6b8cb5",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -611,8 +607,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 1079,
-      "sha256": "70befb33e97806d81e789e418de964a73ae7f595b6442064592c54797daa2910",
+      "row_count": 1080,
+      "sha256": "cac3ee0eb7360b5cfa35e73ed17150b86b48996162c373ab7d90960f0f4d7a97",
       "licenses": [
         "CC0-1.0",
         "etalab-2.0",
@@ -766,7 +762,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 781,
-      "sha256": "d9220e88689ebaf9c748685679eaac47dcbfd62cb00c22c667c6d5525f82de54",
+      "sha256": "4570e21419f2a4518d342ea67137bc870351a8266a5b136239e3f88abe6e3d2e",
       "licenses": [
         "CC0-1.0"
       ],
@@ -892,7 +888,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 879,
-      "sha256": "bce0972a2c77f57c937048f0fdb44086e2552c26ab68d8f4da03865624724d7d",
+      "sha256": "4e550e4f077bdefe6375e08d4efdb80a2b341b8dc483d8d235684ed822cadd07",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1377,8 +1373,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 187325,
-      "sha256": "33ad57d0205887e902a32faec59d7e9631935af3217adcbaf8ef98e53c87d3e6",
+      "row_count": 187327,
+      "sha256": "fc79fe9b0fc81194cba11b8b60efb459af6636bb96d4cf5964833d6914b04511",
       "licenses": [
         "unspecified"
       ],
@@ -1653,8 +1649,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 742780,
-      "sha256": "0a91b67c8c8808fdf43ecc5fd0951ca17bdabae7a0714d0428d343e7604156b6",
+      "row_count": 743306,
+      "sha256": "a75db6ef44928e2ba779f4f5451d87bdfd4d3ff441d6ac8bdfdabedb0398840d",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1761,8 +1757,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 3912,
-      "sha256": "8043010c4fe50d48892a5b42dc69fb4cd0c41d94e55817644acc16d724d56f8d",
+      "row_count": 3917,
+      "sha256": "49c7ef5d1469f75b74cf4784e944c487386d6ab5d54e917bdb6e13008cc9c005",
       "licenses": [
         "unspecified"
       ],
@@ -2895,7 +2891,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 765801,
-      "sha256": "d67277e65318842899d4164859e080a9de61464b680c0ed09341a890ea2cf477",
+      "sha256": "503c53e4bf08d57edab1437647df4a499bc05432f7f5953f0bbdcd7eee2bcd64",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -3057,7 +3053,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 87798,
-      "sha256": "86a032c1adf61265a4d4ca60709da2fc924fd78a861b367749447f3a36d9dc60",
+      "sha256": "3750d3a556487c9455af72e2e9a5d8c365412ca23aecb622c409a6c1381e0555",
       "licenses": [
         "CC0-1.0"
       ],
@@ -3698,7 +3694,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 4156,
-      "sha256": "72791b6ed1d487d59ac731e58e8780ddccdafad1c1f5df9fc9d26d9415cef5c0",
+      "sha256": "642e71bb5f308cdff8e5f7df8e44be67dc7e75e9ebbd2e0f57e8609d14cca0f4",
       "licenses": [
         "unspecified"
       ],
@@ -3928,7 +3924,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 165,
-      "sha256": "1326bae71cfbc00fe89c5e28506bc347ef67c36b3f85198c4ae6f1b53cffe6d7",
+      "sha256": "8b69eb7f47de79edf16072a751c8063e1785611b29c296353322cea041e2c569",
       "licenses": [
         "unspecified"
       ],
@@ -4000,7 +3996,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1164,
-      "sha256": "7ebd9aea9a1eb5a40bbbec7e0c534fb585088275a4bedd2c0c6586a631603349",
+      "sha256": "e1eca0f27897d1f1400a3e90d862d24e43bdadbf46f026f461b3fc0c1d7f9690",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0",
@@ -4038,10 +4034,6 @@
         {
           "title": "holidays_lu",
           "path": "https://data.public.lu/fr/datasets/r/9dd69c71-f55e-4124-87b8-4a54ba528335"
-        },
-        {
-          "title": "meteo_cantons_openmeteo",
-          "path": "https://api.open-meteo.com/v1/forecast"
         },
         {
           "title": "meteo_openmeteo_archive_2020",
