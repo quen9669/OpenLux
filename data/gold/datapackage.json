@@ -16,8 +16,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 734074,
-      "sha256": "028b4e9c195108c63547523c44664d6cf4cf8d0b31a402f9dfb6b14c93f978ff",
+      "row_count": 734088,
+      "sha256": "d6f580fc77442bf265c80644534558c6db1ccc00883bebeefa7ed92b35ab8fb9",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0"
@@ -193,8 +193,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 3825360,
-      "sha256": "9550623b2fe6956e312f387255c7b02332989135d2dc37d9ee1bdd63f50c2071",
+      "row_count": 3825480,
+      "sha256": "30a7e06c9f94d93f6d3d9d8a2029c94ff4805ff258cb6481f99fea49ae159a1e",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -345,8 +345,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 113666,
-      "sha256": "9c5c69a69f1865ee860e999460705483084e3863a38620ae04bffc6169971e0d",
+      "row_count": 114884,
+      "sha256": "736b7675061ac5ed13971d85f2e371b0b68a6b8d99c3bbfa119a7aa9de2158a6",
       "licenses": [
         "CC0-1.0"
       ],
@@ -615,8 +615,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 1030,
-      "sha256": "be29808753f21cdc7417d1e92a00b791b6576013abe1219e09ce3c78cb5f12cd",
+      "row_count": 1034,
+      "sha256": "282c9a57fd64e4229232fbad13eeba25a9e36660ae9a3eab7f8526b9025ed4ea",
       "licenses": [
         "CC0-1.0",
         "etalab-2.0",
@@ -770,7 +770,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 753,
-      "sha256": "17ebf539ad8422c37e02f53e2034ee1781a12f4bedc17776a01b4667675940a0",
+      "sha256": "2ed29e3cec4afc1394ceebe37ddb428375ec3d78ce7f19845817dd85b7a245ba",
       "licenses": [
         "CC0-1.0"
       ],
@@ -896,7 +896,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 843,
-      "sha256": "601c91d7d37990d851e7d34a2e06a01de495dc66957bc919f807e1312e80a70a",
+      "sha256": "22aec7cfdd084175609ec4ba45af8b1b9fd6b5e9ede0e0753452bee3eac8ba04",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1276,7 +1276,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 299,
-      "sha256": "96617acd3e53a55b32662732d54aaa38685b33288ac67652cd11e3db0580a592",
+      "sha256": "0df6eecc16b0408623d739b56d70bc13c78123330093760e77f82ac0b6172d70",
       "licenses": [
         "CC0-1.0",
         "ODbL-1.0",
@@ -1381,8 +1381,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 187044,
-      "sha256": "99eb0152f2a40c685f0ec517dfe4eda914fadac1a542e45a0c36591f9d534b76",
+      "row_count": 187046,
+      "sha256": "7305b77d9f1d74181efa523efdb93ef4c28e6b9943cb6a4ba6f66c778d8ab92b",
       "licenses": [
         "unspecified"
       ],
@@ -1519,8 +1519,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 39672,
-      "sha256": "1d5ee0c90f7dc44a43d97d79a4ab880a97e35c34856e8480167d1167ac55d073",
+      "row_count": 39701,
+      "sha256": "afdbe0ddbae8f4794032a11503717f84befe5653dd576f2b83e8eb6858e39d3b",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1657,8 +1657,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 714902,
-      "sha256": "d6b82358a0886483cca7d5ffda22003c45382ec8d7ca44a99073a51043200fce",
+      "row_count": 715428,
+      "sha256": "2dabf31a66a9e52eca8ca64cd337b67730ddddc3d64f0a98c5b1845eab6aa2a5",
       "licenses": [
         "CC0-1.0"
       ],
@@ -1765,8 +1765,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 3710,
-      "sha256": "cb906d209d3a68d5ccb1c9997614884b180de7779bd2a008781454faac8f3c17",
+      "row_count": 3713,
+      "sha256": "f0285b5f426a6d22f7c7abd0c5c2cbd54b93999fdc6b677d9acbc1a72bdd07ef",
       "licenses": [
         "unspecified"
       ],
@@ -2899,7 +2899,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 765801,
-      "sha256": "e5e66464cf6b8506b8dc5e545498d79d2d061d2aed798a1212e5a64b5097f0c7",
+      "sha256": "9eb26504552118145b1284794546abcf47ee65ef8661f0f317bc3fa578598493",
       "licenses": [
         "CC-BY-4.0"
       ],
@@ -3060,8 +3060,8 @@
       "format": "parquet",
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
-      "row_count": 83565,
-      "sha256": "b91128a2c5643acfe6ce6cb047b16f186063b5b7c1547d90a898ad55b468fc97",
+      "row_count": 83814,
+      "sha256": "105d6c8979bde7afaddcd719e59310824fd58d736d31b5b51c0ea61f02ac31c8",
       "licenses": [
         "CC0-1.0"
       ],
@@ -3514,7 +3514,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 5512,
-      "sha256": "77e69e8a7fe93f3d686ade1b72feadca44477cac67538cb301ed2158b7111800",
+      "sha256": "0830a0eec9ab30848978fc2c7ff85dcd4758fe3cd4bd749157db01b6b61a09d2",
       "licenses": [
         "unspecified"
       ],
@@ -3702,7 +3702,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 4114,
-      "sha256": "d38d1a89cdb36bd3d2c9dc7e3ebdb86dc9a5c4a27eafed7d23ed52a1dabc1b3b",
+      "sha256": "8796ff8e6a258b2cb1fa0e2321ae2ef227f59dbd4cbf5c89559fdf5b3a383c38",
       "licenses": [
         "unspecified"
       ],
@@ -4004,7 +4004,7 @@
       "mediatype": "application/vnd.apache.parquet",
       "compression": "zstd",
       "row_count": 1164,
-      "sha256": "3ea9e8558c3b9589655175a96b721d96eca8dc48c57cc03ce4740c687bc5ee41",
+      "sha256": "c5199f20a3516cdd2dde9e4640bb043c56857ba58412a445dd40523c3ab511e7",
       "licenses": [
         "CC-BY-4.0",
         "CC0-1.0",
