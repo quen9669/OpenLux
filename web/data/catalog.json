@@ -9,13 +9,13 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 734377,
+  "row_count": 734391,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-18 00:18:00"
+   "to": "2026-12-18 01:00:00"
   },
-  "last_collected_utc": "2026-12-18 00:19:04",
+  "last_collected_utc": "2026-12-18 00:50:54",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1646,13 +1646,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 187344,
+  "row_count": 187348,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-17 23:25:26"
+   "to": "2026-12-18 00:45:00"
   },
-  "last_collected_utc": "2026-12-18 00:19:06",
+  "last_collected_utc": "2026-12-18 00:50:56",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1945,13 +1945,13 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 745936,
+  "row_count": 746988,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-18 00:19:09"
+   "to": "2026-12-18 00:50:59"
   },
-  "last_collected_utc": "2026-12-18 00:19:09",
+  "last_collected_utc": "2026-12-18 00:50:59",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2063,13 +2063,13 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
-  "row_count": 3920,
+  "row_count": 3921,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-18 00:27:26"
+   "to": "2026-12-18 00:59:01"
   },
-  "last_collected_utc": "2026-12-18 00:27:30",
+  "last_collected_utc": "2026-12-18 00:59:09",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -3642,7 +3642,7 @@
    "from": "2026-12-02 21:00:00",
    "to": "2026-12-18 00:00:00"
   },
-  "last_collected_utc": "2026-12-18 00:19:14",
+  "last_collected_utc": "2026-12-18 00:51:10",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -4735,7 +4735,7 @@
    "from": "2012-10-02 07:00:00",
    "to": "2026-12-11 15:41:00"
   },
-  "last_collected_utc": "2026-12-17 23:46:16",
+  "last_collected_utc": "2026-12-18 00:51:00",
   "standards": [
    "RSS 2.0"
   ],
