@@ -9,11 +9,11 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 735235,
+  "row_count": 735247,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-20 05:56:00"
+   "to": "2026-12-20 06:00:00"
   },
   "last_collected_utc": "2026-12-20 05:56:34",
   "standards": [
@@ -236,11 +236,11 @@
   ],
   "hvd": "environment",
   "frequency": "HOURLY",
-  "row_count": 3834000,
+  "row_count": 3834120,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-20 05:00:00"
+   "to": "2026-12-20 06:00:00"
   },
   "last_collected_utc": "2026-12-20 02:22:24",
   "standards": [
