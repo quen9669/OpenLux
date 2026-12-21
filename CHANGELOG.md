@@ -10,6 +10,8 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 - En-tête `X-API-Key` : quota quotidien par entreprise sur `/v1/data/*` et `/v1/exports/*`, `429` + `Retry-After`, `X-RateLimit-*`, `401` si clé inconnue, `/v1/usage`. Sans clé : accès libre inchangé.
 ### Added (connecteur Excel / Power BI)
 - `/connecteurs.html` : tutoriel d'import Excel et Power BI par jeu (adresse CSV stable, requête Power Query M prête à coller) ; lien depuis la démo entreprises. Tests de non-régression des exports CSV (`tests/test_bi_connectors.py`).
+### Added (alertes sur mesure)
+- `/v1/alerts` et `/v1/alerts.atom` : alertes actives sur un trajet ou des sites (`points=lat,lon;…`, `radius_km`) croisant chantiers, trafic Cita, perturbations, grèves, météo et LU-Alert ; page `/alertes.html`. Sans compte, sans envoi, sans stockage.
 
 ### Added (quick wins entreprises)
 - `/entreprises.html` : garanties, cas d'usage et démo sans compte (aperçu + exports Excel, CSV, Parquet, GeoJSON).
