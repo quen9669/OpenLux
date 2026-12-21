@@ -14,6 +14,7 @@ from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse, Response
 
+from openlux.api.keys import install_api_keys
 from openlux.core.gold import get_gold_table_path, list_gold_datasets
 from openlux.publish.community import atom_feed
 from openlux.publish.opendata_lu import build_catalog
@@ -62,12 +63,15 @@ async def _http_cache(request: Request, call_next: Any) -> Response:
 def install_http_policies(app: FastAPI) -> None:
     """Cache HTTP puis CORS ; CORS ajouté en dernier = couche externe."""
     app.middleware("http")(_http_cache)
+    install_api_keys(app)  # POURQUOI : après le cache = couche plus externe : un 304 compte aussi
     # POURQUOI : ajouté en dernier = couche externe : préflights et réponses 304 portent aussi CORS
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
         allow_methods=["GET", "HEAD", "OPTIONS"],
-        expose_headers=["ETag", "Last-Modified", "Content-Disposition"],
+        allow_headers=["X-API-Key"],
+        expose_headers=["ETag", "Last-Modified", "Content-Disposition", "Retry-After"]
+        + ["X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset"],
     )
 
 
