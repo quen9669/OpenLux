@@ -31,6 +31,8 @@
   <p class="meta" id="sub"></p>
   <div id="out"></div>
 </main>
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n.js"></script>
 <script>
 // POURQUOI : un secteur = une liste de tables Gold existantes ; ajouter un secteur = une ligne ici
 const SECTORS = {
@@ -49,38 +51,38 @@ async function card(id) {
   const meta = el("p", "", {className: "meta"});
   sec.append(meta);
   const res = await fetch(`/v1/data/${encodeURIComponent(id)}?limit=5&commune=${encodeURIComponent(q.value.trim())}`);
-  if (!res.ok) { meta.textContent = "Jeu indisponible."; return sec; }
+  if (!res.ok) { meta.textContent = t("Jeu indisponible."); return sec; }
   const {data, _meta} = await res.json();
-  const lic = d ? `${(d.licenses || []).join(", ") || "licence non renseignée"} · ${d.commercial_use_safe ? "usage commercial permis" : "usage commercial à vérifier"} · collecte ${d.last_collected_utc || "—"} UTC` : "";
+  const lic = d ? `${(d.licenses || []).join(", ") || t("licence non renseignée")} · ${d.commercial_use_safe ? t("usage commercial permis") : t("usage commercial à vérifier")} · ${t("collecte")} ${d.last_collected_utc || "—"} UTC` : "";
   // POURQUOI : une table sans colonne commune/canton ignore le filtre ; on le dit au lieu de laisser croire qu'il a joué
   const geo = !data.length || ["commune_lau", "commune_name", "canton"].some(c => c in data[0]);
-  const f = q.value.trim() ? (geo ? ` pour « ${q.value.trim()} »` : " (filtre commune non applicable)") : "";
-  meta.textContent = `${_meta.total_matched} lignes${f} · ${lic}`;
+  const f = q.value.trim() ? (geo ? t(" pour « {q} »", {q: q.value.trim()}) : t(" (filtre commune non applicable)")) : "";
+  meta.textContent = `${t("{n} lignes", {n: _meta.total_matched})}${f} · ${lic}`;
   const cols = data.length ? Object.keys(data[0]).filter(c => !["geometry", "source_id"].includes(c)) : [];
   const tbl = el("table"), head = tbl.createTHead().insertRow();
   cols.forEach(c => head.append(el("th", c)));
   const body = tbl.createTBody();
   data.forEach(r => { const tr = body.insertRow(); cols.forEach(c => tr.insertCell().textContent = r[c] ?? ""); });
   const dl = el("p");
-  [["Excel", `${base}.csv?excel=true`], ["CSV", `${base}.csv`], ["Parquet", `${base}.parquet`], ["Fiche", `./#dataset/${id}`]]
+  [["Excel", `${base}.csv?excel=true`], ["CSV", `${base}.csv`], ["Parquet", `${base}.parquet`], [t("Fiche"), `./#dataset/${id}`]]
     .forEach(([t, h], i) => dl.append(i ? " · " : "", el("a", t, {href: h})));
   sec.append(el("div", "", {className: "tbl"}), dl);
-  sec.children[2].append(data.length ? tbl : el("p", "Aucune ligne pour ce filtre.", {className: "meta"}));
+  sec.children[2].append(data.length ? tbl : el("p", t("Aucune ligne pour ce filtre."), {className: "meta"}));
   return sec;
 }
 
 async function render() {
   const s = sector(), [label, ids] = SECTORS[s];
-  $("tabs").replaceChildren(...Object.entries(SECTORS).map(([k, [t]]) =>
-    el("a", t, {href: `#${k}`, ariaCurrent: k === s ? "page" : "false"})));
-  $("sub").textContent = `Secteur ${label} : ${ids.length} jeux`;
+  $("tabs").replaceChildren(...Object.entries(SECTORS).map(([k, [lab]]) =>
+    el("a", t(lab), {href: `#${k}`, ariaCurrent: k === s ? "page" : "false"})));
+  $("sub").textContent = t("Secteur {s} : {n} jeux", {s: t(label), n: ids.length});
   $("out").replaceChildren(...await Promise.all(ids.map(card)));
 }
 
 fetch("/v1/datasets").then(r => r.json()).then(({datasets}) => {
   cat = Object.fromEntries(datasets.map(d => [d.dataset, d]));
   render();
-}).catch(() => { $("sub").textContent = "Catalogue indisponible : l'API ne répond pas."; });
+}).catch(() => { $("sub").textContent = t("Catalogue indisponible : l'API ne répond pas."); });
 window.addEventListener("hashchange", render);
 q.addEventListener("change", render);
 </script>

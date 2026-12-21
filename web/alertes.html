@@ -27,18 +27,20 @@
   <p id="msg" role="status"></p>
   <ul id="out"></ul>
 </main>
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n.js"></script>
 <script>
 const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text ?? ""});
 document.getElementById("go").onclick = async () => {
   const pts = document.getElementById("pts").value.split("\n").map(s => s.trim()).filter(Boolean).join(";");
   const q = `points=${encodeURIComponent(pts)}&radius_km=${document.getElementById("rad").value || 1}`;
   const res = await fetch(`/v1/alerts?${q}`), msg = document.getElementById("msg");
-  if (!res.ok) { msg.textContent = "Points invalides : 1 à 20 lignes « latitude,longitude »."; return; }
+  if (!res.ok) { msg.textContent = t("Points invalides : 1 à 20 lignes « latitude,longitude »."); return; }
   const {alerts} = await res.json();
-  msg.textContent = `${alerts.length} alerte(s) active(s)`;
+  msg.textContent = t("{n} alerte(s) active(s)", {n: alerts.length});
   document.getElementById("out").replaceChildren(...alerts.map(a => {
     const li = el("li", `[${a.type}] ${a.title}`);
-    li.append(el("small", ` · ${a.distance_km == null ? "tout le pays" : a.distance_km + " km"} · depuis ${a.since_utc ?? "?"}`));
+    li.append(el("small", t(" · {d} · depuis {s}", {d: a.distance_km == null ? t("tout le pays") : a.distance_km + " km", s: a.since_utc ?? "?"})));
     return li;
   }));
   document.getElementById("atom").href = `/v1/alerts.atom?${q}`;

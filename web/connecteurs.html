@@ -49,6 +49,8 @@
     <li>Le site doit être joignable depuis votre poste (réseau privé Tailscale pour l'instance interne).</li>
   </ul>
 </main>
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n.js"></script>
 <script>
 const sel = document.getElementById("ds"), $ = id => document.getElementById(id);
 const show = () => {
@@ -56,7 +58,7 @@ const show = () => {
   $("urlXl").textContent = `${base}?excel=true`;
   $("mcode").textContent = `let\n  Source = Csv.Document(Web.Contents("${base}"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n  Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true])\nin\n  Entetes`;
   const d = (window.cat || {})[id];
-  $("meta").textContent = d ? `${d.title} · dernière collecte : ${d.last_collected_utc || "—"} UTC` : "";
+  $("meta").textContent = d ? t("{title} · dernière collecte : {when} UTC", {title: d.title, when: d.last_collected_utc || "—"}) : "";
 };
 fetch("/v1/datasets").then(r => r.json()).then(({datasets}) => {
   window.cat = Object.fromEntries(datasets.map(d => [d.dataset, d]));
@@ -64,7 +66,7 @@ fetch("/v1/datasets").then(r => r.json()).then(({datasets}) => {
   const want = new URLSearchParams(location.search).get("dataset");
   if (want && window.cat[want]) sel.value = want;
   show();
-}).catch(() => { $("meta").textContent = "Catalogue indisponible : l'API ne répond pas."; });
+}).catch(() => { $("meta").textContent = t("Catalogue indisponible : l'API ne répond pas."); });
 sel.onchange = show;
 </script>
 </body>

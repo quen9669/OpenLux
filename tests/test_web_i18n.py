@@ -12,7 +12,14 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parents[1] / "web"
 # legal.html reste en français : texte juridique, à faire valider avant traduction
-PAGES = ["index.html", "entreprises.html", "statut.html"]
+PAGES = [
+    "index.html",
+    "entreprises.html",
+    "statut.html",
+    "secteurs.html",
+    "alertes.html",
+    "connecteurs.html",
+]
 LETTERS = re.compile("[A-Za-zÀ-ÿ]{2}")
 PLACEHOLDER = re.compile(r"\{\w+\}")
 
@@ -90,7 +97,7 @@ def test_pages_load_dictionary_before_script():
         html = (WEB / page).read_text(encoding="utf-8")
         order = [html.index(s) for s in ("js/i18n-dict.js", "js/i18n.js")]
         assert order == sorted(order), page
-        later = "js/app.js" if page == "index.html" else "<script>\nconst"
+        later = "js/app.js" if page == "index.html" else "<script>\n"
         assert html.index("js/i18n.js") < html.index(later), page
 
 

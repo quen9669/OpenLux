@@ -253,6 +253,8 @@ def test_api_key_rejections_and_cors(client: TestClient, monkeypatch: pytest.Mon
     assert client.get(url, headers={"X-API-Key": "k-acme"}).status_code == 200
     r = client.get(url, headers={"X-API-Key": "k-acme", "Origin": "https://a.b"})
     assert r.status_code == 429 and r.headers["access-control-allow-origin"] == "*"
+
+
 def _sector_ids() -> dict[str, list[str]]:
     import re
 
