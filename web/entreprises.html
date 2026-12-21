@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-  <p><a href="./">&larr; Retour au catalogue</a> · <a href="statut.html">Statut des données</a></p>
+  <p><a href="./">&larr; Retour au catalogue</a> · <a href="statut.html">Statut des données</a> · <a href="connecteurs.html">Excel et Power BI</a> · <a href="secteurs.html">Vues sectorielles</a> · <a href="alertes.html">Alertes sur mesure</a></p>
   <h1>OpenLux pour les entreprises</h1>
   <p>Les données publiques du Luxembourg, déjà nettoyées, avec la licence et la fraîcheur de chaque jeu. Sans compte, sans clé, sans carte bancaire.</p>
 
@@ -37,6 +37,7 @@
   </div>
 
   <h2>Cas d'usage</h2>
+  <p>Vues prêtes par métier : <a href="secteurs.html#immobilier">immobilier</a> · <a href="secteurs.html#mobilite">mobilité</a> · <a href="secteurs.html#tourisme">tourisme</a>.</p>
   <div class="grid">
     <div class="card"><h3>Mobilité et logistique</h3><p>Chantiers, trafic, parkings, transports publics.</p><p><a href="./#dataset/gold_roadwork_segments">Chantiers</a> · <a href="./#dataset/gold_traffic_flow">Trafic</a> · <a href="./#dataset/gold_mobility_parkings">Parkings</a></p></div>
     <div class="card"><h3>Immobilier et implantation</h3><p>Prix, permis de bâtir, statistiques par commune.</p><p><a href="./#dataset/gold_housing_prices">Prix</a> · <a href="./#dataset/gold_building_permits">Permis</a> · <a href="./#dataset/gold_statec_series">STATEC</a></p></div>
@@ -51,9 +52,11 @@
   <p><label for="ds">Jeu de données </label><select id="ds"></select> <button id="go" type="button">Voir 5 lignes</button></p>
   <p id="meta" style="color:var(--text-secondary)"></p>
   <div id="demoOut" role="region" aria-live="polite" aria-label="Aperçu du jeu"></div>
-  <p id="dl" style="display:none"><a id="xl" href="#">Excel</a> · <a id="csv" href="#">CSV</a> · <a id="pq" href="#">Parquet</a> · <a id="geo" href="#">GeoJSON</a></p>
+  <p id="dl" style="display:none"><a id="xl" href="#">Excel</a> (<a id="bi" href="connecteurs.html">brancher Excel / Power BI</a>) · <a id="csv" href="#">CSV</a> · <a id="pq" href="#">Parquet</a> · <a id="geo" href="#">GeoJSON</a></p>
   <pre id="curl" style="display:none"></pre>
 </main>
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n.js"></script>
 <script>
 const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text ?? ""});
 const sel = document.getElementById("ds");
@@ -62,13 +65,13 @@ fetch("/v1/datasets").then(r => r.json()).then(({datasets}) => {
   sel.append(...datasets.map(d => Object.assign(el("option", d.title), {value: d.dataset})));
   const want = new URLSearchParams(location.search).get("dataset");
   if (want && window.cat[want]) sel.value = want;
-}).catch(() => { document.getElementById("meta").textContent = "Catalogue indisponible : l'API ne répond pas."; });
+}).catch(() => { document.getElementById("meta").textContent = t("Catalogue indisponible : l'API ne répond pas."); });
 document.getElementById("go").onclick = async () => {
   const id = sel.value, d = (window.cat || {})[id];
   if (!d) return;
   const res = await fetch(`/v1/data/${encodeURIComponent(id)}?limit=5`), {data, _meta} = await res.json();
-  const lic = `${(d.licenses || []).map(l => l === "unspecified" ? "licence non précisée" : l).join(", ") || "licence non renseignée"} · ${d.commercial_use_safe ? "usage commercial permis" : "usage commercial à vérifier"}`;
-  document.getElementById("meta").textContent = `${_meta.total_matched} lignes · ${lic} · dernière collecte : ${d.last_collected_utc || "—"} UTC`;
+  const lic = `${(d.licenses || []).map(l => l === "unspecified" ? t("licence non précisée") : l).join(", ") || t("licence non renseignée")} · ${t(d.commercial_use_safe ? "usage commercial permis" : "usage commercial à vérifier")}`;
+  document.getElementById("meta").textContent = t("{n} lignes · {lic} · dernière collecte : {last} UTC", {n: _meta.total_matched, lic, last: d.last_collected_utc || "—"});
   const out = document.getElementById("demoOut"), cols = data.length ? Object.keys(data[0]) : [];
   const tbl = el("table"), head = tbl.createTHead().insertRow();
   cols.forEach(c => head.append(el("th", c)));
@@ -78,6 +81,7 @@ document.getElementById("go").onclick = async () => {
   const base = `/v1/exports/${id}`;
   document.getElementById("xl").href = `${base}.csv?excel=true`;
   document.getElementById("csv").href = `${base}.csv`;
+  document.getElementById("bi").href = `connecteurs.html?dataset=${id}`;
   document.getElementById("pq").href = `${base}.parquet`;
   document.getElementById("geo").href = `${base}.geojson`;
   document.getElementById("dl").style.display = "block";

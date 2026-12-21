@@ -1186,3 +1186,7 @@ a.datamart-card {
   color: inherit;
   text-decoration: none;
 }
+
+/* Sélecteur de langue (js/i18n.js) */
+.lang-sel{font:inherit;font-size:.8rem;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--border-medium,#888);background:var(--bg-surface-elevated,#fff);color:var(--text-primary,#111)}
+.lang-fixed{position:fixed;top:.5rem;right:.5rem;z-index:50}
