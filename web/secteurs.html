@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vues sectorielles · OpenLux Hub</title>
+  <meta name="description" content="Immobilier, mobilité, tourisme : les jeux ouverts du Luxembourg utiles à un métier, filtrables par commune ou canton, avec licence et exports.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* POURQUOI : page autonome (comme entreprises.html) ; les secteurs ne sont qu'une liste de jeux Gold existants */
+    body{background:var(--bg-app);color:var(--text-primary);line-height:1.6;font-family:var(--font-sans)}
+    main{max-width:1040px;margin:0 auto;padding:2rem 1rem 4rem}
+    a{color:var(--lux-blue)} h1{margin:0 0 .5rem} h2{margin:2rem 0 .25rem;font-size:1.2rem}
+    nav.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+    nav.tabs a{padding:.4rem .9rem;border:1px solid var(--border-medium);border-radius:8px;text-decoration:none;color:var(--text-primary)}
+    nav.tabs a[aria-current="page"]{background:var(--lux-blue-dark)}
+    input{font:inherit;padding:.5rem .75rem;border-radius:8px;border:1px solid var(--border-medium);background:var(--bg-surface-elevated);color:var(--text-primary)}
+    .meta{color:var(--text-secondary);font-size:.85rem;margin:0 0 .5rem}
+    .tbl{overflow-x:auto} table{border-collapse:collapse;font-size:.8rem;width:100%}
+    th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--border-subtle);white-space:nowrap;max-width:22ch;overflow:hidden;text-overflow:ellipsis}
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; Retour au catalogue</a> · <a href="entreprises.html">Entreprises</a> · <a href="statut.html">Statut des données</a></p>
+  <h1>Vues sectorielles</h1>
+  <p>Les jeux utiles à un métier, regroupés. Filtrez par commune ou canton ; chaque jeu indique sa licence, sa fraîcheur et s'exporte en Excel, CSV ou Parquet.</p>
+  <nav class="tabs" id="tabs" aria-label="Secteurs"></nav>
+  <p><label for="q">Commune ou canton </label><input id="q" type="search" placeholder="ex. Esch, Luxembourg, Capellen"></p>
+  <p class="meta" id="sub"></p>
+  <div id="out"></div>
+</main>
+<script>
+// POURQUOI : un secteur = une liste de tables Gold existantes ; ajouter un secteur = une ligne ici
+const SECTORS = {
+  immobilier: ["Immobilier", ["gold_housing_prices", "gold_building_permits", "gold_statec_series", "gold_inflation"]],
+  mobilite: ["Mobilité", ["gold_roadwork_segments", "gold_traffic_flow", "gold_mobility_parkings", "gold_transit_disruptions", "gold_mobility_veloh"]],
+  tourisme: ["Tourisme", ["gold_culture_events", "gold_weather_observations", "gold_holidays", "gold_mobility_parkings"]],
+};
+const el = (tag, text, attrs) => Object.assign(document.createElement(tag), {textContent: text ?? "", ...attrs});
+const $ = id => document.getElementById(id), q = $("q");
+let cat = {};
+const sector = () => (location.hash.slice(1) in SECTORS ? location.hash.slice(1) : "immobilier");
+
+async function card(id) {
+  const d = cat[id], base = `/v1/exports/${id}`, sec = el("section");
+  sec.append(el("h2", d ? d.title : id));
+  const meta = el("p", "", {className: "meta"});
+  sec.append(meta);
+  const res = await fetch(`/v1/data/${encodeURIComponent(id)}?limit=5&commune=${encodeURIComponent(q.value.trim())}`);
+  if (!res.ok) { meta.textContent = "Jeu indisponible."; return sec; }
+  const {data, _meta} = await res.json();
+  const lic = d ? `${(d.licenses || []).join(", ") || "licence non renseignée"} · ${d.commercial_use_safe ? "usage commercial permis" : "usage commercial à vérifier"} · collecte ${d.last_collected_utc || "—"} UTC` : "";
+  // POURQUOI : une table sans colonne commune/canton ignore le filtre ; on le dit au lieu de laisser croire qu'il a joué
+  const geo = !data.length || ["commune_lau", "commune_name", "canton"].some(c => c in data[0]);
+  const f = q.value.trim() ? (geo ? ` pour « ${q.value.trim()} »` : " (filtre commune non applicable)") : "";
+  meta.textContent = `${_meta.total_matched} lignes${f} · ${lic}`;
+  const cols = data.length ? Object.keys(data[0]).filter(c => !["geometry", "source_id"].includes(c)) : [];
+  const tbl = el("table"), head = tbl.createTHead().insertRow();
+  cols.forEach(c => head.append(el("th", c)));
+  const body = tbl.createTBody();
+  data.forEach(r => { const tr = body.insertRow(); cols.forEach(c => tr.insertCell().textContent = r[c] ?? ""); });
+  const dl = el("p");
+  [["Excel", `${base}.csv?excel=true`], ["CSV", `${base}.csv`], ["Parquet", `${base}.parquet`], ["Fiche", `./#dataset/${id}`]]
+    .forEach(([t, h], i) => dl.append(i ? " · " : "", el("a", t, {href: h})));
+  sec.append(el("div", "", {className: "tbl"}), dl);
+  sec.children[2].append(data.length ? tbl : el("p", "Aucune ligne pour ce filtre.", {className: "meta"}));
+  return sec;
+}
+
+async function render() {
+  const s = sector(), [label, ids] = SECTORS[s];
+  $("tabs").replaceChildren(...Object.entries(SECTORS).map(([k, [t]]) =>
+    el("a", t, {href: `#${k}`, ariaCurrent: k === s ? "page" : "false"})));
+  $("sub").textContent = `Secteur ${label} : ${ids.length} jeux`;
+  $("out").replaceChildren(...await Promise.all(ids.map(card)));
+}
+
+fetch("/v1/datasets").then(r => r.json()).then(({datasets}) => {
+  cat = Object.fromEntries(datasets.map(d => [d.dataset, d]));
+  render();
+}).catch(() => { $("sub").textContent = "Catalogue indisponible : l'API ne répond pas."; });
+window.addEventListener("hashchange", render);
+q.addEventListener("change", render);
+</script>
+</body>
+</html>
