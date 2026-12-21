@@ -68,7 +68,8 @@ function initTheme() {
       state.theme = state.theme === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", state.theme);
       localStorage.setItem("openlux_theme", state.theme);
-      showToast(`Thème ${state.theme === "dark" ? "Sombre Institutionnel" : "Clair Statutaire"} activé`);
+      const dark = state.theme === "dark";
+      showToast(t(dark ? "Thème Sombre Institutionnel activé" : "Thème Clair Statutaire activé"));
     });
   }
 }
@@ -151,7 +152,7 @@ function renderSchemaOrg() {
         name: d.title,
         identifier: d.dataset,
         url: datasetPermalink(d),
-        description: `${d.title} (${d.domain}). Table ${d.dataset} : ${(d.row_count || 0).toLocaleString("fr-FR")} lignes, sources ${sourceLabel(d)}.`,
+        description: `${d.title} (${d.domain}). Table ${d.dataset} : ${(d.row_count || 0).toLocaleString(LOCALE)} lignes, sources ${sourceLabel(d)}.`,
         keywords: [d.domain, "Luxembourg", ...(d.standards || [])],
         spatialCoverage: { "@type": "Place", name: "Luxembourg" },
         temporalCoverage: d.coverage ? `${String(d.coverage.from).slice(0, 10)}/${String(d.coverage.to).slice(0, 10)}` : undefined,
@@ -175,12 +176,12 @@ async function refreshFromApi() {
   const srcs = new Set(list.flatMap(d => (d.sources || []).map(s => s.source_id)));
   const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setText("statTables", list.length || "–");
-  setText("statRows", list.length ? `${rows.toLocaleString("fr-FR")} lignes en Parquet ZSTD` : "Catalogue indisponible");
+  setText("statRows", list.length ? t("{n} lignes en Parquet ZSTD", { n: rows.toLocaleString(LOCALE) }) : t("Catalogue indisponible"));
   setText("statSources", srcs.size || "–");
   const badge = document.getElementById("headerStatusBadge");
   if (badge) {
     const color = live ? "var(--gov-green)" : "var(--text-muted)";
-    const label = live ? "API CONNECTÉE" : (list.length ? "INSTANTANÉ HORS LIGNE" : "AUCUNE DONNÉE");
+    const label = t(live ? "API CONNECTÉE" : (list.length ? "INSTANTANÉ HORS LIGNE" : "AUCUNE DONNÉE"));
     badge.innerHTML = `<span style="width:8px;height:8px;border-radius:50%;background:${color};display:inline-block;"></span><span style="color:${color};font-weight:700;">${label}</span>`;
   }
 }
@@ -198,10 +199,10 @@ function formatRelativeTime(iso) {
   if (!iso) return "-";
   try {
     const diffSec = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
-    if (diffSec < 60) return "À l'instant";
-    if (diffSec < 3600) return `Il y a ${Math.floor(diffSec / 60)} min`;
-    if (diffSec < 86400) return `Il y a ${Math.floor(diffSec / 3600)} h`;
-    return `Il y a ${Math.floor(diffSec / 86400)} j`;
+    if (diffSec < 60) return t("À l'instant");
+    if (diffSec < 3600) return t("Il y a {n} min", { n: Math.floor(diffSec / 60) });
+    if (diffSec < 86400) return t("Il y a {n} h", { n: Math.floor(diffSec / 3600) });
+    return t("Il y a {n} j", { n: Math.floor(diffSec / 86400) });
   } catch {
     return iso;
   }
@@ -219,7 +220,7 @@ async function refreshMonitoring() {
       state.monitoring.kpis = data.kpis || {};
       renderMonitoringKPIs(data);
       renderMonitoring();
-      showToast("Supervision des flux actualisée en direct");
+      showToast(t("Supervision des flux actualisée en direct"));
     }
   } catch (e) {
     console.warn("Mode monitoring hors-ligne ou API indisponible", e);
@@ -239,11 +240,11 @@ function renderMonitoringKPIs(data) {
 
   if (globalEl) {
     const st = data.status || "HEALTHY";
-    globalEl.textContent = st === "HEALTHY" ? "100% NOMINAL" : (st === "ATTENTION" ? "ATTENTION" : "DÉGRADÉ");
+    globalEl.textContent = t(st === "HEALTHY" ? "100% NOMINAL" : (st === "ATTENTION" ? "ATTENTION" : "DÉGRADÉ"));
     globalEl.style.color = st === "HEALTHY" ? "var(--gov-green)" : (st === "ATTENTION" ? "var(--gov-warning)" : "var(--gov-danger)");
   }
   if (detailEl && kpis.total_sources) {
-    detailEl.textContent = `${kpis.total_sources} flux sous contrôle SLA`;
+    detailEl.textContent = t("{n} flux sous contrôle SLA", { n: kpis.total_sources });
   }
   if (rowsEl && kpis.total_rows_collected !== undefined) {
     rowsEl.textContent = kpis.total_rows_collected.toLocaleString();
@@ -255,7 +256,7 @@ function renderMonitoringKPIs(data) {
     activeEl.textContent = `${kpis.healthy_count || 0} / ${kpis.total_sources}`;
   }
   if (errEl) {
-    errEl.textContent = `${kpis.attention_count || 0} en dégradation • ${kpis.error_count || 0} en erreur`;
+    errEl.textContent = t("{a} en dégradation • {b} en erreur", { a: kpis.attention_count || 0, b: kpis.error_count || 0 });
   }
 }
 
@@ -297,7 +298,7 @@ function renderMonitoring() {
     return matchQ && matchSt;
   });
 
-  if (countEl) countEl.textContent = `${filtered.length} flux affiché${filtered.length > 1 ? "s" : ""}`;
+  if (countEl) countEl.textContent = t(filtered.length > 1 ? "{n} flux affichés" : "{n} flux affiché", { n: filtered.length });
 
   if (filtered.length === 0) {
     tbody.innerHTML = `
@@ -314,16 +315,16 @@ function renderMonitoring() {
     const pillClass = s.status.toLowerCase();
     const scoreColor = s.trust_score >= 85 ? "var(--gov-green)" : (s.trust_score >= 60 ? "var(--gov-warning)" : "var(--gov-danger)");
     const rowsStatus = s.min_rows_passed
-      ? `<span style="color:var(--gov-green);font-size:0.75rem;">✓ Seuil lignes atteint (min ${s.min_rows})</span>`
-      : `<span style="color:var(--gov-danger);font-size:0.75rem;">✗ Lignes insuffisantes (${s.row_count} / min ${s.min_rows})</span>`;
+      ? `<span style="color:var(--gov-green);font-size:0.75rem;">${t("✓ Seuil lignes atteint (min {n})", { n: s.min_rows })}</span>`
+      : `<span style="color:var(--gov-danger);font-size:0.75rem;">${t("✗ Lignes insuffisantes ({r} / min {n})", { r: s.row_count, n: s.min_rows })}</span>`;
 
     const mutBadge = (s.last_changed_utc && s.last_changed_utc === s.last_checked_utc)
-      ? `<span style="color:var(--gov-green);font-size:0.75rem;font-weight:600;">⚡ Nouvelle mutation</span>`
-      : `<span style="color:var(--text-muted);font-size:0.75rem;">Empreinte stable (SHA-256)</span>`;
+      ? `<span style="color:var(--gov-green);font-size:0.75rem;font-weight:600;">${t("⚡ Nouvelle mutation")}</span>`
+      : `<span style="color:var(--text-muted);font-size:0.75rem;">${t("Empreinte stable (SHA-256)")}</span>`;
 
     const dueBadge = s.is_due
-      ? `<span class="mon-due-badge due">⏳ Échu (Exécution due)</span>`
-      : `<span class="mon-due-badge waiting">Dans ~${Math.max(1, Math.ceil(s.seconds_until_due / 60))} min</span>`;
+      ? `<span class="mon-due-badge due">${t("⏳ Échu (Exécution due)")}</span>`
+      : `<span class="mon-due-badge waiting">${t("Dans ~{n} min", { n: Math.max(1, Math.ceil(s.seconds_until_due / 60)) })}</span>`;
 
     const historyDots = (s.history || []).slice(-7).map(h => {
       const col = h.status === "GOOD" || h.status === "UNCHANGED" ? "var(--gov-green)" : (h.status === "ATTENTION" ? "var(--gov-warning)" : "var(--gov-danger)");
@@ -339,7 +340,7 @@ function renderMonitoring() {
             <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">${s.license_spdx || 'Open'}</span>
           </div>
           <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.35rem;line-height:1.4;">${s.description || ''}</div>
-          ${s.error_message ? `<div class="mon-err-box">⚠️ <strong>Anomalie :</strong> ${s.error_message}</div>` : ''}
+          ${s.error_message ? `<div class="mon-err-box">⚠️ <strong>${t("Anomalie :")}</strong> ${s.error_message}</div>` : ''}
         </td>
         <td>
           <span class="mon-status-pill ${pillClass}">
@@ -363,7 +364,7 @@ function renderMonitoring() {
             ${rowsStatus}
           </div>
           <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.15rem;">
-            ${(s.error_message || "").includes("Champs requis vides") ? "✗ champs requis vides" : `✓ ${(s.required_fields || []).length} champs requis remplis`}
+            ${(s.error_message || "").includes("Champs requis vides") ? t("✗ champs requis vides") : t("✓ {n} champs requis remplis", { n: (s.required_fields || []).length })}
           </div>
         </td>
         <td>
@@ -392,7 +393,7 @@ function renderMonitoring() {
             ${dueBadge}
           </div>
           <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;">
-            Mutation : ${formatRelativeTime(s.last_changed_utc)}
+            ${t("Mutation :")} ${formatRelativeTime(s.last_changed_utc)}
           </div>
         </td>
       </tr>
@@ -413,11 +414,11 @@ function healthOf(d) {
 // Fraîcheur de la DONNÉE (max de la colonne temporelle), distincte de la date de collecte
 function freshness(d) {
   const to = d.coverage && d.coverage.to ? String(d.coverage.to) : "";
-  const t = Date.parse(to.length > 10 ? to.replace(" ", "T").slice(0, 19) + "Z" : to);
-  if (isNaN(t)) return d.time_column ? `colonne ${d.time_column}` : "";
-  const h = (Date.now() - t) / 36e5;
-  const age = h < 0 ? "dans le futur" : h < 48 ? `il y a ${Math.round(h)} h` : `il y a ${Math.round(h / 24)} j`;
-  return `Donnée la plus récente : ${to.slice(0, 16)} UTC (${age}) — colonne ${d.time_column}`;
+  const ts = Date.parse(to.length > 10 ? to.replace(" ", "T").slice(0, 19) + "Z" : to);
+  if (isNaN(ts)) return d.time_column ? t("colonne {c}", { c: d.time_column }) : "";
+  const h = (Date.now() - ts) / 36e5;
+  const age = h < 0 ? t("dans le futur") : h < 48 ? t("il y a {n} h", { n: Math.round(h) }) : t("il y a {n} j", { n: Math.round(h / 24) });
+  return t("Donnée la plus récente : {to} UTC ({age}) — colonne {c}", { to: to.slice(0, 16), age, c: d.time_column });
 }
 
 function coverage(d) {
@@ -434,9 +435,9 @@ function renderCatalog() {
     const hay = `${d.dataset} ${d.title} ${sourceLabel(d)}`.toLowerCase();
     return matchDomain && (!q || hay.includes(q));
   });
-  if (countEl) countEl.textContent = `${filtered.length} table${filtered.length > 1 ? "s" : ""} Gold`;
+  if (countEl) countEl.textContent = t(filtered.length > 1 ? "{n} tables Gold" : "{n} table Gold", { n: filtered.length });
   if (!filtered.length) {
-    container.innerHTML = `<p style="color:var(--text-muted);">Aucune table disponible : lancez <code>uv run openlux run</code>.</p>`;
+    container.innerHTML = `<p style="color:var(--text-muted);">${t("Aucune table disponible : lancez")} <code>uv run openlux run</code>.</p>`;
     return;
   }
   container.innerHTML = filtered.map(d => {
@@ -452,10 +453,10 @@ function renderCatalog() {
         </div>
         <h3 class="dm-title">${escapeHtml(d.title)}</h3>
         <div class="dm-source-origin"><span class="mono">${escapeHtml(d.dataset)}</span></div>
-        <p class="dm-desc">Sources : ${escapeHtml(sourceLabel(d))}<br>Nature : ${escapeHtml(origins || "—")}<br>Couverture : ${escapeHtml(coverage(d))}</p>
+        <p class="dm-desc">${t("Sources :")} ${escapeHtml(sourceLabel(d))}<br>${t("Nature :")} ${escapeHtml(origins || "—")}<br>${t("Couverture :")} ${escapeHtml(coverage(d))}</p>
       </div>
       <div class="dm-bottom-meta">
-        <span class="mono" style="color:var(--text-primary);font-weight:600;">${(d.row_count || 0).toLocaleString("fr-FR")} lignes</span>
+        <span class="mono" style="color:var(--text-primary);font-weight:600;">${(d.row_count || 0).toLocaleString(LOCALE)} ${t("lignes")}</span>
         <span class="mono" style="color:var(--lux-blue);font-weight:600;">${escapeHtml(lic)}</span>
       </div>
     </a>`;
@@ -502,19 +503,19 @@ function openDrawer(datasetName) {
   setText("drawerSla", freshness(d));
   setText("drawerLastRefresh", d.last_collected_utc || "—");
   const h = healthOf(d);
-  setText("drawerStatus", h ? `Statut des sources : ${h[0]}` : "Statut : API de supervision non joignable");
+  setText("drawerStatus", h ? t("Statut des sources : {s}", { s: h[0] }) : t("Statut : API de supervision non joignable"));
   const ids = (d.sources || []).map(s => s.source_id);
   const scores = state.monitoring.sources.filter(s => ids.includes(s.source_id)).map(s => s.trust_score);
-  setText("drawerTrust", scores.length ? `${Math.min(...scores).toFixed(1)} (min)` : "–");
-  setText("drawerRows", (d.row_count || 0).toLocaleString("fr-FR"));
-  setText("drawerLicense", `${(d.licenses || (d.sources || []).map(s => s.license_spdx)).map(l => l === "unspecified" ? "licence non précisée" : l).join(", ")}${d.commercial_use_safe ? " · usage commercial permis" : " · usage commercial à vérifier"}`);
+  setText("drawerTrust", scores.length ? t("{n} (min)", { n: Math.min(...scores).toFixed(1) }) : "–");
+  setText("drawerRows", (d.row_count || 0).toLocaleString(LOCALE));
+  setText("drawerLicense", `${(d.licenses || (d.sources || []).map(s => s.license_spdx)).map(l => l === "unspecified" ? t("licence non précisée") : l).join(", ")}${t(d.commercial_use_safe ? " · usage commercial permis" : " · usage commercial à vérifier")}`);
   const srcBox = document.getElementById("drawerSources");
   if (srcBox) {
     srcBox.innerHTML = (d.sources || []).map(s => `
       <div style="margin-bottom:0.5rem;">
-        <strong class="mono">${escapeHtml(s.source_id)}</strong> — ${escapeHtml(s.license_spdx)} — ${escapeHtml(s.data_origin)}${s.commercial_use_safe ? "" : " — usage commercial non garanti"}<br>
+        <strong class="mono">${escapeHtml(s.source_id)}</strong> — ${escapeHtml(s.license_spdx)} — ${escapeHtml(s.data_origin)}${s.commercial_use_safe ? "" : t(" — usage commercial non garanti")}<br>
         <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="mono" style="word-break:break-all;">${escapeHtml(s.url)}</a><br>
-        <span style="color:var(--text-muted);">Limites : ${escapeHtml(s.known_limitations)}</span>
+        <span style="color:var(--text-muted);">${t("Limites :")} ${escapeHtml(s.known_limitations)}</span>
       </div>`).join("");
   }
   const tbody = document.getElementById("drawerSchemaBody");
@@ -522,7 +523,7 @@ function openDrawer(datasetName) {
     <tr>
       <td class="mono font-heading" style="color:var(--text-primary)">${escapeHtml(c.name)}</td>
       <td class="mono" style="color:var(--lux-blue)">${escapeHtml(c.type)}</td>
-      <td>${escapeHtml(c.description || "")}${c.unit ? ` <span class="mono" style="color:var(--text-muted)">[${escapeHtml(c.unit)}]</span>` : ""}${c.name === d.time_column ? " · colonne temporelle" : ""}</td>
+      <td>${escapeHtml(c.description || "")}${c.unit ? ` <span class="mono" style="color:var(--text-muted)">[${escapeHtml(c.unit)}]</span>` : ""}${c.name === d.time_column ? t(" · colonne temporelle") : ""}</td>
     </tr>`).join("");
   setText("drawerSqlCode", `SELECT * FROM read_parquet('data/gold/${d.dataset}.parquet') LIMIT 50;`);
   setText("drawerMcpCode", `call_mcp_tool(server='openlux', tool='query_dataset', arguments={'dataset': '${d.dataset}', 'limit': 20})`);
@@ -549,19 +550,18 @@ const issueUrl = (title, body) => `${REPO}/issues/new?title=${encodeURIComponent
 function renderCommunity(d) {
   const url = datasetPermalink(d);
   const lic = [...new Set((d.sources || []).map(s => s.license_spdx))].join(", ") || "—";
-  const srcs = `${sourceLabel(d)} ; licences : ${lic}`;
+  const srcs = t("{s} ; licences : {l}", { s: sourceLabel(d), l: lic });
   const year = (d.last_collected_utc || "").slice(0, 4) || "s. d.";
   const today = new Date().toISOString().slice(0, 10);
   document.getElementById("drawerCiteApa").textContent =
-    `OpenLux Hub. (${year}). ${d.title} [Jeu de données, table ${d.dataset}]. ${url}. Sources : ${srcs}. Consulté le ${today}.`;
+    t("OpenLux Hub. ({y}). {title} [Jeu de données, table {d}]. {url}. Sources : {s}. Consulté le {today}.", { y: year, title: d.title, d: d.dataset, url, s: srcs, today });
   document.getElementById("drawerCiteBib").textContent =
     `@misc{openlux_${d.dataset},\n  author = {{OpenLux Hub}},\n  title = {${d.title}},\n  year = {${year}},\n` +
-    `  howpublished = {\\url{${url}}},\n  note = {Table ${d.dataset}. Sources : ${srcs}. Consulté le ${today}}\n}`;
-  document.getElementById("btnReportIssue").href = issueUrl(`[Erreur] ${d.dataset}`,
-    `Jeu : ${d.title} (${d.dataset})\nLien : ${url}\nDernière collecte : ${d.last_collected_utc || "—"}\n` +
-    `Sources : ${srcs}\n\nErreur constatée (ligne, colonne, valeur attendue) :\n`);
+    `  howpublished = {\\url{${url}}},\n  note = {${t("Table {d}. Sources : {s}. Consulté le {today}", { d: d.dataset, s: srcs, today })}}\n}`;
+  document.getElementById("btnReportIssue").href = issueUrl(`${t("[Erreur]")} ${d.dataset}`,
+    t("Jeu : {title} ({d})\nLien : {url}\nDernière collecte : {last}\nSources : {s}\n\nErreur constatée (ligne, colonne, valeur attendue) :\n", { title: d.title, d: d.dataset, url, last: d.last_collected_utc || "—", s: srcs }));
   document.getElementById("btnCopyLink").onclick = () =>
-    navigator.clipboard.writeText(url).then(() => showToast("Lien du jeu copié !"));
+    navigator.clipboard.writeText(url).then(() => showToast(t("Lien du jeu copié !")));
 }
 
 function closeDrawer() {
@@ -582,7 +582,7 @@ function closeDrawer() {
 
 function setupDrawer() {
   const req = document.getElementById("btnRequestDataset");
-  if (req) req.href = issueUrl("[Demande] ", "Données souhaitées :\nProducteur ou URL de la source :\nLicence connue :\nUsage prévu :\n");
+  if (req) req.href = issueUrl(t("[Demande]") + " ", t("Données souhaitées :\nProducteur ou URL de la source :\nLicence connue :\nUsage prévu :\n"));
   document.getElementById("drawerBackdrop")?.addEventListener("click", closeDrawer);
   document.getElementById("drawerCloseBtn")?.addEventListener("click", closeDrawer);
   window.addEventListener("keydown", e => {
@@ -653,7 +653,7 @@ function copyText(id, label) {
   const el = document.getElementById(id);
   if (!el) return;
   navigator.clipboard.writeText(el.textContent).then(() => {
-    showToast(`${label} copié dans le presse-papier !`);
+    showToast(t("{label} copié dans le presse-papier !", { label: t(label) }));
   });
 }
 
