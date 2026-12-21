@@ -6,6 +6,10 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added (site en FR, EN, DE)
+- Sélecteur de langue (FR/EN/DE) sur le site, `/entreprises.html` et `/statut.html` : `web/js/i18n.js` + dictionnaire `web/js/i18n-dict.js` (texte français → anglais, allemand). Langue : `?lang=`, sinon choix mémorisé, sinon langue du navigateur. `legal.html` reste en français.
+- `tests/test_web_i18n.py` : tout texte français des pages et tout appel `t()` doit avoir sa traduction.
+
 ### Added (quick wins entreprises)
 - `/entreprises.html` : garanties, cas d'usage et démo sans compte (aperçu + exports Excel, CSV, Parquet, GeoJSON).
 - `/statut.html` : statut public des flux, mesuré (jamais de valeur par défaut).

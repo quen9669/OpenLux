@@ -54,6 +54,8 @@
   <p id="dl" style="display:none"><a id="xl" href="#">Excel</a> · <a id="csv" href="#">CSV</a> · <a id="pq" href="#">Parquet</a> · <a id="geo" href="#">GeoJSON</a></p>
   <pre id="curl" style="display:none"></pre>
 </main>
+<script src="js/i18n-dict.js"></script>
+<script src="js/i18n.js"></script>
 <script>
 const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text ?? ""});
 const sel = document.getElementById("ds");
@@ -62,13 +64,13 @@ fetch("/v1/datasets").then(r => r.json()).then(({datasets}) => {
   sel.append(...datasets.map(d => Object.assign(el("option", d.title), {value: d.dataset})));
   const want = new URLSearchParams(location.search).get("dataset");
   if (want && window.cat[want]) sel.value = want;
-}).catch(() => { document.getElementById("meta").textContent = "Catalogue indisponible : l'API ne répond pas."; });
+}).catch(() => { document.getElementById("meta").textContent = t("Catalogue indisponible : l'API ne répond pas."); });
 document.getElementById("go").onclick = async () => {
   const id = sel.value, d = (window.cat || {})[id];
   if (!d) return;
   const res = await fetch(`/v1/data/${encodeURIComponent(id)}?limit=5`), {data, _meta} = await res.json();
-  const lic = `${(d.licenses || []).map(l => l === "unspecified" ? "licence non précisée" : l).join(", ") || "licence non renseignée"} · ${d.commercial_use_safe ? "usage commercial permis" : "usage commercial à vérifier"}`;
-  document.getElementById("meta").textContent = `${_meta.total_matched} lignes · ${lic} · dernière collecte : ${d.last_collected_utc || "—"} UTC`;
+  const lic = `${(d.licenses || []).map(l => l === "unspecified" ? t("licence non précisée") : l).join(", ") || t("licence non renseignée")} · ${t(d.commercial_use_safe ? "usage commercial permis" : "usage commercial à vérifier")}`;
+  document.getElementById("meta").textContent = t("{n} lignes · {lic} · dernière collecte : {last} UTC", {n: _meta.total_matched, lic, last: d.last_collected_utc || "—"});
   const out = document.getElementById("demoOut"), cols = data.length ? Object.keys(data[0]) : [];
   const tbl = el("table"), head = tbl.createTHead().insertRow();
   cols.forEach(c => head.append(el("th", c)));
