@@ -10,6 +10,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 - `/entreprises.html` : garanties, cas d'usage et démo sans compte (aperçu + exports Excel, CSV, Parquet, GeoJSON).
 - `/statut.html` : statut public des flux, mesuré (jamais de valeur par défaut).
 - `/v1/datasets` : `licenses` et `commercial_use_safe` par table ; fiche de jeu : licence et usage commercial.
+
+### Added (vues sectorielles)
+- `/secteurs.html` : vues immobilier, mobilité, tourisme sur les tables Gold existantes, filtre commune ou canton, licence, fraîcheur et exports ; liens depuis l'accueil et `/entreprises.html`.
 - `/v1/exports/{table}.csv?excel=true` et bouton « Excel » dans la fiche d'un jeu.
 
 ### Added (chantiers routiers)
