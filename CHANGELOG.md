@@ -6,6 +6,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added (connecteur Excel / Power BI)
+- `/connecteurs.html` : tutoriel d'import Excel et Power BI par jeu (adresse CSV stable, requête Power Query M prête à coller) ; lien depuis la démo entreprises. Tests de non-régression des exports CSV (`tests/test_bi_connectors.py`).
+
 ### Added (quick wins entreprises)
 - `/entreprises.html` : garanties, cas d'usage et démo sans compte (aperçu + exports Excel, CSV, Parquet, GeoJSON).
 - `/statut.html` : statut public des flux, mesuré (jamais de valeur par défaut).

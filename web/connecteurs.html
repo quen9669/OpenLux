@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel et Power BI · OpenLux Hub</title>
+  <meta name="description" content="Brancher Excel ou Power BI sur les données ouvertes du Luxembourg : une adresse CSV stable par jeu, actualisable, sans compte.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* POURQUOI : page autonome (comme entreprises.html), sans app.js ni dépendance */
+    body{background:var(--bg-app);color:var(--text-primary);line-height:1.6;font-family:var(--font-sans)}
+    main{max-width:860px;margin:0 auto;padding:2rem 1rem 4rem}
+    a{color:var(--lux-blue)} h1{margin:0 0 .5rem} h2{margin:2rem 0 .5rem;font-size:1.25rem}
+    select,button{font:inherit;padding:.5rem .75rem;border-radius:8px;border:1px solid var(--border-medium);background:var(--bg-surface-elevated);color:var(--text-primary)}
+    button{cursor:pointer;background:var(--lux-blue-dark)}
+    pre{background:var(--bg-code);padding:.75rem;border-radius:8px;overflow-x:auto;font-size:.8rem;white-space:pre-wrap;word-break:break-all}
+    li{margin:.25rem 0}
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; Retour au catalogue</a> · <a href="entreprises.html">Entreprises</a> · <a href="statut.html">Statut des données</a></p>
+  <h1>Excel et Power BI</h1>
+  <p>Chaque jeu a une adresse CSV stable, sans compte ni clé. Excel et Power BI la rechargent à chaque actualisation : les données restent à jour sans manipulation.</p>
+  <p><label for="ds">Jeu de données </label><select id="ds"></select></p>
+  <p id="meta" style="color:var(--text-secondary)"></p>
+
+  <h2>Excel (le plus simple)</h2>
+  <ol>
+    <li>Onglet <strong>Données</strong> &rarr; <strong>À partir du Web</strong>.</li>
+    <li>Collez l'adresse « Excel » : <pre id="urlXl"></pre></li>
+    <li>Validez : le tableau s'ouvre directement (accents, virgules décimales et séparateur déjà adaptés à Excel en français).</li>
+    <li>Pour recharger : <strong>Données</strong> &rarr; <strong>Actualiser tout</strong>.</li>
+  </ol>
+
+  <h2>Power BI Desktop</h2>
+  <ol>
+    <li><strong>Obtenir les données</strong> &rarr; <strong>Requête vide</strong> &rarr; <strong>Éditeur avancé</strong>.</li>
+    <li>Remplacez le contenu par : <pre id="mcode"></pre></li>
+    <li><strong>Fermer et appliquer</strong>, puis dans <strong>Transformer</strong> &rarr; <strong>Détecter le type de données</strong> (les nombres du CSV utilisent le point décimal).</li>
+    <li>Actualisation planifiée sur le service Power BI : source « Web », accès <strong>Anonyme</strong>, adresse publique de ce site.</li>
+  </ol>
+
+  <h2>À savoir</h2>
+  <ul>
+    <li>Un export contient tout l'historique accumulé du jeu : pour de gros jeux, filtrez dans Excel ou Power BI.</li>
+    <li>Licence et usage commercial : voir la fiche du jeu dans le <a href="./#donnees">catalogue</a>.</li>
+    <li>Le site doit être joignable depuis votre poste (réseau privé Tailscale pour l'instance interne).</li>
+  </ul>
+</main>
+<script>
+const sel = document.getElementById("ds"), $ = id => document.getElementById(id);
+const show = () => {
+  const id = sel.value, base = `${location.origin}/v1/exports/${id}.csv`;
+  $("urlXl").textContent = `${base}?excel=true`;
+  $("mcode").textContent = `let\n  Source = Csv.Document(Web.Contents("${base}"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n  Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars=true])\nin\n  Entetes`;
+  const d = (window.cat || {})[id];
+  $("meta").textContent = d ? `${d.title} · dernière collecte : ${d.last_collected_utc || "—"} UTC` : "";
+};
+fetch("/v1/datasets").then(r => r.json()).then(({datasets}) => {
+  window.cat = Object.fromEntries(datasets.map(d => [d.dataset, d]));
+  sel.append(...datasets.map(d => Object.assign(document.createElement("option"), {value: d.dataset, textContent: d.title})));
+  const want = new URLSearchParams(location.search).get("dataset");
+  if (want && window.cat[want]) sel.value = want;
+  show();
+}).catch(() => { $("meta").textContent = "Catalogue indisponible : l'API ne répond pas."; });
+sel.onchange = show;
+</script>
+</body>
+</html>
