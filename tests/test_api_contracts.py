@@ -150,3 +150,65 @@ def test_discovery_files(client: TestClient) -> None:
 def test_feed_never_invents_dates(client: TestClient) -> None:
     # POURQUOI : la table de test n'a pas de collected_at_utc : aucune date de mise à jour à publier
     assert client.get("/feed.xml").status_code == 404
+
+
+def test_excel_export_is_openable_in_fr_excel(client: TestClient) -> None:
+    # POURQUOI : Excel fr exige BOM UTF-8, séparateur `;` et virgule décimale
+    res = client.get("/v1/exports/gold_mobility_parkings.csv?excel=true")
+    assert res.status_code == 200 and "charset=utf-8" in res.headers["content-type"]
+    lines = res.content.decode("utf-8").splitlines()
+    assert (
+        lines[0]
+        == "\ufeffparking_id;parking_name;available_spaces;lat;lon;canton;observed_at_utc;source_id"
+    )
+    assert lines[1].startswith("20;Adenauer;406;49,630363;6,157175;Luxembourg;")
+    assert len(lines) == 3
+    plain = client.get("/v1/exports/gold_mobility_parkings.csv").content
+    assert not plain.startswith(b"\xef\xbb\xbf") and b"49.630363" in plain  # CSV standard intact
+    assert client.head("/v1/exports/gold_mobility_parkings.csv?excel=true").status_code == 200
+    assert client.get("/v1/exports/inconnu.csv?excel=true").status_code == 404
+
+
+def test_catalog_exposes_license_and_commercial_use(client: TestClient) -> None:
+    (d,) = client.get("/v1/datasets").json()["datasets"]
+    assert d["licenses"] == sorted(set(d["licenses"])) and d["licenses"]
+    assert d["licenses"] == sorted({s["license_spdx"] for s in d["sources"]})
+    assert d["commercial_use_safe"] is all(s["commercial_use_safe"] for s in d["sources"])
+    assert client.get("/v1/datasets/mobility_parkings").json()["licenses"] == d["licenses"]
+
+
+def test_business_pages_served_and_links_resolve(client: TestClient) -> None:
+    import re
+
+    for page in ("statut.html", "entreprises.html"):
+        res = client.get(f"/{page}")
+        assert res.status_code == 200 and "<title>" in res.text
+        for href in re.findall(r'(?:href|src)="([^"#]+)', res.text):
+            if not href.startswith(("http", "mailto")):
+                ok = {200, 503} if href == "/health" else {200}  # 503 = collecteur arrêté, normal
+                assert client.get("/" + href.split("?")[0].lstrip("/")).status_code in ok, href
+    home = client.get("/").text
+    assert 'href="entreprises.html"' in home and 'href="statut.html"' in home
+
+
+def test_status_page_contract(client: TestClient) -> None:
+    # POURQUOI : statut.html lit ces champs ; un renommage côté API casserait la page publique
+    st = client.get("/v1/status").json()
+    assert {"total_sources", "healthy_count", "attention_count", "error_count"} <= st["kpis"].keys()
+    assert {"source_id", "domain", "status", "last_checked_utc", "last_changed_utc"} <= st[
+        "sources"
+    ][0].keys()
+    assert client.get("/health").json()["etat"] in {"arrete", "degrade", "en_service"}
+
+
+def test_unspecified_license_is_never_commercial_safe() -> None:
+    # POURQUOI : sur les vraies tables Gold, « non précisée » ne peut pas annoncer « permis »
+    from openlux.publish.opendata_lu import build_catalog
+
+    cat = build_catalog()
+    assert len(cat) > 20
+    for d in cat:
+        assert d["licenses"], d["dataset"]
+        if "unspecified" in d["licenses"]:
+            assert d["commercial_use_safe"] is False, d["dataset"]
+    assert any(d["commercial_use_safe"] for d in cat)  # et les jeux CC0/CC-BY restent permis

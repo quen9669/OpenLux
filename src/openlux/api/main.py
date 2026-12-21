@@ -177,11 +177,11 @@ def export_parquet(dataset: str) -> FileResponse:
 
 
 @app.api_route("/v1/exports/{dataset}.csv", methods=["GET", "HEAD"])
-def export_csv(dataset: str) -> StreamingResponse:
+def export_csv(dataset: str, excel: bool = False) -> StreamingResponse:
     p = _get_path_or_404(dataset)
     return StreamingResponse(
-        stream_gold_export(p, False),
-        media_type="text/csv",
+        stream_gold_export(p, False, excel),
+        media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition": f'attachment; filename="{p.stem}.csv"'},
     )
 

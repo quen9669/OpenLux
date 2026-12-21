@@ -104,8 +104,11 @@ def query_gold_table(
     return con, out_cols, [dict(zip(out_cols, r, strict=False)) for r in cur.fetchall()], total
 
 
-def stream_gold_export(path: Path, is_geojson: bool):
-    """Générateur de flux CSV ou GeoJSON depuis un fichier Parquet Gold."""
+def stream_gold_export(path: Path, is_geojson: bool, excel: bool = False):
+    """Générateur de flux CSV ou GeoJSON depuis un fichier Parquet Gold.
+
+    `excel` : CSV ouvrable d'un double-clic dans Excel fr (BOM UTF-8, `;`, virgule décimale).
+    """
 
     def fmt(v: Any) -> Any:
         # POURQUOI : DECIMAL DuckDB et dates ne sont pas sérialisables tels quels en JSON
@@ -120,10 +123,17 @@ def stream_gold_export(path: Path, is_geojson: bool):
         cols = [c[0] for c in con.execute("DESCRIBE SELECT * FROM read_parquet(?)", [p]).fetchall()]
         cur = con.execute("SELECT * FROM read_parquet(?)", [p])
         if not is_geojson:
-            yield ",".join(cols) + "\n"
+            # POURQUOI : Excel (locale fr) ignore un CSV UTF-8 sans BOM et coupe sur `;`, pas `,`
+            sep, bom = (";", "\ufeff") if excel else (",", "")
+
+            def cell(x: Any) -> Any:
+                x = fmt(x)
+                return str(x).replace(".", ",") if excel and isinstance(x, float) else x
+
+            yield bom + sep.join(cols) + "\n"
             while chunk := cur.fetchmany(500):
                 buf = io.StringIO()
-                csv.writer(buf).writerows([[fmt(x) for x in r] for r in chunk])
+                csv.writer(buf, delimiter=sep).writerows([[cell(x) for x in r] for r in chunk])
                 yield buf.getvalue()
             return
         la = cols.index("lat") if "lat" in cols else -1

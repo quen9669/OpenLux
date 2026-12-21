@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entreprises · OpenLux Hub</title>
+  <meta name="description" content="Utiliser les données ouvertes du Luxembourg au travail : licence claire, fraîcheur mesurée, exports Excel, CSV et Parquet, sans compte.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* POURQUOI : page autonome et lisible sans app.js ; reprend les variables du site */
+    body{background:var(--bg-app);color:var(--text-primary);line-height:1.6;font-family:var(--font-sans)}
+    main{max-width:960px;margin:0 auto;padding:2rem 1rem 4rem}
+    a{color:var(--lux-blue)} h1{margin:0 0 .5rem} h2{margin:2.5rem 0 .75rem;font-size:1.3rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.75rem}
+    .card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:10px;padding:1rem}
+    .card h3{margin:0 0 .25rem;font-size:1rem} .card p{margin:.25rem 0;color:var(--text-secondary);font-size:.9rem}
+    select,button{font:inherit;padding:.5rem .75rem;border-radius:8px;border:1px solid var(--border-medium);background:var(--bg-surface-elevated);color:var(--text-primary)}
+    button{cursor:pointer;background:var(--lux-blue-dark)}
+    #demoOut{overflow-x:auto;margin-top:1rem} table{border-collapse:collapse;font-size:.8rem;width:100%}
+    th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--border-subtle);white-space:nowrap}
+    pre{background:var(--bg-code);padding:.75rem;border-radius:8px;overflow-x:auto;font-size:.8rem}
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; Retour au catalogue</a> · <a href="statut.html">Statut des données</a></p>
+  <h1>OpenLux pour les entreprises</h1>
+  <p>Les données publiques du Luxembourg, déjà nettoyées, avec la licence et la fraîcheur de chaque jeu. Sans compte, sans clé, sans carte bancaire.</p>
+
+  <h2>Ce qui permet de s'y fier</h2>
+  <div class="grid">
+    <div class="card"><h3>Licence claire</h3><p>Chaque jeu indique sa licence et si l'usage commercial est permis. Voir la fiche d'un jeu dans le <a href="./#donnees">catalogue</a>.</p></div>
+    <div class="card"><h3>Origine et fréquence</h3><p>Producteur, URL de la source, fréquence de mise à jour et dernière collecte sont affichés par jeu.</p></div>
+    <div class="card"><h3>Fraîcheur visible</h3><p>Une <a href="statut.html">page de statut</a> publique montre quels flux sont à jour ou en secours.</p></div>
+    <div class="card"><h3>Aucune donnée personnelle</h3><p>Filtrage Zero-PII avant stockage et textes éditoriaux exclus. Voir les <a href="legal.html">mentions légales</a>.</p></div>
+  </div>
+
+  <h2>Cas d'usage</h2>
+  <div class="grid">
+    <div class="card"><h3>Mobilité et logistique</h3><p>Chantiers, trafic, parkings, transports publics.</p><p><a href="./#dataset/gold_roadwork_segments">Chantiers</a> · <a href="./#dataset/gold_traffic_flow">Trafic</a> · <a href="./#dataset/gold_mobility_parkings">Parkings</a></p></div>
+    <div class="card"><h3>Immobilier et implantation</h3><p>Prix, permis de bâtir, statistiques par commune.</p><p><a href="./#dataset/gold_housing_prices">Prix</a> · <a href="./#dataset/gold_building_permits">Permis</a> · <a href="./#dataset/gold_statec_series">STATEC</a></p></div>
+    <div class="card"><h3>Événementiel et tourisme</h3><p>Agenda culturel, météo, jours fériés.</p><p><a href="./#dataset/gold_culture_events">Événements</a> · <a href="./#dataset/gold_weather_observations">Météo</a> · <a href="./#dataset/gold_holidays">Fériés</a></p></div>
+    <div class="card"><h3>Énergie et coûts</h3><p>Prix de l'électricité et des carburants.</p><p><a href="./#dataset/gold_electricity_spot">Électricité</a> · <a href="./#dataset/gold_fuel_prices">Carburants</a></p></div>
+    <div class="card"><h3>Risques et continuité</h3><p>Alertes officielles, grèves, perturbations.</p><p><a href="./#dataset/gold_lu_alerts">LU-Alert</a> · <a href="./#dataset/gold_strikes_news">Grèves</a> · <a href="./#dataset/gold_transit_disruptions">Perturbations</a></p></div>
+    <div class="card"><h3>Analyse et IA</h3><p>Parquet pour DuckDB ou pandas, serveur MCP pour assistants IA, notebooks prêts.</p><p><a href="./#api">API et MCP</a> · <a href="docs">OpenAPI</a></p></div>
+  </div>
+
+  <h2>Essayer en 2 minutes</h2>
+  <p>Choisissez un jeu : les premières lignes s'affichent ici, puis téléchargez-le dans le format de votre outil.</p>
+  <p><label for="ds">Jeu de données </label><select id="ds"></select> <button id="go" type="button">Voir 5 lignes</button></p>
+  <p id="meta" style="color:var(--text-secondary)"></p>
+  <div id="demoOut" role="region" aria-live="polite" aria-label="Aperçu du jeu"></div>
+  <p id="dl" style="display:none"><a id="xl" href="#">Excel</a> · <a id="csv" href="#">CSV</a> · <a id="pq" href="#">Parquet</a> · <a id="geo" href="#">GeoJSON</a></p>
+  <pre id="curl" style="display:none"></pre>
+</main>
+<script>
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text ?? ""});
+const sel = document.getElementById("ds");
+fetch("/v1/datasets").then(r => r.json()).then(({datasets}) => {
+  window.cat = Object.fromEntries(datasets.map(d => [d.dataset, d]));
+  sel.append(...datasets.map(d => Object.assign(el("option", d.title), {value: d.dataset})));
+  const want = new URLSearchParams(location.search).get("dataset");
+  if (want && window.cat[want]) sel.value = want;
+}).catch(() => { document.getElementById("meta").textContent = "Catalogue indisponible : l'API ne répond pas."; });
+document.getElementById("go").onclick = async () => {
+  const id = sel.value, d = (window.cat || {})[id];
+  if (!d) return;
+  const res = await fetch(`/v1/data/${encodeURIComponent(id)}?limit=5`), {data, _meta} = await res.json();
+  const lic = `${(d.licenses || []).map(l => l === "unspecified" ? "licence non précisée" : l).join(", ") || "licence non renseignée"} · ${d.commercial_use_safe ? "usage commercial permis" : "usage commercial à vérifier"}`;
+  document.getElementById("meta").textContent = `${_meta.total_matched} lignes · ${lic} · dernière collecte : ${d.last_collected_utc || "—"} UTC`;
+  const out = document.getElementById("demoOut"), cols = data.length ? Object.keys(data[0]) : [];
+  const tbl = el("table"), head = tbl.createTHead().insertRow();
+  cols.forEach(c => head.append(el("th", c)));
+  const body = tbl.createTBody();
+  data.forEach(r => { const tr = body.insertRow(); cols.forEach(c => tr.insertCell().textContent = r[c] ?? ""); });
+  out.replaceChildren(tbl);
+  const base = `/v1/exports/${id}`;
+  document.getElementById("xl").href = `${base}.csv?excel=true`;
+  document.getElementById("csv").href = `${base}.csv`;
+  document.getElementById("pq").href = `${base}.parquet`;
+  document.getElementById("geo").href = `${base}.geojson`;
+  document.getElementById("dl").style.display = "block";
+  const curl = document.getElementById("curl");
+  curl.textContent = `curl "${location.origin}/v1/data/${id}?limit=5"`;
+  curl.style.display = "block";
+};
+</script>
+</body>
+</html>
