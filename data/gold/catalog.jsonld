@@ -92,7 +92,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "7026859",
+            "@value": "7027515",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -228,7 +228,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "10060898",
+            "@value": "10061126",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -353,7 +353,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "189215",
+            "@value": "191246",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -412,13 +412,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
       },
       "dct:modified": {
-        "@value": "2026-12-20",
+        "@value": "2026-12-21",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-11-18",
-        "dcat:endDate": "2026-12-20"
+        "dcat:endDate": "2026-12-21"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -709,7 +709,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "55476",
+            "@value": "55738",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -837,7 +837,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "34242",
+            "@value": "34356",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -896,7 +896,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-20",
+        "@value": "2026-12-21",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -963,7 +963,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "254385",
+            "@value": "254262",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1022,7 +1022,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-20",
+        "@value": "2026-12-21",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -1303,7 +1303,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "979361",
+            "@value": "981365",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1418,7 +1418,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "113092",
+            "@value": "113985",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1531,7 +1531,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "394113",
+            "@value": "396135",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1642,7 +1642,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "134968",
+            "@value": "135448",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2049,7 +2049,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "703718",
+            "@value": "704323",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2080,13 +2080,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-20",
+        "@value": "2026-12-21",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2018-09-30",
-        "dcat:endDate": "2026-12-20"
+        "dcat:endDate": "2026-12-21"
       }
     },
     {
@@ -2881,7 +2881,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "2814626",
+            "@value": "2813790",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3082,7 +3082,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "591210",
+            "@value": "596392",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3495,7 +3495,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "344977",
+            "@value": "345255",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3608,7 +3608,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "364544",
+            "@value": "364670",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3810,7 +3810,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "15244",
+            "@value": "15247",
             "@type": "xsd:nonNegativeInteger"
           }
         },
