@@ -6,6 +6,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added (alertes sur mesure)
+- `/v1/alerts` et `/v1/alerts.atom` : alertes actives sur un trajet ou des sites (`points=lat,lon;…`, `radius_km`) croisant chantiers, trafic Cita, perturbations, grèves, météo et LU-Alert ; page `/alertes.html`. Sans compte, sans envoi, sans stockage.
+
 ### Added (quick wins entreprises)
 - `/entreprises.html` : garanties, cas d'usage et démo sans compte (aperçu + exports Excel, CSV, Parquet, GeoJSON).
 - `/statut.html` : statut public des flux, mesuré (jamais de valeur par défaut).

@@ -10,6 +10,7 @@ import contextlib
 import os
 import time
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -19,12 +20,19 @@ from fastapi.responses import (
     FileResponse,
     JSONResponse,
     PlainTextResponse,
+    Response,
     StreamingResponse,
 )
 from starlette.staticfiles import StaticFiles
 
 from openlux.api.web import API_INFO, discovery, install_http_policies
 from openlux.config import load_sources_config
+from openlux.core.alerts import (
+    MAX_RADIUS_KM,
+    alerts_atom,
+    build_alerts,
+    parse_points,
+)
 from openlux.core.gold import get_gold_table_path
 from openlux.core.gold_query import (
     get_gold_metadata,
@@ -114,6 +122,33 @@ def get_prometheus_metrics() -> PlainTextResponse:
         except duckdb.Error:
             time.sleep(0.05)
     return PlainTextResponse(text + format_run_metrics(None, sources))
+
+
+def _alerts(points: str, radius_km: float) -> tuple[list[dict[str, Any]], datetime]:
+    try:
+        pts = parse_points(points)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e)) from e
+    now = datetime.now(UTC).replace(tzinfo=None)  # POURQUOI : Gold en UTC naïf, comme les parquets
+    return build_alerts(pts, max(0.1, min(radius_km, MAX_RADIUS_KM)), now), now
+
+
+@app.get("/v1/alerts")
+def get_alerts(points: str, radius_km: float = 1.0) -> dict[str, Any]:
+    """Alertes actives sur un trajet ou des sites : `points=lat,lon;lat,lon`."""
+    alerts, now = _alerts(points, radius_km)
+    return {
+        "_meta": {"generated_utc": f"{now:%Y-%m-%dT%H:%M:%SZ}", "count": len(alerts)},
+        "alerts": alerts,
+    }
+
+
+@app.get("/v1/alerts.atom")
+def get_alerts_atom(request: Request, points: str, radius_km: float = 1.0) -> Response:
+    """Même contenu en flux Atom : à brancher sur un lecteur RSS, Teams, Slack, Zapier."""
+    alerts, now = _alerts(points, radius_km)
+    base = os.environ.get("OPENLUX_PUBLIC_URL") or str(request.base_url)
+    return Response(alerts_atom(alerts, base, now), media_type="application/atom+xml")
 
 
 @app.get("/v1/datasets")

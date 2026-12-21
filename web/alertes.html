@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alertes sur mesure · OpenLux Hub</title>
+  <meta name="description" content="Chantiers, trafic, grèves, perturbations, météo et LU-Alert sur votre trajet ou vos sites, en JSON ou en flux Atom. Sans compte.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body{background:var(--bg-app);color:var(--text-primary);line-height:1.6;font-family:var(--font-sans)}
+    main{max-width:960px;margin:0 auto;padding:2rem 1rem 4rem} a{color:var(--lux-blue)}
+    textarea,input,button{font:inherit;padding:.5rem .75rem;border-radius:8px;border:1px solid var(--border-medium);background:var(--bg-surface-elevated);color:var(--text-primary)}
+    textarea{width:100%;box-sizing:border-box} button{cursor:pointer;background:var(--lux-blue-dark)}
+    li{margin:.35rem 0} small{color:var(--text-secondary)}
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="entreprises.html">&larr; Entreprises</a></p>
+  <h1>Alertes sur mesure</h1>
+  <p>Indiquez votre trajet (plusieurs points) ou vos sites (un point chacun) : chantiers, trafic, grèves, perturbations, météo et LU-Alert actifs. Rien n'est enregistré : l'adresse du flux contient vos points et rien d'autre.</p>
+  <p><label for="pts">Points, un « latitude,longitude » par ligne</label><br>
+  <textarea id="pts" rows="4">49.6116,6.1319</textarea></p>
+  <p><label for="rad">Rayon (km) </label><input id="rad" type="number" min="0.1" max="50" step="0.1" value="1"> <button id="go" type="button">Voir les alertes</button></p>
+  <p id="feed" style="display:none">Flux à suivre dans un lecteur RSS, Teams, Slack ou Zapier : <a id="atom" href="#">Atom</a> · <a id="json" href="#">JSON</a></p>
+  <p id="msg" role="status"></p>
+  <ul id="out"></ul>
+</main>
+<script>
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text ?? ""});
+document.getElementById("go").onclick = async () => {
+  const pts = document.getElementById("pts").value.split("\n").map(s => s.trim()).filter(Boolean).join(";");
+  const q = `points=${encodeURIComponent(pts)}&radius_km=${document.getElementById("rad").value || 1}`;
+  const res = await fetch(`/v1/alerts?${q}`), msg = document.getElementById("msg");
+  if (!res.ok) { msg.textContent = "Points invalides : 1 à 20 lignes « latitude,longitude »."; return; }
+  const {alerts} = await res.json();
+  msg.textContent = `${alerts.length} alerte(s) active(s)`;
+  document.getElementById("out").replaceChildren(...alerts.map(a => {
+    const li = el("li", `[${a.type}] ${a.title}`);
+    li.append(el("small", ` · ${a.distance_km == null ? "tout le pays" : a.distance_km + " km"} · depuis ${a.since_utc ?? "?"}`));
+    return li;
+  }));
+  document.getElementById("atom").href = `/v1/alerts.atom?${q}`;
+  document.getElementById("json").href = `/v1/alerts?${q}`;
+  document.getElementById("feed").style.display = "block";
+};
+</script>
+</body>
+</html>
