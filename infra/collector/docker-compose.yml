@@ -12,6 +12,7 @@ services:
     command: ["openlux", "serve", "--host", "0.0.0.0", "--port", "8000", "--auto-sync"]
     environment:
       JCDECAUX_API_KEY: ${JCDECAUX_API_KEY:-}   # absente : backup GBFS public
+      OPENLUX_API_KEYS: ${OPENLUX_API_KEYS:-}   # nom:clé:quota_jour,... (OpenBao apps/openlux) ; absente : accès libre seul
       HEALTHCHECKS_URL: ${HEALTHCHECKS_URL:-}   # ping Healthchecks.io après chaque run (coffre)
       # POURQUOI : derrière Tailscale serve la requête arrive en http ; les URI DCAT doivent être en https
       OPENLUX_PUBLIC_URL: ${OPENLUX_PUBLIC_URL:-https://openlux.tailcbbd58.ts.net}

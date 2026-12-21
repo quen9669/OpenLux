@@ -212,3 +212,43 @@ def test_unspecified_license_is_never_commercial_safe() -> None:
         if "unspecified" in d["licenses"]:
             assert d["commercial_use_safe"] is False, d["dataset"]
     assert any(d["commercial_use_safe"] for d in cat)  # et les jeux CC0/CC-BY restent permis
+
+
+def test_api_key_quota_and_usage(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENLUX_API_KEYS", "acme:k-acme:2,beta:k-beta:5,mal:formé")
+    url, h = "/v1/data/gold_mobility_parkings", {"X-API-Key": "k-acme"}
+    assert client.get(url).status_code == 200  # sans clé : libre, non compté
+    r = client.get(url, headers=h)
+    assert r.status_code == 200 and r.headers["X-RateLimit-Remaining"] == "1"
+    assert client.get("/v1/exports/gold_mobility_parkings.csv", headers=h).status_code == 200
+    r = client.get(url, headers=h)
+    assert r.status_code == 429 and int(r.headers["Retry-After"]) > 0
+    assert r.headers["X-RateLimit-Remaining"] == "0" and "Quota" in r.json()["detail"]
+    assert client.get(url, headers={"X-API-Key": "k-beta"}).status_code == 200  # quotas isolés
+    assert client.get("/v1/datasets", headers=h).status_code == 200  # catalogue non compté
+    u = client.get("/v1/usage", headers={"X-API-Key": "k-beta"}).json()
+    assert (u["client"], u["used"], u["quota"]) == ("beta", 1, 5)  # /v1/usage ne consomme rien
+
+
+def test_api_key_rejections_and_cors(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    url = "/v1/data/gold_mobility_parkings"
+    assert client.get(url, headers={"X-API-Key": "x"}).status_code == 401  # aucune clé configurée
+    monkeypatch.setenv("OPENLUX_API_KEYS", "acme:k-acme:1")
+    assert client.get(url, headers={"X-API-Key": "x"}).status_code == 401
+    assert client.get("/v1/usage", headers={"X-API-Key": ""}).status_code == 401
+    assert client.get("/v1/usage").status_code in (404, 405)  # sans clé : pas de compteur
+    pre = client.options(
+        url,
+        headers={
+            "Origin": "https://a.b",
+            "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Headers": "x-api-key",
+        },
+    )
+    assert (
+        pre.status_code == 200
+        and "x-api-key" in pre.headers["access-control-allow-headers"].lower()
+    )
+    assert client.get(url, headers={"X-API-Key": "k-acme"}).status_code == 200
+    r = client.get(url, headers={"X-API-Key": "k-acme", "Origin": "https://a.b"})
+    assert r.status_code == 429 and r.headers["access-control-allow-origin"] == "*"

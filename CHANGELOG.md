@@ -6,6 +6,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added (clé API et quotas)
+- En-tête `X-API-Key` : quota quotidien par entreprise sur `/v1/data/*` et `/v1/exports/*`, `429` + `Retry-After`, `X-RateLimit-*`, `401` si clé inconnue, `/v1/usage`. Sans clé : accès libre inchangé.
+
 ### Added (quick wins entreprises)
 - `/entreprises.html` : garanties, cas d'usage et démo sans compte (aperçu + exports Excel, CSV, Parquet, GeoJSON).
 - `/statut.html` : statut public des flux, mesuré (jamais de valeur par défaut).

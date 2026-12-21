@@ -79,6 +79,7 @@ de la commune actuelle. Les codes canton STATEC passent par `ref_cantons_statec.
 | `publish/dcat.py` | `dcat:Catalog` DCAT-AP 3.0 + HVD en JSON-LD : un `dcat:Dataset` par table Gold, distributions Parquet (GitHub) + CSV/GeoJSON (API, si URL publique connue), `dcat:DataService`, vocabulaires NAL UE (thème, fréquence, format, langue, pays, licence). |
 | `publish/community.py` | Vues dérivées du même catalogue : `docs/DATA_CATALOG.md` (régénéré avec `catalog.json`) et flux Atom (date d'entrée = dernière collecte mesurée). |
 | `api/main.py`, `mcp/server.py` | REST (`/v1/datasets`, `/v1/datasets/{id}`, `/v1/data`, `/v1/exports`, `/v1/status`, `/catalog.jsonld`, `/datapackage.json`) et 4 outils MCP. |
+| `api/keys.py` | Clés API par entreprise (`OPENLUX_API_KEYS="nom:clé:quota_jour,..."`, secret OpenBao `apps/openlux`) : sur `/v1/data/*`, `/v1/exports/*` et `/v1/usage`, un `X-API-Key` est vérifié (401) et compté par jour UTC dans `data/api_usage.sqlite` (sqlite3 stdlib) ; au-delà du quota : 429 + `Retry-After`. Sans clé, accès libre non compté (aucune IP stockée). |
 | `api/web.py` | Politique HTTP (CORS lecture seule, ETag/Last-Modified/Cache-Control, 304), métadonnées OpenAPI, `/robots.txt`, `/sitemap.xml` et `/feed.xml` (Atom). |
 
 ## 5. Tables Gold (25)
