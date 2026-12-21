@@ -24,7 +24,7 @@
 </head>
 <body>
 <main>
-  <p><a href="./">&larr; Retour au catalogue</a> · <a href="statut.html">Statut des données</a></p>
+  <p><a href="./">&larr; Retour au catalogue</a> · <a href="statut.html">Statut des données</a> · <a href="connecteurs.html">Excel et Power BI</a></p>
   <h1>OpenLux pour les entreprises</h1>
   <p>Les données publiques du Luxembourg, déjà nettoyées, avec la licence et la fraîcheur de chaque jeu. Sans compte, sans clé, sans carte bancaire.</p>
 
@@ -51,7 +51,7 @@
   <p><label for="ds">Jeu de données </label><select id="ds"></select> <button id="go" type="button">Voir 5 lignes</button></p>
   <p id="meta" style="color:var(--text-secondary)"></p>
   <div id="demoOut" role="region" aria-live="polite" aria-label="Aperçu du jeu"></div>
-  <p id="dl" style="display:none"><a id="xl" href="#">Excel</a> · <a id="csv" href="#">CSV</a> · <a id="pq" href="#">Parquet</a> · <a id="geo" href="#">GeoJSON</a></p>
+  <p id="dl" style="display:none"><a id="xl" href="#">Excel</a> (<a id="bi" href="connecteurs.html">brancher Excel / Power BI</a>) · <a id="csv" href="#">CSV</a> · <a id="pq" href="#">Parquet</a> · <a id="geo" href="#">GeoJSON</a></p>
   <pre id="curl" style="display:none"></pre>
 </main>
 <script>
@@ -78,6 +78,7 @@ document.getElementById("go").onclick = async () => {
   const base = `/v1/exports/${id}`;
   document.getElementById("xl").href = `${base}.csv?excel=true`;
   document.getElementById("csv").href = `${base}.csv`;
+  document.getElementById("bi").href = `connecteurs.html?dataset=${id}`;
   document.getElementById("pq").href = `${base}.parquet`;
   document.getElementById("geo").href = `${base}.geojson`;
   document.getElementById("dl").style.display = "block";
