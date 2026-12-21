@@ -9,13 +9,18 @@
   ],
   "hvd": "meteorological",
   "frequency": "UPDATE_CONT",
-  "row_count": 735725,
+  "licenses": [
+   "CC-BY-4.0",
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
+  "row_count": 735727,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-21 11:00:00"
+   "to": "2026-12-21 11:38:00"
   },
-  "last_collected_utc": "2026-12-21 11:00:32",
+  "last_collected_utc": "2026-12-21 11:38:43",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -236,6 +241,10 @@
   ],
   "hvd": "environment",
   "frequency": "HOURLY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 3837600,
   "time_column": "observed_at_utc",
   "coverage": {
@@ -438,13 +447,17 @@
   ],
   "hvd": "environment",
   "frequency": "HOURLY",
-  "row_count": 131682,
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
+  "row_count": 131898,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-18 17:45:00",
-   "to": "2026-12-21 10:00:00"
+   "to": "2026-12-21 11:15:00"
   },
-  "last_collected_utc": "2026-12-21 10:14:34",
+  "last_collected_utc": "2026-12-21 11:17:36",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -539,6 +552,10 @@
   ],
   "hvd": "environment",
   "frequency": "DAILY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 15,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -646,6 +663,10 @@
   ],
   "hvd": "meteorological",
   "frequency": "HOURLY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 16,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -740,13 +761,19 @@
   ],
   "hvd": "mobility",
   "frequency": "UPDATE_CONT",
-  "row_count": 1192,
+  "licenses": [
+   "CC0-1.0",
+   "etalab-2.0",
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
+  "row_count": 1193,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
-   "to": "2026-12-21 10:33:45"
+   "to": "2026-12-21 11:20:01"
   },
-  "last_collected_utc": "2026-12-21 11:00:34",
+  "last_collected_utc": "2026-12-21 11:38:43",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -928,6 +955,10 @@
   ],
   "hvd": "mobility",
   "frequency": "DAILY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 811,
   "time_column": "start_time_utc",
   "coverage": {
@@ -1080,6 +1111,10 @@
   ],
   "hvd": "mobility",
   "frequency": "DAILY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 904,
   "time_column": "start_time_utc",
   "coverage": {
@@ -1361,6 +1396,10 @@
   ],
   "hvd": "mobility",
   "frequency": "DAILY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 94,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -1522,13 +1561,19 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 329,
+  "licenses": [
+   "CC0-1.0",
+   "ODbL-1.0",
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
+  "row_count": 330,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2025-11-16 23:00:00",
-   "to": "2026-12-21 07:08:00"
+   "to": "2026-12-21 11:10:00"
   },
-  "last_collected_utc": "2026-12-21 10:24:03",
+  "last_collected_utc": "2026-12-21 11:38:45",
   "standards": [
    "SIRI SX"
   ],
@@ -1646,13 +1691,17 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 189054,
+  "licenses": [
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
+  "row_count": 189066,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-21 10:55:26"
+   "to": "2026-12-21 11:30:24"
   },
-  "last_collected_utc": "2026-12-21 11:00:38",
+  "last_collected_utc": "2026-12-21 11:38:45",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1796,13 +1845,17 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 47154,
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
+  "row_count": 47212,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-21 11:00:00"
+   "to": "2026-12-21 11:38:00"
   },
-  "last_collected_utc": "2026-12-21 11:00:38",
+  "last_collected_utc": "2026-12-21 11:38:46",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -1945,13 +1998,17 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
-  "row_count": 887956,
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
+  "row_count": 889008,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-21 11:00:38"
+   "to": "2026-12-21 11:38:46"
   },
-  "last_collected_utc": "2026-12-21 11:00:38",
+  "last_collected_utc": "2026-12-21 11:38:46",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2063,13 +2120,17 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
-  "row_count": 4698,
+  "licenses": [
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
+  "row_count": 4704,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-21 11:08:49"
+   "to": "2026-12-21 11:44:26"
   },
-  "last_collected_utc": "2026-12-21 11:08:55",
+  "last_collected_utc": "2026-12-21 11:44:31",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2182,6 +2243,10 @@
   ],
   "hvd": null,
   "frequency": "DAILY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 77,
   "time_column": "reference_month",
   "coverage": {
@@ -2250,6 +2315,10 @@
   ],
   "hvd": "statistics",
   "frequency": "DAILY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 947,
   "time_column": "reference_month",
   "coverage": {
@@ -2321,6 +2390,10 @@
   ],
   "hvd": "statistics",
   "frequency": "DAILY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 34972,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -2563,6 +2636,10 @@
   ],
   "hvd": null,
   "frequency": "DAILY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 104284,
   "time_column": "observed_at_utc",
   "coverage": {
@@ -2644,6 +2721,10 @@
   ],
   "hvd": "statistics",
   "frequency": "DAILY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 36186,
   "time_column": "reference_month",
   "coverage": {
@@ -2725,6 +2806,10 @@
   ],
   "hvd": "statistics",
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 1040,
   "time_column": "reference_year",
   "coverage": {
@@ -2820,6 +2905,10 @@
   ],
   "hvd": "statistics",
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 3382,
   "time_column": "reference_year",
   "coverage": {
@@ -2922,6 +3011,11 @@
   ],
   "hvd": null,
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC0-1.0",
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
   "row_count": 435,
   "time_column": "holiday_date",
   "coverage": {
@@ -3050,6 +3144,10 @@
   ],
   "hvd": "geospatial",
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 527,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -3211,6 +3309,10 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 10,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -3335,6 +3437,10 @@
   ],
   "hvd": "mobility",
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 2824,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -3454,6 +3560,10 @@
   ],
   "hvd": "mobility",
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 667722,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -3572,6 +3682,10 @@
   ],
   "hvd": "mobility",
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC-BY-4.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 96527,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -3636,13 +3750,17 @@
   ],
   "hvd": "mobility",
   "frequency": "UPDATE_CONT",
-  "row_count": 108714,
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
+  "row_count": 108963,
   "time_column": "hour_utc",
   "coverage": {
    "from": "2026-12-02 21:00:00",
-   "to": "2026-12-21 10:00:00"
+   "to": "2026-12-21 11:00:00"
   },
-  "last_collected_utc": "2026-12-21 11:00:44",
+  "last_collected_utc": "2026-12-21 11:38:47",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -3815,6 +3933,10 @@
   ],
   "hvd": null,
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 3259,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -3977,6 +4099,11 @@
   ],
   "hvd": null,
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC0-1.0",
+   "ODbL-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 1024,
   "time_column": "collected_at_utc",
   "coverage": {
@@ -4101,6 +4228,10 @@
   ],
   "hvd": null,
   "frequency": "WEEKLY",
+  "licenses": [
+   "CC0-1.0"
+  ],
+  "commercial_use_safe": true,
   "row_count": 3146,
   "time_column": "filing_date",
   "coverage": {
@@ -4181,6 +4312,10 @@
   ],
   "hvd": null,
   "frequency": "DAILY",
+  "licenses": [
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
   "row_count": 5777,
   "time_column": "start_utc",
   "coverage": {
@@ -4434,6 +4569,10 @@
   ],
   "hvd": null,
   "frequency": "DAILY",
+  "licenses": [
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
   "row_count": 4244,
   "time_column": "start_utc",
   "coverage": {
@@ -4729,13 +4868,17 @@
   ],
   "hvd": null,
   "frequency": "HOURLY",
+  "licenses": [
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
   "row_count": 166,
   "time_column": "published_at_utc",
   "coverage": {
    "from": "2012-10-02 07:00:00",
    "to": "2026-12-11 08:00:00"
   },
-  "last_collected_utc": "2026-12-21 10:14:37",
+  "last_collected_utc": "2026-12-21 11:17:40",
   "standards": [
    "RSS 2.0"
   ],
@@ -4811,6 +4954,12 @@
   ],
   "hvd": null,
   "frequency": "UPDATE_CONT",
+  "licenses": [
+   "CC-BY-4.0",
+   "CC0-1.0",
+   "unspecified"
+  ],
+  "commercial_use_safe": false,
   "row_count": 1212,
   "time_column": "context_date",
   "coverage": {
