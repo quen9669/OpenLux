@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statut · OpenLux Hub</title>
+  <meta name="description" content="État public des flux de données OpenLux : fraîcheur, dernière collecte et incidents en cours.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* POURQUOI : page autonome (sans app.js) pour rester lisible même si le portail est lent */
+    body{background:var(--bg-app);color:var(--text-primary);line-height:1.6;font-family:var(--font-sans)}
+    main{max-width:960px;margin:0 auto;padding:2rem 1rem 4rem}
+    a{color:var(--lux-blue)} h1{margin:0 0 .25rem}
+    #banner{padding:1rem 1.25rem;border-radius:12px;font-weight:700;margin:1.25rem 0;border:1px solid var(--border-medium)}
+    .ok{background:var(--gov-green-bg)} .warn{background:var(--gov-warning-bg)} .ko{background:var(--gov-danger-bg)}
+    .kpis{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+    .kpis div{flex:1 1 150px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:10px;padding:.75rem 1rem}
+    .kpis b{display:block;font-size:1.5rem}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--border-subtle)}
+    .pill{font-weight:700;white-space:nowrap}
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="./">&larr; Retour au catalogue</a> · <a href="entreprises.html">Entreprises</a></p>
+  <h1>Statut des données</h1>
+  <p>Mesuré à chaque collecte, sans valeur par défaut : une source jamais mesurée reste « Non mesuré ».</p>
+  <div id="banner" role="status">Chargement…</div>
+  <div class="kpis" id="kpis"></div>
+  <table>
+    <caption class="sr-only" style="position:absolute;left:-9999px">Statut de chaque flux</caption>
+    <thead><tr><th>Flux</th><th>Domaine</th><th>État</th><th>Dernière vérification (UTC)</th><th>Dernier changement (UTC)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p style="color:var(--text-muted);font-size:.85rem">Un flux de secours (« ATTENTION ») signifie que la source principale est indisponible : les données restent publiées. Données JSON : <a href="/v1/status">/v1/status</a> · <a href="/health">/health</a>.</p>
+</main>
+<script>
+const LABEL = {GOOD: ["Opérationnel", "ok"], UNCHANGED: ["Opérationnel", "ok"], ATTENTION: ["Dégradé (secours)", "warn"], ERROR: ["Incident", "ko"], NOT_TESTED: ["Non mesuré", "warn"]};
+const RANK = {ERROR: 0, ATTENTION: 1, NOT_TESTED: 2, GOOD: 3, UNCHANGED: 3};
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), {textContent: text, className: cls || ""});
+const when = v => (v ? String(v).replace("T", " ").slice(0, 16) : "—");
+async function main() {
+  const banner = document.getElementById("banner");
+  try {
+    const [st, hr] = await Promise.all([fetch("/v1/status").then(r => r.json()), fetch("/health")]);
+    const h = await hr.json();
+    const k = st.kpis, down = h.etat === "arrete";
+    banner.textContent = down ? "Collecteur à l'arrêt : aucune vérification récente."
+      : k.error_count ? `${k.error_count} flux en incident sur ${k.total_sources}.`
+      : k.attention_count ? `Tous les flux publient ; ${k.attention_count} sur secours ou à surveiller.`
+      : "Tous les flux sont opérationnels.";
+    banner.className = down || k.error_count ? "ko" : k.attention_count ? "warn" : "ok";
+    const kp = document.getElementById("kpis");
+    for (const [n, v] of [["Flux suivis", k.total_sources], ["Opérationnels", k.healthy_count], ["Surveillés", k.attention_count], ["En incident", k.error_count]]) {
+      const d = el("div", n); d.prepend(el("b", v)); kp.append(d);
+    }
+    const rows = [...st.sources].sort((a, b) => (RANK[a.status] ?? 2) - (RANK[b.status] ?? 2) || a.source_id.localeCompare(b.source_id));
+    document.getElementById("rows").append(...rows.map(s => {
+      const [txt, cls] = LABEL[s.status] || [s.status, "warn"], tr = document.createElement("tr");
+      tr.append(el("td", s.source_id), el("td", s.domain), el("td", txt, `pill ${cls}`), el("td", when(s.last_checked_utc)), el("td", when(s.last_changed_utc)));
+      return tr;
+    }));
+  } catch (e) {
+    banner.textContent = "Statut indisponible : l'API ne répond pas.";
+    banner.className = "ko";
+  }
+}
+main();
+</script>
+</body>
+</html>

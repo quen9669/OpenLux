@@ -507,7 +507,7 @@ function openDrawer(datasetName) {
   const scores = state.monitoring.sources.filter(s => ids.includes(s.source_id)).map(s => s.trust_score);
   setText("drawerTrust", scores.length ? `${Math.min(...scores).toFixed(1)} (min)` : "–");
   setText("drawerRows", (d.row_count || 0).toLocaleString("fr-FR"));
-  setText("drawerLicense", [...new Set((d.sources || []).map(s => s.license_spdx))].join(", "));
+  setText("drawerLicense", `${(d.licenses || (d.sources || []).map(s => s.license_spdx)).map(l => l === "unspecified" ? "licence non précisée" : l).join(", ")}${d.commercial_use_safe ? " · usage commercial permis" : " · usage commercial à vérifier"}`);
   const srcBox = document.getElementById("drawerSources");
   if (srcBox) {
     srcBox.innerHTML = (d.sources || []).map(s => `
@@ -528,6 +528,7 @@ function openDrawer(datasetName) {
   setText("drawerMcpCode", `call_mcp_tool(server='openlux', tool='query_dataset', arguments={'dataset': '${d.dataset}', 'limit': 20})`);
   document.getElementById("btnDlParquet").href = `/v1/exports/${d.dataset}.parquet`;
   document.getElementById("btnDlCsv").href = `/v1/exports/${d.dataset}.csv`;
+  document.getElementById("btnDlExcel").href = `/v1/exports/${d.dataset}.csv?excel=true`;
   renderCommunity(d);
   if (isDrawerOpen()) return;
   drawerOpener = document.activeElement;

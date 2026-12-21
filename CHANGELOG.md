@@ -6,6 +6,12 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added (quick wins entreprises)
+- `/entreprises.html` : garanties, cas d'usage et démo sans compte (aperçu + exports Excel, CSV, Parquet, GeoJSON).
+- `/statut.html` : statut public des flux, mesuré (jamais de valeur par défaut).
+- `/v1/datasets` : `licenses` et `commercial_use_safe` par table ; fiche de jeu : licence et usage commercial.
+- `/v1/exports/{table}.csv?excel=true` et bouton « Excel » dans la fiche d'un jeu.
+
 ### Added (chantiers routiers)
 - `gold_roadwork_segments` : table nationale des chantiers (PCH KML + DATEX, Ville de Luxembourg, Esch-sur-Alzette) avec tracé GeoJSON A→B, période, restriction et commune. Doublons DATEX/KML repérés dans `duplicate_of` (KML = source principale, DATEX = backup).
 - `gold_traffic_regulations` : réglementations permanentes (tunnels, ponts, vitesses, dépassement), séparées des chantiers.

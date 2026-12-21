@@ -79,6 +79,11 @@ def _describe(con: duckdb.DuckDBPyConnection, p: Path, sources: dict, cat: dict)
         "themes": info.get("themes", []),
         "hvd": info.get("hvd"),
         "frequency": _frequency(min((s.cadence_minutes for s in srcs), default=None)),
+        # POURQUOI : répond à « usage au travail ? » sans ouvrir chaque source
+        "licenses": sorted({s.license_spdx for s in srcs}),
+        # POURQUOI : licence « unspecified » = droit de réutilisation non établi, jamais « permis »
+        "commercial_use_safe": bool(srcs)
+        and all(s.commercial_use_safe and s.license_spdx != "unspecified" for s in srcs),
         "row_count": n,
         "time_column": tc,
         "coverage": {"from": cov[0], "to": cov[1]} if cov else None,
