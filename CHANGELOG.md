@@ -6,6 +6,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Changed (un seul site)
+- Le portail 3D remplace l'ancien site sur `/` ; `/3d/` et le nom `openlux-3d` sont supprimés (ADR 009). Il reçoit FR/EN/DE, l'export Excel et les liens Entreprises, Secteurs, Statut.
+
 ### Added (clé API et quotas)
 - En-tête `X-API-Key` : quota quotidien par entreprise sur `/v1/data/*` et `/v1/exports/*`, `429` + `Retry-After`, `X-RateLimit-*`, `401` si clé inconnue, `/v1/usage`. Sans clé : accès libre inchangé.
 ### Added (connecteur Excel / Power BI)
