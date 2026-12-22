@@ -80,7 +80,7 @@ def test_every_static_french_text_is_translated():
 def test_every_dynamic_t_call_is_translated():
     d = load_dict()
     missing = []
-    for f in ["js/app.js", *PAGES]:
+    for f in ["js/app.js", "js/luxembourg-3d.js", *PAGES]:
         src = (WEB / f).read_text(encoding="utf-8")
         # t("clé", …) et t(cond ? "a" : "b", …) ; les clés peuvent contenir \n
         call_re = r"(?<![\w.])t\(((?:[^()\"]|\"(?:[^\"\\]|\\.)*\")*?)(?:,\s*\{|\))"
@@ -97,7 +97,7 @@ def test_pages_load_dictionary_before_script():
         html = (WEB / page).read_text(encoding="utf-8")
         order = [html.index(s) for s in ("js/i18n-dict.js", "js/i18n.js")]
         assert order == sorted(order), page
-        later = "js/app.js" if page == "index.html" else "<script>\n"
+        later = "js/lux-geo.js" if page == "index.html" else "<script>\n"
         assert html.index("js/i18n.js") < html.index(later), page
 
 

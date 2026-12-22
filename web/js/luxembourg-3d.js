@@ -32,8 +32,8 @@
     { label: "A64/A1 · Autobahn (DE)", lat: 49.70, lon: 6.62, color: "#F59E0B", ox: 42, oy: 10 },
     { label: "Rail · SNCB (BE)", lat: 49.68, lon: 5.66, color: "#6366F1", ox: -40, oy: 4 },
     { label: "Findel ELLX · MeteoLux", lat: 49.55, lon: 6.48, color: "#00A1DE", ox: 36, oy: 16 },
-    { label: "CAMS · Air & Pollens (N)", lat: 50.14, lon: 5.95, color: "#10B981", ox: -28, oy: -14 },
-    { label: "AGE · 42 Stations Crues", lat: 49.94, lon: 5.72, color: "#38BDF8", ox: -42, oy: -10 },
+    { label: t("CAMS · Air & Pollens (N)"), lat: 50.14, lon: 5.95, color: "#10B981", ox: -28, oy: -14 },
+    { label: t("AGE · 42 Stations Crues"), lat: 49.94, lon: 5.72, color: "#38BDF8", ox: -42, oy: -10 },
     { label: "SMARD · Prix Spot DE-LU", lat: 49.90, lon: 6.56, color: "#A855F7", ox: 42, oy: -12 },
   ];
 
@@ -41,7 +41,7 @@
   const HVD_CATEGORIES = [
     {
       id: "meteo",
-      label: "Météorologie · HVD",
+      label: t("Météorologie · HVD"),
       datasets: 2,
       color: "#00A1DE",
       angle: Math.PI * 0.08,
@@ -56,7 +56,7 @@
     },
     {
       id: "env",
-      label: "Environnement · HVD",
+      label: t("Environnement · HVD"),
       datasets: 3,
       color: "#10B981",
       angle: -Math.PI * 0.72,
@@ -70,7 +70,7 @@
     },
     {
       id: "mobility",
-      label: "Mobilité · HVD",
+      label: t("Mobilité · HVD"),
       datasets: 5,
       color: "#3B82F6",
       angle: Math.PI * 0.48,
@@ -84,7 +84,7 @@
     },
     {
       id: "stats",
-      label: "Statistiques · HVD",
+      label: t("Statistiques · HVD"),
       datasets: 4,
       color: "#6366F1",
       angle: Math.PI * 0.88,
@@ -98,7 +98,7 @@
     },
     {
       id: "geospatial",
-      label: "Géospatial · HVD",
+      label: t("Géospatial · HVD"),
       datasets: 1,
       color: "#06B6D4",
       angle: -Math.PI * 0.32,
@@ -617,9 +617,9 @@
 
     drawMedallionLayers(ctx, alpha, dt) {
       const planes = [
-        { y: -72, label: "BRONZE · Archives .json.gz Immuables", color: "#F59E0B", fill: "rgba(245, 158, 11, 0.07)" },
-        { y: 0, label: "SILVER · dbt SQL + Sanitizer Zero-PII", color: "#00A1DE", fill: "rgba(0, 161, 222, 0.08)" },
-        { y: 74, label: "GOLD · 31 Tables Parquet ZSTD", color: "#10B981", fill: "rgba(16, 185, 129, 0.09)" },
+        { y: -72, label: t("BRONZE · Archives .json.gz Immuables"), color: "#F59E0B", fill: "rgba(245, 158, 11, 0.07)" },
+        { y: 0, label: t("SILVER · dbt SQL + Sanitizer Zero-PII"), color: "#00A1DE", fill: "rgba(0, 161, 222, 0.08)" },
+        { y: 74, label: t("GOLD · 31 Tables Parquet ZSTD"), color: "#10B981", fill: "rgba(16, 185, 129, 0.09)" },
       ];
 
       ctx.save();
@@ -1038,7 +1038,7 @@
         // Measure frosted obsidian pill label
         const titleFont = compact ? "600 9.5px 'Inter', sans-serif" : "600 10.5px 'Inter', sans-serif";
         const subFont = compact ? "600 8px 'JetBrains Mono', monospace" : "600 8.8px 'JetBrains Mono', monospace";
-        const subText = `${pole.datasets} dataset${pole.datasets > 1 ? "s" : ""} · UE 2023/138`;
+        const subText = `${t(pole.datasets > 1 ? "{n} datasets" : "{n} dataset", { n: pole.datasets })} · UE 2023/138`;
 
         ctx.font = titleFont;
         const titleW = ctx.measureText(pole.label).width;
