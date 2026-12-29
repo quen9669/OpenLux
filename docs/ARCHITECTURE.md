@@ -14,7 +14,7 @@ source est déclarée (`data_origin` : `official`, `model`, `community`, `press`
 
 ```mermaid
 flowchart LR
-    TOML["config/sources.toml<br/>54 flux vérifiés"] --> COL["collector.py<br/>primaire → backup<br/>2 essais, SHA-256"]
+    TOML["config/sources.toml<br/>55 flux vérifiés"] --> COL["collector.py<br/>primaire → backup<br/>2 essais, SHA-256"]
     COL -->|parser + sanitizer| BRZ[("Bronze<br/>data/bronze/{id}/AAAA/MM/JJ/*.json.gz")]
     BRZ --> STG["dbt staging<br/>schéma explicite par domaine"]
     SEEDS["seeds officiels<br/>communes, Vel'oh, stations hydro,<br/>points modèle"] --> STG
@@ -64,7 +64,7 @@ de la commune actuelle. Les codes canton STATEC passent par `ref_cantons_statec.
 | `core/health.py` | `/health` (en_service / degrade / arrete), `/vitrine.json`, ping heartbeat Healthchecks.io. |
 | `core/collector.py` | Collecte primaire → backup, 2 essais, jetons d'URL (`{today}`, `{last_year}`…), sanitisation, Bronze. |
 | `core/parsers.py` | Helpers (`_utc`, `_f`, `_x`) + DATEX II (CITA v2/v3, Bison Futé), Autobahn, infos trafic VdL. |
-| `core/parsers_transit.py` | SNCF SIRI SX, SNCB iRail, messages bus VdL. |
+| `core/parsers_transit.py` | SNCF SIRI SX, SNCB iRail, messages bus VdL, P+R CFL (DATEX II). |
 | `core/parsers_env.py` | Open-Meteo (météo, air, pollen), MeteoLux Findel, niveaux d'eau AGE, baignade, prix spot. |
 | `core/parsers_city.py` | Vel'oh (JCDecaux v3, GBFS), parkings VdL, Chargy KML, OpenSky, chantiers VdL. |
 | `core/parsers_civic.py` | Fériés LU et OpenHolidays, MeteoAlarm, pétitions CHD, ADEM, LUSTAT SDMX, carburants. |

@@ -30,6 +30,7 @@ def run(parser: str, fixture: str) -> list[dict]:
         ("bathing_sites", "bathing_status.json", "site_id"),
         ("veloh_gbfs_status", "gbfs_station_status.json", "station_number"),
         ("vdl_parking", "vdl_parking.json", "parking_id"),
+        ("cfl_parking_datex", "cfl_parking_datex.xml", "parking_id"),
         ("chargy_kml", "chargy.kml", "site_name"),
         ("vdl_roadworks", "vdl_roadworks_layer1.json", "work_id"),
         ("vdl_roadworks", "vdl_roadworks_layer5.json", "work_id"),

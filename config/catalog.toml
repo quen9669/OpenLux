@@ -206,10 +206,10 @@ columns.is_renting = ["Station en service", ""]
 columns.capacity = ["Capacité totale", "emplacement"]
 
 [tables.gold_mobility_parkings]
-title = "Occupation des parkings (Ville)"
+title = "Occupation des parkings (Ville et P+R CFL)"
 domain = "Mobilité"
 standards = ["GeoJSON (EPSG:4326)"]
-description = "Places libres et taux d'occupation des parkings publics de la Ville de Luxembourg."
+description = "Places libres et taux d'occupation des parkings publics de la Ville de Luxembourg et des P+R CFL."
 themes = ["TRAN", "REGI"]
 columns.parking_id = ["Identifiant du parking", ""]
 columns.parking_name = ["Nom du parking", ""]
