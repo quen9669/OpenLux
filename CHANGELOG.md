@@ -6,6 +6,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Added (P+R CFL)
+- Flux `parkings_cfl` (DATEX II, toutes les 15 min) : places libres et capacité des P+R CFL dans `gold_mobility_parkings`.
+
 ### Changed (un seul site)
 - Le portail 3D remplace l'ancien site sur `/` ; `/3d/` et le nom `openlux-3d` sont supprimés (ADR 009). Il reçoit FR/EN/DE, l'export Excel et les liens Entreprises, Secteurs, Statut.
 

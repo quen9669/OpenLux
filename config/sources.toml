@@ -346,6 +346,26 @@ required_fields = ["parking_id", "observed_at", "available_spaces"]
 min_rows = 10
 
 [[sources]]
+id = "parkings_cfl"
+domain = "mobility_parkings"
+description = "Occupation en temps réel des P+R CFL (DATEX II)"
+semantic_summary = "Places libres et capacité voitures des parkings relais CFL aux gares."
+known_limitations = "P+R équipés du comptage CFL uniquement ; pas d'historique publié ; places PMR et bornes non collectées."
+parser = "cfl_parking_datex"
+cadence_minutes = 15
+sla_minutes = 60
+license_spdx = "unspecified"
+commercial_use_safe = false
+data_origin = "official"
+[sources.primary]
+url = "https://pr-mobile-a.cfl.lu/DatexII"
+[sources.quality]
+max_data_age_days = 1
+freshness_column = "gold_mobility_parkings.observed_at_utc"
+required_fields = ["parking_id", "observed_at", "available_spaces"]
+min_rows = 5
+
+[[sources]]
 id = "chargy_stations"
 domain = "mobility_charging"
 description = "Bornes de recharge publiques Chargy : état en direct de chaque connecteur"
