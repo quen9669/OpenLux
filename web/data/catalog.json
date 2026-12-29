@@ -14,13 +14,13 @@
    "CC0-1.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 739121,
+  "row_count": 739135,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-29 22:30:00"
+   "to": "2026-12-29 23:02:00"
   },
-  "last_collected_utc": "2026-12-29 22:30:52",
+  "last_collected_utc": "2026-12-29 23:02:25",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -240,18 +240,18 @@
    "HEAL"
   ],
   "hvd": "environment",
-  "frequency": "HOURLY",
+  "frequency": "DAILY",
   "licenses": [
    "CC-BY-4.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 3861960,
+  "row_count": 3862080,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2026-12-29 22:00:00"
+   "to": "2026-12-29 23:00:00"
   },
-  "last_collected_utc": "2026-12-29 11:59:22",
+  "last_collected_utc": "2026-12-29 22:52:39",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -354,15 +354,6 @@
    }
   ],
   "sources": [
-   {
-    "source_id": "air_quality_openmeteo",
-    "description": "Qualité de l'air horaire modélisée (CAMS) sur les 12 chefs-lieux de canton",
-    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
-    "license_spdx": "CC-BY-4.0",
-    "data_origin": "model",
-    "commercial_use_safe": true,
-    "known_limitations": "Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025."
-   },
    {
     "source_id": "air_quality_openmeteo_2020",
     "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020",
@@ -1695,13 +1686,13 @@
    "unspecified"
   ],
   "commercial_use_safe": false,
-  "row_count": 193014,
+  "row_count": 193017,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2026-12-29 21:52:48"
+   "to": "2026-12-29 22:44:34"
   },
-  "last_collected_utc": "2026-12-29 22:30:54",
+  "last_collected_utc": "2026-12-29 22:49:34",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1850,13 +1841,13 @@
    "unspecified"
   ],
   "commercial_use_safe": false,
-  "row_count": 66097,
+  "row_count": 66134,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2026-12-29 22:40:30.421814"
+   "to": "2026-12-29 23:03:33.50071"
   },
-  "last_collected_utc": "2026-12-29 22:40:29",
+  "last_collected_utc": "2026-12-29 23:03:32",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2012,13 +2003,13 @@
    "CC0-1.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 1230382,
+  "row_count": 1230908,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2026-12-29 22:30:55"
+   "to": "2026-12-29 22:49:35"
   },
-  "last_collected_utc": "2026-12-29 22:30:55",
+  "last_collected_utc": "2026-12-29 22:49:35",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2134,13 +2125,13 @@
    "unspecified"
   ],
   "commercial_use_safe": false,
-  "row_count": 6493,
+  "row_count": 6498,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2026-12-29 22:30:47"
+   "to": "2026-12-29 23:03:31"
   },
-  "last_collected_utc": "2026-12-29 22:30:55",
+  "last_collected_utc": "2026-12-29 23:03:33",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -3764,13 +3755,13 @@
    "CC0-1.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 159406,
+  "row_count": 159655,
   "time_column": "hour_utc",
   "coverage": {
    "from": "2026-12-02 21:00:00",
-   "to": "2026-12-29 22:00:00"
+   "to": "2026-12-29 23:00:00"
   },
-  "last_collected_utc": "2026-12-29 22:36:04",
+  "last_collected_utc": "2026-12-29 23:09:41",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -5065,15 +5056,6 @@
    }
   ],
   "sources": [
-   {
-    "source_id": "air_quality_openmeteo",
-    "description": "Qualité de l'air horaire modélisée (CAMS) sur les 12 chefs-lieux de canton",
-    "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
-    "license_spdx": "CC-BY-4.0",
-    "data_origin": "model",
-    "commercial_use_safe": true,
-    "known_limitations": "Modèle CAMS Europe, pas des mesures : le réseau télémétrique AEV est figé depuis le 13/12/2025."
-   },
    {
     "source_id": "air_quality_openmeteo_2020",
     "description": "Backfill qualité de l'air CAMS, 12 chefs-lieux, 2020",
