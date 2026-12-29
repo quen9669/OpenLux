@@ -92,7 +92,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "7034472",
+            "@value": "7066869",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -159,13 +159,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2020-01-01",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -228,7 +228,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "10068740",
+            "@value": "10110172",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -287,13 +287,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2020-01-01",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -353,7 +353,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "198309",
+            "@value": "233096",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -412,13 +412,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-11-18",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -709,7 +709,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "57379",
+            "@value": "66700",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -770,13 +770,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2023-03-24",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -837,7 +837,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "34529",
+            "@value": "36010",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -896,7 +896,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -963,7 +963,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "256184",
+            "@value": "287308",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1022,7 +1022,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -1212,7 +1212,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "21496",
+            "@value": "24799",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1244,13 +1244,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2025-11-16",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       }
     },
     {
@@ -1303,7 +1303,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "989681",
+            "@value": "1028864",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1358,21 +1358,21 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "0001-01-01",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       }
     },
     {
       "@id": "https://openlux.tailcbbd58.ts.net/dataset/gold_mobility_parkings",
       "@type": "dcat:Dataset",
       "dct:identifier": "gold_mobility_parkings",
-      "dct:title": "Occupation des parkings (Ville)",
-      "dct:description": "Places libres et taux d'occupation des parkings publics de la Ville de Luxembourg.",
+      "dct:title": "Occupation des parkings (Ville et P+R CFL)",
+      "dct:description": "Places libres et taux d'occupation des parkings publics de la Ville de Luxembourg et des P+R CFL.",
       "dcat:theme": [
         {
           "@id": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
@@ -1396,15 +1396,16 @@
       },
       "dct:provenance": {
         "@type": "dct:ProvenanceStatement",
-        "rdfs:label": "Sources : parkings_vdl (https://feed.vdl.lu/circulation/parking/feed.json)"
+        "rdfs:label": "Sources : parkings_cfl (https://pr-mobile-a.cfl.lu/DatexII), parkings_vdl (https://feed.vdl.lu/circulation/parking/feed.json)"
       },
       "dcat:distribution": [
         {
-          "dct:license": {
-            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, unspecified"
           },
           "@type": "dcat:Distribution",
-          "dct:title": "Occupation des parkings (Ville) (Parquet)",
+          "dct:title": "Occupation des parkings (Ville et P+R CFL) (Parquet)",
           "dcat:accessURL": {
             "@id": "https://raw.githubusercontent.com/quen9669/OpenLux/main/data/gold/gold_mobility_parkings.parquet"
           },
@@ -1418,16 +1419,17 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "121033",
+            "@value": "151471",
             "@type": "xsd:nonNegativeInteger"
           }
         },
         {
-          "dct:license": {
-            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, unspecified"
           },
           "@type": "dcat:Distribution",
-          "dct:title": "Occupation des parkings (Ville) (CSV)",
+          "dct:title": "Occupation des parkings (Ville et P+R CFL) (CSV)",
           "dcat:accessURL": {
             "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_parkings.csv"
           },
@@ -1445,11 +1447,12 @@
           }
         },
         {
-          "dct:license": {
-            "@id": "http://publications.europa.eu/resource/authority/licence/CC0"
+          "dct:rights": {
+            "@type": "dct:RightsStatement",
+            "rdfs:label": "Licence propre à chaque ligne, voir source_id : CC0-1.0, unspecified"
           },
           "@type": "dcat:Distribution",
-          "dct:title": "Occupation des parkings (Ville) (GEOJSON)",
+          "dct:title": "Occupation des parkings (Ville et P+R CFL) (GEOJSON)",
           "dcat:accessURL": {
             "@id": "https://openlux.tailcbbd58.ts.net/v1/exports/gold_mobility_parkings.geojson"
           },
@@ -1471,13 +1474,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-11-25",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       }
     },
     {
@@ -1531,7 +1534,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "418278",
+            "@value": "536125",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1584,13 +1587,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-11-25",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       }
     },
     {
@@ -1642,7 +1645,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "143822",
+            "@value": "181713",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1697,13 +1700,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-11-25",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       }
     },
     {
@@ -1950,7 +1953,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "194695",
+            "@value": "194696",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -1984,13 +1987,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-21",
+        "@value": "2026-12-27",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-12-02",
-        "dcat:endDate": "2026-12-21"
+        "dcat:endDate": "2026-12-27"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -2049,7 +2052,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "704940",
+            "@value": "709296",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2080,13 +2083,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2018-09-30",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       }
     },
     {
@@ -2756,7 +2759,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "75780",
+            "@value": "75822",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2815,13 +2818,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
       },
       "dct:modified": {
-        "@value": "2026-12-09",
+        "@value": "2026-12-23",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-12-02",
-        "dcat:endDate": "2026-12-09"
+        "dcat:endDate": "2026-12-23"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -2881,7 +2884,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "2816246",
+            "@value": "2811270",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -2915,13 +2918,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
       },
       "dct:modified": {
-        "@value": "2026-12-19",
+        "@value": "2026-12-26",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
-        "dcat:startDate": "2026-12-19",
-        "dcat:endDate": "2026-12-19"
+        "dcat:startDate": "2026-12-26",
+        "dcat:endDate": "2026-12-26"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -2981,7 +2984,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "28897",
+            "@value": "36249",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3015,13 +3018,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
       },
       "dct:modified": {
-        "@value": "2026-12-19",
+        "@value": "2026-12-26",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-12-05",
-        "dcat:endDate": "2026-12-19"
+        "dcat:endDate": "2026-12-26"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -3082,7 +3085,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "637139",
+            "@value": "871519",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3141,13 +3144,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-12-02",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       },
       "dcatap:applicableLegislation": {
         "@id": "http://data.europa.eu/eli/reg_impl/2023/138/oj"
@@ -3203,7 +3206,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "232433",
+            "@value": "232876",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3234,13 +3237,13 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
       },
       "dct:modified": {
-        "@value": "2026-12-16",
+        "@value": "2026-12-23",
         "@type": "xsd:date"
       },
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-12-02",
-        "dcat:endDate": "2026-12-16"
+        "dcat:endDate": "2026-12-23"
       }
     },
     {
@@ -3495,7 +3498,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "350749",
+            "@value": "374140",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3550,7 +3553,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -3608,7 +3611,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "367743",
+            "@value": "383195",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3663,7 +3666,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/DAILY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -3721,7 +3724,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "62311",
+            "@value": "62966",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3753,7 +3756,7 @@
         "@id": "http://publications.europa.eu/resource/authority/frequency/HOURLY"
       },
       "dct:modified": {
-        "@value": "2026-12-22",
+        "@value": "2026-12-29",
         "@type": "xsd:date"
       },
       "dct:temporal": {
@@ -3810,7 +3813,7 @@
             "@id": "https://www.iana.org/assignments/media-types/application/vnd.apache.parquet"
           },
           "dcat:byteSize": {
-            "@value": "15382",
+            "@value": "15643",
             "@type": "xsd:nonNegativeInteger"
           }
         },
@@ -3844,7 +3847,7 @@
       "dct:temporal": {
         "@type": "dct:PeriodOfTime",
         "dcat:startDate": "2026-09-10",
-        "dcat:endDate": "2026-12-22"
+        "dcat:endDate": "2026-12-29"
       }
     }
   ],
