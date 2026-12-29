@@ -6,6 +6,9 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Fixed (publication Gold)
+- La transformation de la qualité de l'air dépassait la mémoire du collecteur ; plus aucune publication depuis le 22/12.
+
 ### Added (P+R CFL)
 - Flux `parkings_cfl` (DATEX II, toutes les 15 min) : places libres et capacité des P+R CFL dans `gold_mobility_parkings`.
 
