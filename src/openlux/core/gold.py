@@ -74,6 +74,10 @@ GOLD_LINEAGE: dict[str, tuple[tuple[str, str], ...]] = {
 }
 
 
+# POURQUOI : fusion de millions de lignes dans un conteneur de 3 Go : DuckDB déborde sur disque
+_LIMITS = {"memory_limit": "1GB", "preserve_insertion_order": False}
+
+
 def gold_source_ids(con: duckdb.DuckDBPyConnection, path: Path) -> list[str]:
     """Sources réelles d'une table Gold : sa colonne source_id, ou celles de ses tables parentes."""
     parts = [
@@ -124,7 +128,7 @@ def export_gold_parquets(
     con = None
     for _ in range(10):
         with contextlib.suppress(Exception):
-            if con := duckdb.connect(str(duckdb_path), read_only=True):
+            if con := duckdb.connect(str(duckdb_path), read_only=True, config=_LIMITS):
                 break
         time.sleep(0.2)
     if not con:
@@ -141,7 +145,7 @@ def export_gold_parquets(
                 os.replace(t, f)
                 break
             time.sleep(0.05)
-        with contextlib.suppress(Exception), duckdb.connect(str(duckdb_path)) as rw:
+        with contextlib.suppress(Exception), duckdb.connect(str(duckdb_path), config=_LIMITS) as rw:
             p_pos = f.as_posix()
             rw.execute(f"CREATE OR REPLACE TABLE {t.stem} AS SELECT * FROM read_parquet('{p_pos}')")
     return tables

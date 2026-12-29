@@ -8,3 +8,7 @@ openlux:
       # donne le même résultat en local qu'en CI (sinon 23:00 la veille sur un poste en Europe/Paris)
       settings:
         TimeZone: UTC
+        # POURQUOI : collecteur limité à 3 Go : DuckDB déborde sur disque au lieu d'être tué
+        memory_limit: 1500MB
+        preserve_insertion_order: false
+      threads: 1
