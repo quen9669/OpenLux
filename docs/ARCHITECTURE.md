@@ -139,7 +139,7 @@ aspirées sur athome.lu (instantané figé d'un site commercial).
 
 ### Déploiement VPS
 
-`infra/collector/` : conteneur Coolify qui exécute `openlux run --due` toutes les 5 min dans un clone git (volume nommé `openlux_work`) et pousse le Gold toutes les 30 min (deploy key `OPENLUX_DEPLOY_KEY`, optionnelle). Voir `docs/adr/007-collecteur-vps-coolify.md`.
+`infra/collector/` : conteneur Coolify qui exécute `openlux run --due` toutes les 5 min dans un clone git (volume nommé `openlux_work`) et pousse le Gold toutes les 6 h (`OPENLUX_PUSH_INTERVAL`, depuis un clone d'un seul commit refait à chaque cycle ; deploy key `OPENLUX_DEPLOY_KEY`, optionnelle). Voir `docs/adr/007-collecteur-vps-coolify.md`.
 ## Déploiement du collecteur (VPS)
 
 `infra/collector/` : application Coolify sans port publié, `openlux serve --auto-sync` (API + `run --due` toutes les 60 s dans un seul processus), `/health` (contrat infra, 503 si arrêté), `/vitrine.json` et `/metrics` sur `obs-net` pour Prometheus, ping Healthchecks.io (`HEALTHCHECKS_URL`) après chaque run (`core/health.py`), racine en lecture seule, écritures dans le volume `openlux-data` (`data/`, `STATUS.md`, cibles et journaux dbt, catalogue du site). Clé optionnelle `JCDECAUX_API_KEY`.

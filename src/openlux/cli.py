@@ -37,7 +37,12 @@ def _run_dbt_command(cmd: str, *args: str) -> bool:
     # POURQUOI : dbt-duckdb résout seeds/ et ../data/ depuis le cwd : on exécute depuis dbt_project/
     opt = ["--project-dir", ".", "--profiles-dir", "."]
     cmd_line = [sys.executable, "-m", "dbt.cli.main", cmd, *args, *opt]
-    return subprocess.run(cmd_line, cwd="dbt_project").returncode == 0
+    # POURQUOI : l'API lit la base par à-coups : dbt tombe parfois sur son verrou, on réessaie
+    for wait in (10, 30, 0):
+        if subprocess.run(cmd_line, cwd="dbt_project").returncode == 0:
+            return True
+        time.sleep(wait)
+    return False
 
 
 def ensure_bronze_placeholders(sources: dict[str, SourceConfig]) -> None:

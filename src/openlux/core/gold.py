@@ -75,7 +75,7 @@ GOLD_LINEAGE: dict[str, tuple[tuple[str, str], ...]] = {
 
 
 # POURQUOI : fusion de millions de lignes dans un conteneur de 3 Go : DuckDB déborde sur disque
-_LIMITS = {"memory_limit": "1GB", "preserve_insertion_order": False}
+_LIMITS = {"memory_limit": "1500MB", "preserve_insertion_order": False}
 
 
 def gold_source_ids(con: duckdb.DuckDBPyConnection, path: Path) -> list[str]:

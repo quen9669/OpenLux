@@ -144,6 +144,15 @@ def energy_charts_price(raw: bytes) -> list[dict]:
     ]
 
 
+def smard_price(raw: bytes) -> list[dict]:
+    """Parse un fichier hebdomadaire SMARD (Bundesnetzagentur) : paires [ms, €/MWh]."""
+    return [
+        {"observed_at": _utc(t), "price_eur_per_mwh": _f(p), "bidding_zone": "DE-LU"}
+        for t, p in _j(raw).get("series", [])
+        if p is not None
+    ]
+
+
 ENV_PARSERS: dict[str, Callable[[bytes], list[dict]]] = {
     f.__name__: f
     for f in (
@@ -153,5 +162,6 @@ ENV_PARSERS: dict[str, Callable[[bytes], list[dict]]] = {
         water_levels_csv,
         bathing_sites,
         energy_charts_price,
+        smard_price,
     )
 }

@@ -125,3 +125,8 @@ def test_follow_suit_l_url_de_la_derniere_ressource() -> None:
     res = collect_source(src, client=_client(handler))
     assert res.status == "SUCCESS", res.message
     assert seen == ["https://mock.primary/api/dataset", "https://mock.dl/latest.json"]
+
+
+def test_week_token_is_monday_midnight_in_berlin() -> None:
+    now = datetime(2026, 12, 30, 8, 0, tzinfo=UTC)
+    assert _expand_url("w={week_ms}", now) == "w=1798412400000"

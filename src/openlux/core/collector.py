@@ -15,6 +15,7 @@ import time
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import httpx
 
@@ -73,7 +74,13 @@ class CollectorResult:
 
 def _expand_url(url: str, now: datetime) -> str:
     """Jetons de date dans les URLs (fenêtres glissantes d'API) : {today} {year} {next_year}..."""
+    # POURQUOI : SMARD nomme ses fichiers par le lundi 00:00 de Berlin, en millisecondes
+    day = now.astimezone(ZoneInfo("Europe/Berlin")).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+    monday = day - timedelta(days=day.weekday())
     tokens = {
+        "{week_ms}": str(int(monday.timestamp() * 1000)),
         "{today}": now.date().isoformat(),
         "{year}": str(now.year),
         "{next_year}": str(now.year + 1),
