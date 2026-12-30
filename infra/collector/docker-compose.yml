@@ -33,7 +33,7 @@ services:
       start_period: 15m
 
   gold-sync:
-    # Pousse le Gold du VPS vers GitHub toutes les 30 min (le VPS fait foi, ADR 007).
+    # Pousse le Gold du VPS vers GitHub toutes les 6 h (OPENLUX_PUSH_INTERVAL, en secondes) (le VPS fait foi, ADR 007).
     # Sans OPENLUX_DEPLOY_KEY_B64 (coffre apps/openlux, clé SSH encodée en base64 : les retours à la ligne survivent mal aux variables Coolify), le service reste inactif.
     build:
       context: ../..
@@ -42,6 +42,7 @@ services:
     restart: unless-stopped
     environment:
       OPENLUX_DEPLOY_KEY_B64: ${OPENLUX_DEPLOY_KEY_B64:-}
+      OPENLUX_PUSH_INTERVAL: ${OPENLUX_PUSH_INTERVAL:-21600}
     volumes:
       - openlux-data:/app/data:ro
       - openlux-sync:/sync
