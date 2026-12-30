@@ -611,21 +611,25 @@ min_rows = 100
 [[sources]]
 id = "electricity_spot_delu"
 domain = "energy"
-description = "Prix spot day-ahead de l'électricité, zone DE-LU (energy-charts / SMARD)"
-semantic_summary = "Prix au quart d'heure en €/MWh depuis le 1er janvier de l'année précédente."
+description = "Prix spot day-ahead de l'électricité, zone DE-LU (SMARD, Bundesnetzagentur ; secours energy-charts)"
+semantic_summary = "Prix au quart d'heure en €/MWh, semaine en cours à chaque collecte, historique depuis 2018."
 known_limitations = "Zone de marché commune Allemagne-Luxembourg."
-parser = "energy_charts_price"
+parser = "smard_price"
 cadence_minutes = 360
 sla_minutes = 1440
 license_spdx = "CC-BY-4.0"
 data_origin = "official"
 [sources.primary]
+url = "https://www.smard.de/app/chart_data/4169/DE-LU/4169_DE-LU_quarterhour_{week_ms}.json"
+[sources.backup]
+parser = "energy_charts_price"
 url = "https://api.energy-charts.info/price?bzn=DE-LU&start={last_year}-01-01&end={today}"
 [sources.quality]
 max_data_age_days = 2
 freshness_column = "gold_electricity_spot.observed_at_utc"
 required_fields = ["observed_at", "price_eur_per_mwh"]
-min_rows = 96
+# POURQUOI : le fichier se remplit au fil de la semaine, un volume attendu signalerait chaque lundi
+min_rows = 0
 
 [[sources]]
 id = "building_permits_statec"

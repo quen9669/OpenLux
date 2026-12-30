@@ -250,3 +250,10 @@ def test_gtfs_calendar_keeps_exceptions() -> None:
     cal = {c["service_id"]: c for c in run("gtfs_calendar", "gtfs_mini.zip")}
     # service 1 : aucun jour régulier, circule seulement aux dates ajoutées
     assert cal["1"]["weekdays"] == "0000000" and cal["1"]["added_dates"]
+
+
+def test_smard_drops_future_slots() -> None:
+    raw = b'{"series": [[1798412400000, 81.5], [1798413300000, null]]}'
+    recs = PARSERS["smard_price"](raw)
+    assert [r["price_eur_per_mwh"] for r in recs] == [81.5]
+    assert recs[0]["observed_at"] == "2026-12-27T23:00:00+00:00"

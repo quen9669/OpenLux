@@ -7,6 +7,7 @@ et ce projet adhère à [Semantic Versioning](https://semver.org/lang/fr/).
 ## [Unreleased]
 
 ### Fixed (audit des flux)
+- Prix spot de l'électricité lu chez SMARD (energy-charts, muet, passe en secours).
 - Synchro GitHub toutes les 6 h depuis un clone d'un seul commit (le clone conservé pesait 15 Go).
 - dbt réessaie quand la base est verrouillée ; l'export Gold de la qualité de l'air ne manque plus de mémoire lors d'un rechargement complet.
 
