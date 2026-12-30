@@ -1,7 +1,7 @@
 # Catalogue des données OpenLux
 
 > Fichier **généré** par `openlux run` et `openlux publish` à partir de `data/gold/*.parquet`
-> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2026-12-30 14:39 UTC.
+> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2026-12-30 20:40 UTC.
 > Version vivante : `GET /v1/datasets` et le site `/`. Domaines écartés faute de source fiable :
 > [BACKLOG.md](BACKLOG.md#domaines-sans-source-fiable-retirés).
 
@@ -9,24 +9,24 @@
 
 | Table | Titre | Domaine | Lignes | Couverture | Sources | Licences |
 | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
-| `gold_weather_observations` | Météo horaire (station Findel + 12 cantons) | Environnement | 739,385 | 2020-01-01 00:00:00 → 2026-12-30 14:39:00 | `meteo_cantons_openmeteo`, `meteo_findel_meteolux`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent` | CC-BY-4.0, CC0-1.0 |
-| `gold_air_quality` | Qualité de l'air et pollens (modèle CAMS) | Environnement | 3,863,880 | 2020-01-01 00:00:00 → 2026-12-30 14:00:00 | `air_quality_openmeteo`, `air_quality_openmeteo_2020`, `air_quality_openmeteo_2021`, `air_quality_openmeteo_2022`, `air_quality_openmeteo_2023`, `air_quality_openmeteo_2024`, `air_quality_openmeteo_2025`, `air_quality_openmeteo_recent`, `pollen_openmeteo` | CC-BY-4.0 |
-| `gold_water_levels` | Niveaux d'eau des rivières (15 min) | Environnement | 168,603 | 2026-11-18 17:45:00 → 2026-12-30 13:45:00 | `water_levels_age` | CC0-1.0 |
+| `gold_weather_observations` | Météo horaire (station Findel + 12 cantons) | Environnement | 739,483 | 2020-01-01 00:00:00 → 2026-12-30 20:39:00 | `meteo_cantons_openmeteo`, `meteo_findel_meteolux`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent` | CC-BY-4.0, CC0-1.0 |
+| `gold_air_quality` | Qualité de l'air et pollens (modèle CAMS) | Environnement | 3,864,600 | 2020-01-01 00:00:00 → 2026-12-30 20:00:00 | `air_quality_openmeteo`, `air_quality_openmeteo_2020`, `air_quality_openmeteo_2021`, `air_quality_openmeteo_2022`, `air_quality_openmeteo_2023`, `air_quality_openmeteo_2024`, `air_quality_openmeteo_2025`, `air_quality_openmeteo_recent`, `pollen_openmeteo` | CC-BY-4.0 |
+| `gold_water_levels` | Niveaux d'eau des rivières (15 min) | Environnement | 169,684 | 2026-11-18 17:45:00 → 2026-12-30 20:15:00 | `water_levels_age` | CC0-1.0 |
 | `gold_bathing_water` | Eaux de baignade | Environnement | 15 | 2026-12-11 08:48:09 → 2026-12-11 08:48:09 | `bathing_status_age` | CC0-1.0 |
 | `gold_weather_warnings` | Vigilances météo MeteoLux | Environnement | 16 | 2026-11-25 18:06:46 → 2026-12-13 07:43:24 | `weather_warnings_meteoalarm` | CC-BY-4.0 |
-| `gold_traffic_events` | Événements trafic LU et frontaliers | Mobilité | 1,468 | 2023-03-24 17:30:00 → 2027-01-05 08:00:00 | `traffic_cita_datex2`, `traffic_de_a1`, `traffic_de_a64`, `traffic_de_a8`, `traffic_fr_dir_est`, `traffic_vdl_info` | CC0-1.0, etalab-2.0, unspecified |
+| `gold_traffic_events` | Événements trafic LU et frontaliers | Mobilité | 1,476 | 2023-03-24 17:30:00 → 2027-01-05 08:00:00 | `traffic_cita_datex2`, `traffic_de_a1`, `traffic_de_a64`, `traffic_de_a8`, `traffic_fr_dir_est`, `traffic_vdl_info` | CC0-1.0, etalab-2.0, unspecified |
 | `gold_roadworks` | Chantiers routiers | Mobilité | 864 | 2020-05-28 22:00:00 → 2027-11-11 14:30:00 | `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_vdl`, `roadworks_vdl_permits` | CC0-1.0 |
 | `gold_roadwork_segments` | Chantiers routiers du pays (tronçons) | Mobilité | 970 | 2020-05-28 22:00:00 → 2027-11-11 14:30:00 | `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_esch`, `roadworks_segments_current`, `roadworks_segments_cycle_current`, `roadworks_segments_cycle_planned`, `roadworks_segments_planned`, `roadworks_vdl`, `roadworks_vdl_permits` | CC0-1.0 |
-| `gold_traffic_regulations` | Réglementations de circulation permanentes | Mobilité | 94 | 2026-12-08 14:27:33 → 2026-12-08 14:27:33 | `regulations_cita` | CC0-1.0 |
-| `gold_transit_disruptions` | Perturbations bus et trains | Mobilité | 394 | 2025-11-16 23:00:00 → 2026-12-30 05:49:00 | `bus_vdl_messages`, `rail_sncb_irail`, `rail_sncf_siri` | CC0-1.0, ODbL-1.0, unspecified |
-| `gold_mobility_veloh` | Disponibilités Vel'oh | Mobilité | 193,390 | 0001-01-01 00:00:00 → 2026-12-30 14:08:30 | `veloh_stations` | unspecified |
-| `gold_mobility_parkings` | Occupation des parkings (Ville et P+R CFL) | Mobilité | 67,762 | 2026-11-25 17:47:00 → 2026-12-30 14:31:14.038488 | `parkings_cfl`, `parkings_vdl` | CC0-1.0, unspecified |
-| `gold_chargy_stations` | Bornes de recharge Chargy | Mobilité | 1,254,052 | 2026-11-25 17:47:54 → 2026-12-30 14:31:14 | `chargy_stations` | CC0-1.0 |
-| `gold_aviation` | Aéronefs au-dessus du Luxembourg | Mobilité | 6,621 | 2026-11-25 17:47:39 → 2026-12-30 14:25:28 | `aviation_opensky` | unspecified |
+| `gold_traffic_regulations` | Réglementations de circulation permanentes | Mobilité | 94 | 2026-12-30 16:55:25 → 2026-12-30 16:55:25 | `regulations_cita` | CC0-1.0 |
+| `gold_transit_disruptions` | Perturbations bus et trains | Mobilité | 398 | 2025-11-16 23:00:00 → 2026-12-30 18:51:00 | `bus_vdl_messages`, `rail_sncb_irail`, `rail_sncf_siri` | CC0-1.0, ODbL-1.0, unspecified |
+| `gold_mobility_veloh` | Disponibilités Vel'oh | Mobilité | 193,455 | 0001-01-01 00:00:00 → 2026-12-30 20:22:01 | `veloh_stations` | unspecified |
+| `gold_mobility_parkings` | Occupation des parkings (Ville et P+R CFL) | Mobilité | 68,428 | 2026-11-25 17:47:00 → 2026-12-30 20:40:11.177488 | `parkings_cfl`, `parkings_vdl` | CC0-1.0, unspecified |
+| `gold_chargy_stations` | Bornes de recharge Chargy | Mobilité | 1,263,520 | 2026-11-25 17:47:54 → 2026-12-30 20:40:11 | `chargy_stations` | CC0-1.0 |
+| `gold_aviation` | Aéronefs au-dessus du Luxembourg | Mobilité | 6,686 | 2026-11-25 17:47:39 → 2026-12-30 20:19:22 | `aviation_opensky` | unspecified |
 | `gold_fuel_prices` | Prix mensuels des carburants | Économie | 77 | 2026-01 → 2026-11 | `fuel_prices_lu` | CC0-1.0 |
 | `gold_inflation` | Indice des prix IPCN (STATEC) | Économie | 947 | 1948-01 → 2026-11 | `inflation_ipcn_statec` | CC-BY-4.0 |
 | `gold_statec_series` | Séries statistiques STATEC | Économie | 34,993 | 2026-12-02 21:42:34 → 2026-12-27 21:19:36 | `statec_a3207`, `statec_a4203`, `statec_b1100`, `statec_b1115`, `statec_b2112`, `statec_b2400`, `statec_b3010`, `statec_b3019`, `statec_b3201`, `statec_c1202`, `statec_c1600`, `statec_c5201`, `statec_d6120`, `statec_d6130`, `statec_e2100`, `statec_e2500` | CC-BY-4.0 |
-| `gold_electricity_spot` | Prix spot électricité DE-LU | Économie | 105,148 | 2018-09-30 22:00:00 → 2026-12-30 22:45:00 | `electricity_spot_delu`, `electricity_spot_delu_2018_2021`, `electricity_spot_delu_2022_2024` | CC-BY-4.0 |
+| `gold_electricity_spot` | Prix spot électricité DE-LU | Économie | 105,244 | 2018-09-30 22:00:00 → 2026-12-31 22:45:00 | `electricity_spot_delu`, `electricity_spot_delu_2018_2021`, `electricity_spot_delu_2022_2024` | CC-BY-4.0 |
 | `gold_unemployment` | Demandeurs d'emploi par commune (ADEM) | Économie | 36,386 | 2012-01 → 2026-11 | `unemployment_adem` | CC0-1.0 |
 | `gold_building_permits` | Logements autorisés par canton (STATEC) | Logement | 1,040 | 2010 → 2025 | `building_permits_statec` | CC-BY-4.0 |
 | `gold_housing_prices` | Prix annoncés par commune (Observatoire) | Logement | 3,382 | 2010 → 2025 | `housing_prices_apartments`, `housing_prices_houses` | CC0-1.0 |
@@ -36,12 +36,12 @@
 | `gold_transit_stops` | Arrêts de transport public (GTFS) | Mobilité | 2,824 | 2026-12-02 21:43:11 → 2026-12-23 22:21:20 | `gtfs_stops_lu` | CC-BY-4.0 |
 | `gold_transit_stop_times` | Horaires de passage du transport public (GTFS) | Mobilité | 667,520 | 2026-12-26 13:28:47 → 2026-12-26 13:28:47 | `gtfs_trips_lu` | CC-BY-4.0 |
 | `gold_transit_service_dates` | Calendrier de circulation du transport public (GTFS) | Mobilité | 122,304 | 2026-12-05 13:23:12 → 2026-12-26 13:35:11 | `gtfs_calendar_lu` | CC-BY-4.0 |
-| `gold_traffic_flow` | Trafic mesuré horaire sur autoroutes | Mobilité | 163,390 | 2026-12-02 21:00:00 → 2026-12-30 14:00:00 | `traffic_flow_cita_a1`, `traffic_flow_cita_a13`, `traffic_flow_cita_a3`, `traffic_flow_cita_a4`, `traffic_flow_cita_a6`, `traffic_flow_cita_a7`, `traffic_flow_cita_b40` | CC0-1.0 |
+| `gold_traffic_flow` | Trafic mesuré horaire sur autoroutes | Mobilité | 164,884 | 2026-12-02 21:00:00 → 2026-12-30 20:00:00 | `traffic_flow_cita_a1`, `traffic_flow_cita_a13`, `traffic_flow_cita_a3`, `traffic_flow_cita_a4`, `traffic_flow_cita_a6`, `traffic_flow_cita_a7`, `traffic_flow_cita_b40` | CC0-1.0 |
 | `gold_udata_inventory` | Inventaire des jeux de data.public.lu | Catalogue | 3,265 | 2026-12-02 21:43:42 → 2026-12-23 22:22:08 | `udata_inventory_p1`, `udata_inventory_p2`, `udata_inventory_p3`, `udata_inventory_p4` | CC0-1.0 |
 | `gold_equipment` | Équipements : recyclage, DAE, vélo | Territoire | 1,033 | 2026-11-30 16:04:18 → 2026-12-21 20:22:45 | `aed_osm`, `bike_routes_regional`, `recycling_centers` | CC0-1.0, ODbL-1.0 |
 | `gold_petitions` | Pétitions à la Chambre des Députés | Vie civique | 3,146 | 2006-07-17 → 2025-03-11 | `petitions_chd` | CC0-1.0 |
-| `gold_culture_events` | Agenda culturel | Culture | 6,493 | 2022-06-19 10:00:00 → 2028-05-20 00:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
-| `gold_events` | Événements unifiés multi-sources | Culture | 4,519 | 2022-06-19 10:00:00 → 2028-05-20 00:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
+| `gold_culture_events` | Agenda culturel | Culture | 6,536 | 2022-06-19 10:00:00 → 2028-05-20 00:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
+| `gold_events` | Événements unifiés multi-sources | Culture | 4,524 | 2022-06-19 10:00:00 → 2028-05-20 00:00:00 | `culture_echo_lu`, `culture_echo_lu_w2`, `culture_echo_lu_w3`, `culture_echo_lu_w4`, `culture_echo_lu_w5`, `culture_echo_lu_w6`, `culture_echo_lu_w7`, `culture_echo_lu_w8`, `culture_echo_lu_w9`, `events_opderschmelz`, `events_rockhal`, `events_vdl_agenda` | unspecified |
 | `gold_strikes_news` | Articles de presse sur les grèves | Actualité | 170 | 2012-10-02 07:00:00 → 2026-12-11 08:00:00 | `strikes_news` | unspecified |
 | `gold_luxembourg_daily_context` | Contexte quotidien par canton | Synthèse | 1,260 | 2026-09-10 → 2026-12-30 | `air_quality_openmeteo`, `air_quality_openmeteo_2020`, `air_quality_openmeteo_2021`, `air_quality_openmeteo_2022`, `air_quality_openmeteo_2023`, `air_quality_openmeteo_2024`, `air_quality_openmeteo_2025`, `air_quality_openmeteo_recent`, `holidays_lu`, `meteo_cantons_openmeteo`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent`, `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_vdl`, `roadworks_vdl_permits`, `school_holidays_lu`, `traffic_cita_datex2`, `traffic_vdl_info` | CC-BY-4.0, CC0-1.0, unspecified |
 
