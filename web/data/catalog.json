@@ -14,13 +14,13 @@
    "CC0-1.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 739976,
+  "row_count": 740073,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2027-01-01 03:00:00"
+   "to": "2027-01-01 09:00:00"
   },
-  "last_collected_utc": "2027-01-01 02:48:28",
+  "last_collected_utc": "2027-01-01 08:49:41",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -245,13 +245,13 @@
    "CC-BY-4.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 3868020,
+  "row_count": 3868920,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2020-01-01 00:00:00",
-   "to": "2027-01-01 02:00:00"
+   "to": "2027-01-01 08:00:00"
   },
-  "last_collected_utc": "2027-01-01 00:50:19",
+  "last_collected_utc": "2027-01-01 03:03:57",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -451,13 +451,13 @@
    "CC0-1.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 174145,
+  "row_count": 175824,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-18 17:45:00",
-   "to": "2026-12-31 22:45:00"
+   "to": "2027-01-01 08:45:00"
   },
-  "last_collected_utc": "2026-12-31 23:41:28",
+  "last_collected_utc": "2027-01-01 08:49:42",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -667,13 +667,13 @@
    "CC-BY-4.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 37,
+  "row_count": 43,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 18:06:46",
-   "to": "2026-12-31 12:26:48"
+   "to": "2027-01-01 05:55:45"
   },
-  "last_collected_utc": "2026-12-31 12:26:48",
+  "last_collected_utc": "2027-01-01 05:55:45",
   "standards": [
    "CAP 1.2"
   ],
@@ -767,13 +767,13 @@
    "unspecified"
   ],
   "commercial_use_safe": false,
-  "row_count": 1522,
+  "row_count": 1547,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2023-03-24 17:30:00",
    "to": "2027-01-05 08:00:00"
   },
-  "last_collected_utc": "2027-01-01 02:36:41",
+  "last_collected_utc": "2027-01-01 08:12:11",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -1567,13 +1567,13 @@
    "unspecified"
   ],
   "commercial_use_safe": false,
-  "row_count": 398,
+  "row_count": 401,
   "time_column": "start_time_utc",
   "coverage": {
    "from": "2025-11-16 23:00:00",
-   "to": "2026-12-31 17:21:45"
+   "to": "2027-01-01 08:24:00"
   },
-  "last_collected_utc": "2027-01-01 02:08:22",
+  "last_collected_utc": "2027-01-01 08:35:22",
   "standards": [
    "SIRI SX"
   ],
@@ -1695,13 +1695,13 @@
    "unspecified"
   ],
   "commercial_use_safe": false,
-  "row_count": 194059,
+  "row_count": 194287,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "0001-01-01 00:00:00",
-   "to": "2027-01-01 02:23:32"
+   "to": "2027-01-01 08:02:06"
   },
-  "last_collected_utc": "2027-01-01 02:36:41",
+  "last_collected_utc": "2027-01-01 08:35:23",
   "standards": [
    "GBFS 2.3",
    "GeoJSON (EPSG:4326)"
@@ -1850,13 +1850,13 @@
    "unspecified"
   ],
   "commercial_use_safe": false,
-  "row_count": 71499,
+  "row_count": 72054,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:00",
-   "to": "2027-01-01 02:36:43.210217"
+   "to": "2027-01-01 08:35:24.596787"
   },
-  "last_collected_utc": "2027-01-01 02:36:42",
+  "last_collected_utc": "2027-01-01 08:35:23",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2012,13 +2012,13 @@
    "CC0-1.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 1307178,
+  "row_count": 1315068,
   "time_column": "collected_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:54",
-   "to": "2027-01-01 02:36:43"
+   "to": "2027-01-01 08:35:24"
   },
-  "last_collected_utc": "2027-01-01 02:36:43",
+  "last_collected_utc": "2027-01-01 08:35:24",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -2134,13 +2134,13 @@
    "unspecified"
   ],
   "commercial_use_safe": false,
-  "row_count": 6884,
+  "row_count": 6913,
   "time_column": "observed_at_utc",
   "coverage": {
    "from": "2026-11-25 17:47:39",
-   "to": "2027-01-01 00:09:42"
+   "to": "2027-01-01 08:23:17"
   },
-  "last_collected_utc": "2027-01-01 00:09:46",
+  "last_collected_utc": "2027-01-01 08:23:32",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -3764,13 +3764,13 @@
    "CC0-1.0"
   ],
   "commercial_use_safe": true,
-  "row_count": 172354,
+  "row_count": 173848,
   "time_column": "hour_utc",
   "coverage": {
    "from": "2026-12-02 21:00:00",
-   "to": "2027-01-01 02:00:00"
+   "to": "2027-01-01 08:00:00"
   },
-  "last_collected_utc": "2027-01-01 02:57:41",
+  "last_collected_utc": "2027-01-01 08:58:54",
   "standards": [
    "DATEX II (CEN/TS 16157)",
    "GeoJSON (EPSG:4326)"
@@ -4332,7 +4332,7 @@
    "from": "2022-06-19 10:00:00",
    "to": "2028-05-20 00:00:00"
   },
-  "last_collected_utc": "2027-01-01 00:39:18",
+  "last_collected_utc": "2027-01-01 04:29:05",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -4589,7 +4589,7 @@
    "from": "2022-06-19 10:00:00",
    "to": "2028-05-20 00:00:00"
   },
-  "last_collected_utc": "2027-01-01 00:39:18",
+  "last_collected_utc": "2027-01-01 04:29:05",
   "standards": [
    "GeoJSON (EPSG:4326)"
   ],
@@ -4888,7 +4888,7 @@
    "from": "2012-10-02 07:00:00",
    "to": "2026-12-11 08:00:00"
   },
-  "last_collected_utc": "2027-01-01 02:51:33",
+  "last_collected_utc": "2027-01-01 07:29:55",
   "standards": [
    "RSS 2.0"
   ],

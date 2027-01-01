@@ -1,7 +1,7 @@
 # Catalogue des données OpenLux
 
 > Fichier **généré** par `openlux run` et `openlux publish` à partir de `data/gold/*.parquet`
-> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2027-01-01 02:57 UTC.
+> et `config/sources.toml` : ne pas l'éditer à la main. Dernière collecte mesurée : 2027-01-01 08:58 UTC.
 > Version vivante : `GET /v1/datasets` et le site `/`. Domaines écartés faute de source fiable :
 > [BACKLOG.md](BACKLOG.md#domaines-sans-source-fiable-retirés).
 
@@ -9,20 +9,20 @@
 
 | Table | Titre | Domaine | Lignes | Couverture | Sources | Licences |
 | :--- | :--- | :--- | ---: | :--- | :--- | :--- |
-| `gold_weather_observations` | Météo horaire (station Findel + 12 cantons) | Environnement | 739,976 | 2020-01-01 00:00:00 → 2027-01-01 03:00:00 | `meteo_cantons_openmeteo`, `meteo_findel_meteolux`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent` | CC-BY-4.0, CC0-1.0 |
-| `gold_air_quality` | Qualité de l'air et pollens (modèle CAMS) | Environnement | 3,868,020 | 2020-01-01 00:00:00 → 2027-01-01 02:00:00 | `air_quality_openmeteo`, `air_quality_openmeteo_2020`, `air_quality_openmeteo_2021`, `air_quality_openmeteo_2022`, `air_quality_openmeteo_2023`, `air_quality_openmeteo_2024`, `air_quality_openmeteo_2025`, `air_quality_openmeteo_recent`, `pollen_openmeteo` | CC-BY-4.0 |
-| `gold_water_levels` | Niveaux d'eau des rivières (15 min) | Environnement | 174,145 | 2026-11-18 17:45:00 → 2026-12-31 22:45:00 | `water_levels_age` | CC0-1.0 |
+| `gold_weather_observations` | Météo horaire (station Findel + 12 cantons) | Environnement | 740,073 | 2020-01-01 00:00:00 → 2027-01-01 09:00:00 | `meteo_cantons_openmeteo`, `meteo_findel_meteolux`, `meteo_openmeteo_archive_2020`, `meteo_openmeteo_archive_2021`, `meteo_openmeteo_archive_2022`, `meteo_openmeteo_archive_2023`, `meteo_openmeteo_archive_2024`, `meteo_openmeteo_archive_2025`, `meteo_openmeteo_archive_recent` | CC-BY-4.0, CC0-1.0 |
+| `gold_air_quality` | Qualité de l'air et pollens (modèle CAMS) | Environnement | 3,868,920 | 2020-01-01 00:00:00 → 2027-01-01 08:00:00 | `air_quality_openmeteo`, `air_quality_openmeteo_2020`, `air_quality_openmeteo_2021`, `air_quality_openmeteo_2022`, `air_quality_openmeteo_2023`, `air_quality_openmeteo_2024`, `air_quality_openmeteo_2025`, `air_quality_openmeteo_recent`, `pollen_openmeteo` | CC-BY-4.0 |
+| `gold_water_levels` | Niveaux d'eau des rivières (15 min) | Environnement | 175,824 | 2026-11-18 17:45:00 → 2027-01-01 08:45:00 | `water_levels_age` | CC0-1.0 |
 | `gold_bathing_water` | Eaux de baignade | Environnement | 15 | 2026-12-11 08:48:09 → 2026-12-11 08:48:09 | `bathing_status_age` | CC0-1.0 |
-| `gold_weather_warnings` | Vigilances météo MeteoLux | Environnement | 37 | 2026-11-25 18:06:46 → 2026-12-31 12:26:48 | `weather_warnings_meteoalarm` | CC-BY-4.0 |
-| `gold_traffic_events` | Événements trafic LU et frontaliers | Mobilité | 1,522 | 2023-03-24 17:30:00 → 2027-01-05 08:00:00 | `traffic_cita_datex2`, `traffic_de_a1`, `traffic_de_a64`, `traffic_de_a8`, `traffic_fr_dir_est`, `traffic_vdl_info` | CC0-1.0, etalab-2.0, unspecified |
+| `gold_weather_warnings` | Vigilances météo MeteoLux | Environnement | 43 | 2026-11-25 18:06:46 → 2027-01-01 05:55:45 | `weather_warnings_meteoalarm` | CC-BY-4.0 |
+| `gold_traffic_events` | Événements trafic LU et frontaliers | Mobilité | 1,547 | 2023-03-24 17:30:00 → 2027-01-05 08:00:00 | `traffic_cita_datex2`, `traffic_de_a1`, `traffic_de_a64`, `traffic_de_a8`, `traffic_fr_dir_est`, `traffic_vdl_info` | CC0-1.0, etalab-2.0, unspecified |
 | `gold_roadworks` | Chantiers routiers | Mobilité | 876 | 2020-05-28 22:00:00 → 2027-11-11 14:30:00 | `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_vdl`, `roadworks_vdl_permits` | CC0-1.0 |
 | `gold_roadwork_segments` | Chantiers routiers du pays (tronçons) | Mobilité | 992 | 2020-05-28 22:00:00 → 2027-11-11 14:30:00 | `roadworks_cita_current`, `roadworks_cita_planned`, `roadworks_esch`, `roadworks_segments_current`, `roadworks_segments_cycle_current`, `roadworks_segments_cycle_planned`, `roadworks_segments_planned`, `roadworks_vdl`, `roadworks_vdl_permits` | CC0-1.0 |
 | `gold_traffic_regulations` | Réglementations de circulation permanentes | Mobilité | 94 | 2026-12-30 16:55:25 → 2026-12-30 16:55:25 | `regulations_cita` | CC0-1.0 |
-| `gold_transit_disruptions` | Perturbations bus et trains | Mobilité | 398 | 2025-11-16 23:00:00 → 2026-12-31 17:21:45 | `bus_vdl_messages`, `rail_sncb_irail`, `rail_sncf_siri` | CC0-1.0, ODbL-1.0, unspecified |
-| `gold_mobility_veloh` | Disponibilités Vel'oh | Mobilité | 194,059 | 0001-01-01 00:00:00 → 2027-01-01 02:23:32 | `veloh_stations` | unspecified |
-| `gold_mobility_parkings` | Occupation des parkings (Ville et P+R CFL) | Mobilité | 71,499 | 2026-11-25 17:47:00 → 2027-01-01 02:36:43.210217 | `parkings_cfl`, `parkings_vdl` | CC0-1.0, unspecified |
-| `gold_chargy_stations` | Bornes de recharge Chargy | Mobilité | 1,307,178 | 2026-11-25 17:47:54 → 2027-01-01 02:36:43 | `chargy_stations` | CC0-1.0 |
-| `gold_aviation` | Aéronefs au-dessus du Luxembourg | Mobilité | 6,884 | 2026-11-25 17:47:39 → 2027-01-01 00:09:42 | `aviation_opensky` | unspecified |
+| `gold_transit_disruptions` | Perturbations bus et trains | Mobilité | 401 | 2025-11-16 23:00:00 → 2027-01-01 08:24:00 | `bus_vdl_messages`, `rail_sncb_irail`, `rail_sncf_siri` | CC0-1.0, ODbL-1.0, unspecified |
+| `gold_mobility_veloh` | Disponibilités Vel'oh | Mobilité | 194,287 | 0001-01-01 00:00:00 → 2027-01-01 08:02:06 | `veloh_stations` | unspecified |
+| `gold_mobility_parkings` | Occupation des parkings (Ville et P+R CFL) | Mobilité | 72,054 | 2026-11-25 17:47:00 → 2027-01-01 08:35:24.596787 | `parkings_cfl`, `parkings_vdl` | CC0-1.0, unspecified |
+| `gold_chargy_stations` | Bornes de recharge Chargy | Mobilité | 1,315,068 | 2026-11-25 17:47:54 → 2027-01-01 08:35:24 | `chargy_stations` | CC0-1.0 |
+| `gold_aviation` | Aéronefs au-dessus du Luxembourg | Mobilité | 6,913 | 2026-11-25 17:47:39 → 2027-01-01 08:23:17 | `aviation_opensky` | unspecified |
 | `gold_fuel_prices` | Prix mensuels des carburants | Économie | 77 | 2026-01 → 2026-11 | `fuel_prices_lu` | CC0-1.0 |
 | `gold_inflation` | Indice des prix IPCN (STATEC) | Économie | 947 | 1948-01 → 2026-11 | `inflation_ipcn_statec` | CC-BY-4.0 |
 | `gold_statec_series` | Séries statistiques STATEC | Économie | 34,993 | 2026-12-02 21:42:34 → 2026-12-27 21:19:36 | `statec_a3207`, `statec_a4203`, `statec_b1100`, `statec_b1115`, `statec_b2112`, `statec_b2400`, `statec_b3010`, `statec_b3019`, `statec_b3201`, `statec_c1202`, `statec_c1600`, `statec_c5201`, `statec_d6120`, `statec_d6130`, `statec_e2100`, `statec_e2500` | CC-BY-4.0 |
@@ -36,7 +36,7 @@
 | `gold_transit_stops` | Arrêts de transport public (GTFS) | Mobilité | 2,829 | 2026-12-02 21:43:11 → 2026-12-30 22:30:06 | `gtfs_stops_lu` | CC-BY-4.0 |
 | `gold_transit_stop_times` | Horaires de passage du transport public (GTFS) | Mobilité | 667,520 | 2026-12-26 13:28:47 → 2026-12-26 13:28:47 | `gtfs_trips_lu` | CC-BY-4.0 |
 | `gold_transit_service_dates` | Calendrier de circulation du transport public (GTFS) | Mobilité | 122,304 | 2026-12-05 13:23:12 → 2026-12-26 13:35:11 | `gtfs_calendar_lu` | CC-BY-4.0 |
-| `gold_traffic_flow` | Trafic mesuré horaire sur autoroutes | Mobilité | 172,354 | 2026-12-02 21:00:00 → 2027-01-01 02:00:00 | `traffic_flow_cita_a1`, `traffic_flow_cita_a13`, `traffic_flow_cita_a3`, `traffic_flow_cita_a4`, `traffic_flow_cita_a6`, `traffic_flow_cita_a7`, `traffic_flow_cita_b40` | CC0-1.0 |
+| `gold_traffic_flow` | Trafic mesuré horaire sur autoroutes | Mobilité | 173,848 | 2026-12-02 21:00:00 → 2027-01-01 08:00:00 | `traffic_flow_cita_a1`, `traffic_flow_cita_a13`, `traffic_flow_cita_a3`, `traffic_flow_cita_a4`, `traffic_flow_cita_a6`, `traffic_flow_cita_a7`, `traffic_flow_cita_b40` | CC0-1.0 |
 | `gold_udata_inventory` | Inventaire des jeux de data.public.lu | Catalogue | 3,265 | 2026-12-02 21:43:42 → 2026-12-30 22:30:32 | `udata_inventory_p1`, `udata_inventory_p2`, `udata_inventory_p3`, `udata_inventory_p4` | CC0-1.0 |
 | `gold_equipment` | Équipements : recyclage, DAE, vélo | Territoire | 1,033 | 2026-11-30 16:04:18 → 2026-12-21 20:22:45 | `aed_osm`, `bike_routes_regional`, `recycling_centers` | CC0-1.0, ODbL-1.0 |
 | `gold_petitions` | Pétitions à la Chambre des Députés | Vie civique | 3,146 | 2006-07-17 → 2025-03-11 | `petitions_chd` | CC0-1.0 |
